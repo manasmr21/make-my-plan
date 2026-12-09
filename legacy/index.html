@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make My Plan (MMP) | Financial planning by Artha Advisory, SEBI registered investment adviser</title>
+<meta name="description" content="Make My Plan is a low-cost, one-time financial plan from Artha Advisory, a SEBI registered investment adviser (Reg. No. INA000022251). Get your insurance, emergency fund and model portfolio recommendations in one report.">
+<meta name="theme-color" content="#10231C">
+<meta property="og:title" content="Make My Plan (MMP) | A product of Artha Advisory">
+<meta property="og:description" content="A low-cost, one-time financial plan for people starting their financial journey. SEBI registered investment adviser, no commissions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310231C'/%3E%3Cpath d='M9 34V20a11 11 0 0 1 22 0v14' fill='none' stroke='%23C9A24B' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M20 34V22' stroke='%23EEF2EC' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 26c0-4 3-6.2 7.2-6.2 0 4.2-3 6.2-7.2 6.2z' fill='%23EEF2EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Make My Plan (MMP) | A product of Artha Advisory
+   Design tokens
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#F6F7F2; --paper2:#ECF0E9; --paper3:#E0E7E0; --field:#FFFFFF;
+  --ink:#14211B; --ink2:#43534C; --muted:#5A6962; --line:#D3DCD5; --line-strong:#7C8B84;
+  --green:#1E5B47; --green-d:#164535; --on-green:#FFFFFF;
+  --forest:#10231C; --forest2:#17332A;
+  --gold:#C9A24B; --gold-d:#7A5D18; --gold-l:#E8D6A6;
+  --on-dark:#EEF2EC; --on-dark2:#B9C6BE;
+  --err:#A3281F; --ok:#1F6B3A;
+  --hd:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --ui:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#0F1814; --paper2:#141F1A; --paper3:#1C2A23; --field:#0C1410;
+  --ink:#E9EFEA; --ink2:#C3CFC8; --muted:#A2B0A9; --line:#2A3932; --line-strong:#71827A;
+  --green:#86C9AB; --green-d:#A6DBC3; --on-green:#0C1410; --gold-d:#E0C27A;
+  --err:#F2A49B; --ok:#93D6AC; color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1814; --paper2:#141F1A; --paper3:#1C2A23; --field:#0C1410;
+    --ink:#E9EFEA; --ink2:#C3CFC8; --muted:#A2B0A9; --line:#2A3932; --line-strong:#71827A;
+    --green:#86C9AB; --green-d:#A6DBC3; --on-green:#0C1410; --gold-d:#E0C27A;
+    --err:#F2A49B; --ok:#93D6AC; color-scheme:dark;
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+html[data-fs="1"]{font-size:112.5%}
+html[data-fs="2"]{font-size:125%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:var(--green);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--green-d)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{margin:0;color:inherit}
+h1,h2{font-family:var(--hd);font-weight:500;letter-spacing:-.014em;line-height:1.04;font-variant-numeric:lining-nums}
+h2{font-size:clamp(2.25rem,4.6vw,3.7rem)}
+h3{font-family:var(--hd);font-weight:600;font-size:1.625rem;line-height:1.15}
+p{margin:0 0 1em}
+ul,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:10px;z-index:200;background:var(--gold);color:#10231C;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{left:12px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:var(--ink2)}
+.small{font-size:.875rem}
+.note{font-size:.875rem;color:var(--muted);margin:16px 0 0}
+.lnum{font-variant-numeric:lining-nums tabular-nums}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:700 .9375rem/1 var(--ui);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn-primary{background:var(--green);color:var(--on-green)}
+.btn-primary:hover{background:var(--green-d);color:var(--on-green)}
+.btn-gold{background:var(--gold);color:#10231C}
+.btn-gold:hover{background:#DAB767;color:#10231C}
+.btn-outline{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--paper)}
+.btn-ghost{background:transparent;border-color:rgba(238,242,236,.5);color:var(--on-dark)}
+.btn-ghost:hover{border-color:var(--on-dark);background:rgba(238,242,236,.08);color:var(--on-dark)}
+.btn-link{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--green);font:700 .9375rem var(--ui);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+
+/* Utility bar */
+.util{background:var(--forest);color:var(--on-dark2);font-size:.8125rem}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:42px;padding:6px 0}
+.util-reg{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0;padding:0}
+.util-reg li+li{padding-left:16px;border-left:1px solid rgba(238,242,236,.22)}
+.util-reg b{color:var(--on-dark);font-weight:500}
+.a11y{display:flex;align-items:center;gap:6px}
+.a11y>span{margin-right:2px}
+.a11y button{min-width:34px;min-height:30px;padding:0 8px;border:1px solid rgba(238,242,236,.32);background:transparent;color:var(--on-dark);border-radius:6px;font:500 .8125rem var(--ui);cursor:pointer}
+.a11y button:hover{border-color:var(--on-dark)}
+.a11y button[aria-pressed="true"]{background:var(--gold);color:#10231C;border-color:var(--gold)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;min-height:78px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand:hover{color:var(--ink)}
+.brand svg{width:42px;height:42px;flex:none;color:var(--gold);--mk2:var(--green)}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.brand-t b{font:600 1.6rem/1 var(--hd);letter-spacing:-.01em;white-space:nowrap}
+.brand-t b i{font:700 .6875rem/1 var(--ui);font-style:normal;background:var(--gold);color:#10231C;padding:3px 6px;border-radius:4px;margin-left:8px;vertical-align:5px;letter-spacing:.03em}
+.brand-t small{font-size:.75rem;color:var(--muted);margin-top:5px}
+.navlist{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+.navlist a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.9375rem;padding:8px 0;border-bottom:2px solid transparent}
+.navlist a:hover,.navlist a.on{border-bottom-color:var(--gold);color:var(--ink)}
+.navlist .m-only{display:none}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 .875rem var(--ui);cursor:pointer}
+.menu-btn i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+@media (max-width:1120px){
+  .menu-btn{display:inline-flex}
+  .navlist{display:none;position:absolute;left:-24px;right:-24px;top:100%;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 22px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(16,35,28,.35)}
+  .navlist.open{display:flex}
+  .navlist a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .navlist .m-only{display:block;margin-top:16px}
+  .navlist .m-only a{border:0;padding:0;display:flex}
+}
+@media (max-width:640px){.hdr-cta{display:none}.brand-t b{font-size:1.35rem}.brand svg{width:36px;height:36px}}
+
+/* Hero */
+.hero{position:relative;background:var(--forest);color:var(--on-dark);overflow:hidden;padding:clamp(56px,8vw,100px) 0 clamp(64px,8vw,112px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 70% at 88% 18%,rgba(30,91,71,.8),transparent 72%),radial-gradient(35% 45% at 0% 100%,rgba(201,162,75,.12),transparent 70%)}
+.arches{position:absolute;right:-140px;bottom:-160px;width:820px;height:auto;z-index:-1;pointer-events:none}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(40px,6vw,88px);align-items:center}
+.hero-kicker{display:flex;align-items:center;gap:12px;font-size:.9375rem;color:var(--gold-l);margin:0 0 26px}
+.hero-kicker::before{content:"";width:30px;height:2px;background:var(--gold);flex:none}
+.hero h1{font-size:clamp(3rem,6.6vw,5.5rem);line-height:.95;letter-spacing:-.028em;margin:0 0 30px}
+.hero h1 span{display:block}
+.hero .lead{font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.6;color:var(--on-dark2);max-width:33em;margin:0 0 36px}
+.hero-facts{list-style:none;padding:0;margin:46px 0 0;display:flex;flex-wrap:wrap;gap:20px 40px}
+.hero-facts li{border-left:2px solid var(--gold);padding-left:14px;line-height:1.35}
+.hero-facts b{display:block;font-weight:700;color:var(--on-dark)}
+.hero-facts span{font-size:.875rem;color:var(--on-dark2)}
+
+/* Sample report paper (hero) */
+.hero-paper{position:relative;margin:0;z-index:0}
+.paper{position:relative;background:#FBFCF9;color:#14211B;border-radius:16px;padding:28px 30px 22px;box-shadow:0 34px 70px -24px rgba(0,0,0,.6),0 12px 26px -14px rgba(0,0,0,.45);max-width:520px;margin-left:auto}
+.paper::after{content:"";position:absolute;inset:14px -12px -14px 12px;background:#DCE4DD;border-radius:16px;z-index:-1}
+.p-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid #1E5B47}
+.p-brand{display:flex;align-items:center;gap:8px;font:600 1.1rem/1 var(--hd);color:#1E5B47}
+.p-brand svg{width:24px;height:24px;color:#C9A24B;--mk2:#1E5B47}
+.p-tag{font-size:.75rem;font-weight:700;color:#6B4F10;background:#F3E8C8;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-title{font:600 2rem/1.05 var(--hd);margin:18px 0 4px;color:#14211B}
+.p-meta{font-size:.8125rem;color:#4F5E57;margin:0 0 16px}
+.p-rlab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.8125rem;color:#4F5E57;margin-bottom:2px}
+.p-rlab b{color:#1E5B47;font-size:.9375rem}
+.p-rows{list-style:none;margin:16px 0 0;padding:0}
+.p-rows li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #DCE3DD}
+.p-rows b{display:block;font-size:.9375rem;font-weight:700;line-height:1.3}
+.p-rows small{font-size:.78rem;color:#4F5E57;line-height:1.3;display:block}
+.p-rows strong{font:600 1.55rem/1 var(--hd);font-variant-numeric:lining-nums;color:#14211B;white-space:nowrap}
+.p-foot{font-size:.75rem;color:#4F5E57;margin:14px 0 0}
+.paper.anim .p-rows li{opacity:0;transform:translateY(8px);animation:rowin .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) * 160ms + 350ms)}
+@keyframes rowin{to{opacity:1;transform:none}}
+
+/* Risk meter (shared) */
+.meter{position:relative;padding-top:22px}
+.meter-pin{position:absolute;top:0;transform:translateX(-50%);font-size:.75rem;font-weight:700;line-height:1;color:currentColor;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.meter-pin::after{content:"";display:block;width:0;height:0;margin:3px auto 0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
+.meter-track{display:flex;gap:3px;height:8px}
+.meter-track i{display:block;border-radius:3px}
+.meter-lab{display:flex;gap:3px;margin-top:6px;font-size:.6875rem;line-height:1.25;opacity:.85}
+.meter-lab span{padding-right:6px}
+.meter-lab span.on{font-weight:700;opacity:1}
+
+/* Registration strip */
+.regstrip{background:var(--paper2);border-bottom:1px solid var(--line)}
+.regstrip ul{list-style:none;margin:0;padding:24px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.regstrip li{padding-left:20px;border-left:1px solid var(--line)}
+.regstrip li:first-child{padding-left:0;border-left:0}
+.regstrip small{display:block;font-size:.8125rem;color:var(--muted)}
+.regstrip b{font:600 1.5rem/1.2 var(--hd);font-variant-numeric:lining-nums}
+
+/* Sections */
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sec.alt{background:var(--paper2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px 64px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--ink2);font-size:1.125rem;max-width:34em;margin:0}
+.sec-head.solo{grid-template-columns:minmax(0,1fr);max-width:820px}
+.sub-h{font:700 1.0625rem/1.3 var(--ui);margin:36px 0 14px}
+
+/* Who it's for */
+.fit{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.fit>div{padding:30px 40px 0 0}
+.fit>div+div{padding-left:40px;padding-right:0;border-left:1px solid var(--line)}
+.fit h3{margin-bottom:14px}
+.marks{list-style:none;padding:0;margin:0}
+.marks li{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid var(--line)}
+.marks li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;background:no-repeat center/contain}
+.marks.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%231E5B47'/%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.marks.no li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.25' fill='none' stroke='%237C8B84' stroke-width='1.5'/%3E%3Cpath d='M7 7l6 6M13 7l-6 6' stroke='%237C8B84' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.why{margin:72px 0 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px 64px;align-items:start}
+.why p.q{font:500 clamp(1.75rem,3.2vw,2.6rem)/1.2 var(--hd);letter-spacing:-.01em;margin:0}
+.why .lbl{font-weight:700;font-size:.9375rem;color:var(--gold-d);padding-top:12px;border-top:2px solid var(--gold)}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principles div{padding:26px 24px 26px 0}
+.principles div+div{padding-left:24px;border-left:1px solid var(--line)}
+.principles b{display:block;font:600 1.375rem/1.2 var(--hd);margin-bottom:4px}
+.principles span{font-size:.9375rem;color:var(--ink2)}
+.fit-cta{margin-top:28px;font-size:1rem}
+
+/* What you receive */
+.recv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,80px);align-items:center}
+.docstack{position:relative;height:440px}
+.doc{position:absolute;width:60%;height:84%;background:#FBFCF9;color:#14211B;border:1px solid #DFE6E0;border-radius:12px;padding:18px 18px 0;box-shadow:0 24px 44px -22px rgba(16,35,28,.45),0 2px 6px rgba(16,35,28,.08);overflow:hidden}
+.doc:nth-child(1){left:0;top:46px;transform:rotate(-5deg)}
+.doc:nth-child(2){left:20%;top:22px;transform:rotate(-1deg)}
+.doc:nth-child(3){left:40%;top:0;transform:rotate(3.5deg)}
+.doc-hd{display:flex;align-items:center;gap:6px;font:600 .875rem/1 var(--hd);color:#1E5B47;padding-bottom:8px;border-bottom:1.5px solid #1E5B47}
+.doc-hd svg{width:16px;height:16px;color:#C9A24B;--mk2:#1E5B47}
+.doc h3{font-size:1.25rem;margin:12px 0 10px;color:#14211B}
+.doc .ln{height:6px;border-radius:3px;background:#E3E9E4;margin:0 0 8px}
+.doc .kv2{display:flex;justify-content:space-between;font-size:.6875rem;color:#4F5E57;padding:5px 0;border-top:1px solid #E3E9E4}
+.doc .kv2 b{color:#14211B}
+.doc .sig{margin-top:14px;font-size:.6875rem;color:#1E5B47;font-weight:700;border:1.5px solid #1E5B47;border-radius:6px;padding:6px 8px;display:inline-block}
+.doc .bars{display:flex;gap:3px;height:6px;margin:10px 0 12px}
+.doc .bars i{display:block;border-radius:2px}
+.dl-docs{margin:0}
+.dl-docs>div{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:20px 0;border-top:1px solid var(--line)}
+.dl-docs>div:last-child{border-bottom:1px solid var(--line)}
+.dl-docs dt{grid-row:span 2;font:600 1.5rem/1 var(--hd);color:var(--gold-d);padding-top:2px;min-width:1.4em}
+.dl-docs dd{margin:0}
+.dl-docs dd b{display:block;font:600 1.375rem/1.2 var(--hd)}
+.dl-docs dd span{color:var(--ink2)}
+.inside{margin-top:72px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
+.inside ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;counter-reset:st}
+.inside li{counter-increment:st;display:grid;grid-template-columns:40px 1fr;gap:2px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.inside li::before{content:counter(st);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--on-green);font:700 .875rem var(--ui)}
+.inside li b{font-weight:700}
+.inside li span{font-size:.9375rem;color:var(--ink2)}
+.onetime{margin-top:40px;padding:18px 22px;border-left:3px solid var(--gold);background:var(--paper2);color:var(--ink2);font-size:.9375rem}
+
+/* Advice explorer */
+.tabs{display:flex;gap:4px;padding:5px;background:var(--paper3);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin:0 0 44px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px 22px;min-height:46px;font:700 .9375rem var(--ui);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(16,35,28,.18)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:start}
+.tool h3{margin-bottom:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.alt .card{background:var(--paper)}
+.gauge-box{max-width:400px;margin:22px 0 6px;color:var(--ink)}
+.gauge{width:100%}
+.gauge text{font:500 12px var(--ui);fill:var(--muted)}
+#needle{transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-origin:150px 150px}
+.gauge-read{text-align:center;margin-top:-6px}
+.gauge-read b{display:block;font:600 3rem/1 var(--hd);font-variant-numeric:lining-nums}
+.gauge-read span{font-weight:700;color:var(--green)}
+.range-l{display:block;font-weight:500;font-size:.9375rem;margin:18px 0 2px}
+input[type=range]{width:100%;max-width:400px;accent-color:var(--green);height:32px;margin:0;display:block}
+.rticks{display:flex;justify-content:space-between;max-width:400px;font-size:.75rem;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.tbl{width:100%;border-collapse:collapse;font-size:.9375rem;min-width:540px}
+.tbl caption{text-align:left;padding:14px 16px 0;font-weight:700}
+.tbl th{text-align:left;font-weight:700;font-size:.8125rem;color:var(--ink2);padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper2);vertical-align:bottom;line-height:1.35}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tr.on td{background:color-mix(in srgb,var(--gold) 17%,var(--paper))}
+.tbl .pf{font:600 1.5rem/1 var(--hd)}
+.tbl small{color:var(--muted);display:block;font-size:.8125rem}
+.tbl.compact{min-width:0}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+details.more{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font:600 1.25rem/1.3 var(--hd)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"Show";font:700 .875rem var(--ui);color:var(--green)}
+details.more[open]>summary::after{content:"Hide"}
+details.more>div,details.more>ul{padding:0 0 22px}
+.qa h4{font:700 1rem/1.4 var(--ui);margin:18px 0 6px}
+.qa ul{padding-left:20px;color:var(--ink2);font-size:.9375rem}
+.qa li{margin-bottom:2px}
+.qa li b{color:var(--green);font-weight:700;white-space:nowrap}
+.feat{columns:2;column-gap:40px;padding-left:20px;color:var(--ink2)}
+.feat li{margin-bottom:6px;break-inside:avoid}
+.res{display:grid;gap:16px}
+.res .card h4{font:700 .9375rem/1.3 var(--ui);color:var(--ink2);margin:0 0 6px}
+.big{display:block;font:600 clamp(2.2rem,3.6vw,3rem)/1.05 var(--hd);font-variant-numeric:lining-nums}
+.big-sub{display:block;font-size:.875rem;color:var(--muted);margin-top:4px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.kv:first-of-type{margin-top:14px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.kv.tot{border-top:2px solid var(--ink)}
+.plist{margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:.9375rem}
+.plist li{margin-bottom:3px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.plans>div{padding:20px 24px 4px 0}
+.plans>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.plans h5{font:600 1.25rem/1.2 var(--hd);margin:0 0 10px}
+.plans ul{margin:0;padding-left:18px;font-size:.875rem;color:var(--ink2)}
+.plans li{margin-bottom:4px}
+.months{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 20px;margin:20px 0 4px}
+.mg .bl{display:flex;gap:4px}
+.mg .bl i{display:block;width:22px;height:22px;border-radius:5px;background:var(--green)}
+.mg:first-child .bl i{background:var(--gold)}
+.mg .lb{font-size:.75rem;color:var(--ink2);margin-top:6px;max-width:11em;line-height:1.3}
+.mg .lb b{color:var(--ink)}
+.mg.zero .lb{padding-top:28px;color:var(--muted)}
+.ef-tbl td{font-size:.875rem}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.steps li{position:relative;padding:0 18px 0 0}
+.steps li::before{content:"";position:absolute;top:22px;left:46px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps .num{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--green);color:var(--green);font:700 1rem var(--ui);margin-bottom:18px}
+.alt .steps .num{background:var(--paper2)}
+.steps h3{font-size:1.375rem}
+.steps p{font-size:.875rem;color:var(--ink2);margin:6px 0 0;line-height:1.5}
+.ask{margin-top:64px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
+.ask details{border-top:1px solid var(--line)}
+.ask details:last-child{border-bottom:1px solid var(--line)}
+.ask summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font:600 1.3rem/1.3 var(--hd)}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after,.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s;margin-top:-6px}
+.ask details[open] summary::after,.faq details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
+.ask details>div{padding:0 0 20px;color:var(--ink2)}
+.ask ul{padding-left:20px}
+.ask li{margin-bottom:4px}
+
+/* Implementation */
+.irow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 64px;padding:30px 0;border-top:1px solid var(--line)}
+.irow:last-child{border-bottom:1px solid var(--line)}
+.irow h3{font-size:1.625rem}
+.irow p{margin:0;color:var(--ink2);max-width:40em}
+.irow ul{margin:0;padding-left:20px;color:var(--ink2)}
+.irow li{margin-bottom:6px}
+
+/* Pricing */
+.price{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper)}
+.price-l{position:relative;padding:clamp(28px,4vw,52px);background:var(--forest);color:var(--on-dark);overflow:hidden;isolation:isolate}
+.price-l::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 100% 0%,rgba(30,91,71,.8),transparent 70%)}
+.price-l h3{font-size:1.5rem;color:var(--gold-l)}
+.price-amt{font:500 clamp(2.8rem,5.4vw,4.4rem)/1 var(--hd);font-variant-numeric:lining-nums;margin:14px 0 18px;letter-spacing:-.02em}
+.price-l p{color:var(--on-dark2);max-width:30em}
+.price-r{padding:clamp(28px,4vw,52px)}
+.price-r h3{margin-bottom:14px}
+
+/* FAQ */
+.faq-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:68px;padding:12px 0;font:600 1.375rem/1.3 var(--hd)}
+.faq summary::-webkit-details-marker{display:none}
+.faq .ans{padding:0 0 24px;color:var(--ink2);max-width:46em}
+.faq .ans p:last-child{margin:0}
+.faq-side p{color:var(--ink2)}
+
+/* Consultation */
+.consult{background:var(--forest);color:var(--on-dark);position:relative;overflow:hidden;isolation:isolate}
+.consult::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 0% 0%,rgba(30,91,71,.7),transparent 70%)}
+.consult-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start}
+.consult h2{margin-bottom:22px}
+.consult .lead2{color:var(--on-dark2);font-size:1.125rem}
+.consult .marks li{border-color:rgba(238,242,236,.16);color:var(--on-dark)}
+.formbox{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(22px,4vw,40px)}
+
+/* Forms */
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;min-width:0}
+.fld>label,.fld>.lbl{font-size:.9375rem;font-weight:500;color:var(--ink);line-height:1.4}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--field);color:var(--ink);font:400 1rem var(--ui)}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input[readonly]{background:var(--paper2)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green);outline:3px solid color-mix(in srgb,var(--green) 25%,transparent);outline-offset:0}
+.fld [aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.hint{font-size:.8125rem;color:var(--muted);line-height:1.4}
+.ferr{font-size:.8125rem;color:var(--err);font-weight:500;line-height:1.4}
+.ferr:empty{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.span2{grid-column:1/-1}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;margin:12px 0 4px;line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--green);cursor:pointer}
+.form-err{color:var(--err);font-weight:500;font-size:.9375rem;margin-top:12px}
+.form-err:empty{display:none}
+.okb,.errb,.infob{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.9375rem;line-height:1.5}
+.okb{background:color-mix(in srgb,var(--ok) 12%,var(--paper));border-left:4px solid var(--ok)}
+.errb{background:color-mix(in srgb,var(--err) 9%,var(--paper));border-left:4px solid var(--err)}
+.infob{background:var(--paper2);border-left:4px solid var(--gold)}
+.okb p,.errb p,.infob p{margin:0 0 6px}
+.okb p:last-child,.errb p:last-child,.infob p:last-child{margin:0}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* About */
+.about-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+.about-g .txt p{color:var(--ink2);font-size:1.0625rem}
+.about-g .txt p:first-child{font:500 1.6rem/1.35 var(--hd);color:var(--ink)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.people div{border-top:2px solid var(--green);padding-top:12px}
+.people b{display:block;font:600 1.3rem/1.2 var(--hd)}
+.people span{font-size:.875rem;color:var(--ink2)}
+
+/* Disclosures */
+.disc-b{padding:44px 0;border-top:1px solid var(--line)}
+.disc-b:first-of-type{border-top:2px solid var(--ink)}
+.disc-b>h3{font-size:1.875rem;margin-bottom:8px}
+.disc-b>p.muted{max-width:48em}
+.esc{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:es}
+.esc li{counter-increment:es;padding:0 24px 0 0;position:relative}
+.esc li+li{padding-left:24px;border-left:1px solid var(--line)}
+.esc li::before{content:counter(es);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--on-green);font:700 .875rem var(--ui);margin-bottom:12px}
+.esc b{display:block;font:600 1.3rem/1.2 var(--hd);margin-bottom:6px}
+.esc p{font-size:.9375rem;color:var(--ink2);margin:0}
+.charter details{border-top:1px solid var(--line)}
+.charter details:last-child{border-bottom:1px solid var(--line)}
+.charter summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font:600 1.25rem/1.3 var(--hd)}
+.charter summary::-webkit-details-marker{display:none}
+.charter summary::after{content:"Show";font:700 .875rem var(--ui);color:var(--green)}
+.charter details[open] summary::after{content:"Hide"}
+.charter details>div{padding:0 0 20px;color:var(--ink2);font-size:.9375rem}
+.charter ol,.charter ul{padding-left:22px}
+.charter li{margin-bottom:4px}
+.cols2{columns:2;column-gap:40px}
+.cols2 li{break-inside:avoid}
+.legal p{font-size:.9375rem;color:var(--ink2);max-width:60em}
+.legal .warn{font-weight:700;color:var(--ink);border-left:3px solid var(--gold);padding:10px 16px;background:var(--paper2);font-size:1rem}
+.regdl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;margin:20px 0 0}
+.regdl div{border-top:1px solid var(--line);padding-top:12px}
+.regdl dt{font-weight:700;font-size:.875rem;margin-bottom:4px}
+.regdl dd{margin:0;color:var(--ink2);font-size:.9375rem}
+.links{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 32px}
+.links a{font-weight:500}
+
+/* Footer */
+.foot{background:#0D1D17;color:var(--on-dark2);font-size:.9375rem;border-top:3px solid var(--gold)}
+.f-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding:72px 0 48px}
+.f-brand .brand{color:var(--on-dark);margin-bottom:18px}
+.f-brand .brand-t small{color:var(--on-dark2)}
+.f-brand p{max-width:28em}
+.f-h{font:700 .9375rem/1.3 var(--ui);color:var(--gold);margin:0 0 14px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{margin-bottom:8px}
+.foot a{color:var(--on-dark);text-decoration:none}
+.foot a:hover{color:var(--gold);text-decoration:underline}
+.f-legal{border-top:1px solid rgba(238,242,236,.14);padding:28px 0 44px;font-size:.8125rem;line-height:1.6}
+.f-legal p{margin:0 0 10px;max-width:72em}
+.f-legal .warn{color:var(--on-dark);font-weight:500;font-size:.875rem}
+
+/* Apply (onboarding wizard) */
+.apply{background:var(--paper2);padding:44px 0 100px;min-height:70vh}
+.apply-g{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.apply-side{position:sticky;top:104px}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.9375rem;min-height:44px}
+.apply-side h1{font-size:clamp(2.4rem,4vw,3.25rem);margin:8px 0 10px;outline:none}
+.apply-side>p{color:var(--ink2);font-size:.9375rem}
+.stepper{list-style:none;padding:0;margin:28px 0 24px}
+.stepper li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:0 14px;padding-bottom:20px}
+.stepper li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.stepper li:last-child::after{display:none}
+.stepper li.done::after{background:var(--green)}
+.stepper .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line-strong);background:var(--paper);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--muted);grid-row:span 2}
+.stepper li.done .dot{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.stepper li.cur .dot{border-color:var(--green);color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.stepper b{font-size:.9375rem;color:var(--ink2);line-height:1.3;padding-top:4px}
+.stepper li.cur b{color:var(--ink)}
+.stepper small{font-size:.75rem;color:var(--muted);line-height:1.35}
+.side-help{font-size:.875rem;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px}
+.side-help a{font-weight:500}
+.mprog{display:none;gap:4px;margin:0 0 10px}
+.mprog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.mprog i.on{background:var(--green)}
+.step-count{font-size:.875rem;color:var(--muted);margin:0 0 8px;font-weight:500}
+.wz-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,48px)}
+.wz-h{font-family:var(--hd);font-weight:600;font-size:clamp(1.9rem,3vw,2.4rem);line-height:1.1;margin:0 0 8px}
+.wz-sub{color:var(--ink2);margin:0 0 28px;max-width:42em}
+.wz-h3{font-family:var(--hd);font-weight:600;font-size:1.5rem;margin:36px 0 6px}
+.wz-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.wz-nav[hidden]{display:none}
+.demo-note{background:color-mix(in srgb,var(--gold) 16%,var(--paper));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--paper));border-radius:12px;padding:12px 16px;font-size:.875rem;margin:0 0 18px;color:var(--ink)}
+.qlist{list-style:none;padding:0;margin:0}
+.qlist li{padding:18px 0 0;border-top:1px solid var(--line);margin:0}
+.qlist label{display:flex;gap:12px;font-weight:500;line-height:1.45}
+.qn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper3);font-size:.8125rem;font-weight:700;color:var(--ink)}
+.qlist li.ans .qn{background:var(--green);color:var(--on-green)}
+.qcount{font-weight:700;color:var(--green);margin:0 0 12px}
+.rres{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:end;margin-bottom:6px}
+.rres .sc{font:600 4.5rem/.9 var(--hd);font-variant-numeric:lining-nums}
+.rres .sc small{font:500 1rem var(--ui);color:var(--muted);margin-left:6px}
+.rres .cn{font:600 2rem/1.1 var(--hd);color:var(--green)}
+.pfs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0 8px;border-top:2px solid var(--ink)}
+.pfs>div{padding:14px 16px 0 0}
+.pfs>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.pfs small{display:block;font-size:.8125rem;color:var(--muted)}
+.pfs b{font:600 1.9rem/1.1 var(--hd)}
+.dlx{margin:18px 0 0}
+.dlx dt{font-weight:700;margin-top:12px}
+.dlx dd{margin:2px 0 0;color:var(--ink2)}
+.agbox{max-height:340px;overflow:auto;border:1px solid var(--line-strong);border-radius:12px;padding:20px 22px;background:var(--field);font-size:.9375rem;color:var(--ink2);margin-bottom:16px}
+.agbox h3{font-size:1.4rem;color:var(--ink);margin:0 0 6px}
+.agbox h4{font:700 .9375rem var(--ui);color:var(--ink);margin:16px 0 4px}
+.agbox ol{padding-left:22px}
+.agbox li{margin-bottom:8px}
+.fee{border-top:2px solid var(--ink);margin:6px 0 4px}
+.fee div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fee div span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+.fee .tot{font-weight:700;font-size:1.125rem}
+.fee .tot span:last-child{font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:8px 0 10px}
+.sum>div{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--paper)}
+.sum h4{font:700 .875rem/1.3 var(--ui);color:var(--ink2);margin:0 0 6px}
+.sum b{display:block;font:600 1.7rem/1.1 var(--hd);font-variant-numeric:lining-nums}
+.sum small{display:block;font-size:.8125rem;color:var(--muted);margin-top:4px}
+.sum ul{margin:8px 0 0;padding-left:18px;font-size:.875rem;color:var(--ink2)}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:300;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-size:.9375rem;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.toast:empty{display:none}
+
+/* Responsive */
+@media (max-width:1100px){
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:46px 1fr;gap:2px 20px;padding:0 0 28px}
+  .steps li::before{top:46px;bottom:0;left:22px;right:auto;width:2px;height:auto}
+  .steps .num{margin:0;grid-row:span 2}
+  .steps h3{padding-top:8px}
+}
+@media (max-width:900px){
+  .hero-g,.sec-head,.recv,.inside,.tool,.ask,.faq-g,.consult-g,.about-g,.why,.irow,.price,.apply-g{grid-template-columns:minmax(0,1fr)}
+  .paper{margin:0 auto}
+  .regstrip ul{grid-template-columns:1fr 1fr;gap:18px}
+  .regstrip li:nth-child(3){padding-left:0;border-left:0}
+  .fit{grid-template-columns:1fr}
+  .fit>div+div{padding-left:0;border-left:0;padding-top:36px}
+  .fit>div{padding-right:0}
+  .principles{grid-template-columns:1fr 1fr}
+  .principles div:nth-child(3){padding-left:0;border-left:0}
+  .principles div:nth-child(n+3){border-top:1px solid var(--line)}
+  .docstack{height:360px;max-width:460px}
+  .inside ol{grid-template-columns:1fr}
+  .plans,.esc,.pfs{grid-template-columns:1fr}
+  .plans>div+div,.esc li+li,.pfs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .esc li{padding-bottom:20px}
+  .regdl,.links{grid-template-columns:1fr 1fr}
+  .f-top{grid-template-columns:1fr 1fr}
+  .apply-side{position:static}
+  .stepper,.side-help{display:none}
+  .mprog{display:flex}
+  .feat,.cols2{columns:1}
+  .why{margin-top:56px}
+}
+@media (max-width:600px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .grid2{grid-template-columns:1fr}
+  .regdl,.links,.f-top,.people{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  .principles div,.principles div+div{padding:18px 0;border-left:0}
+  .principles div+div{border-top:1px solid var(--line)}
+  .util .wrap{justify-content:flex-start}
+  .util-reg li:first-child{display:none}
+  .util-reg li:nth-child(2){padding-left:0;border-left:0}
+  .hero-facts{gap:16px 26px}
+  .rres{grid-template-columns:1fr}
+  .rres .sc{font-size:3.6rem}
+  .docstack{height:300px}
+  .doc{padding:12px 12px 0}
+  .doc h3{font-size:1rem}
+  .tabs button{padding:10px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .paper.anim .p-rows li{opacity:1;transform:none}
+}
+@media print{
+  .util,.hdr,.hero .cta-row,.consult,.foot,.tabs{display:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mk" viewBox="0 0 40 40">
+      <path d="M8 35V19a12 12 0 0 1 24 0v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M20 35V22.5" fill="none" stroke="var(--mk2,#1E5B47)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 26.2c0-4.2 3.2-6.6 7.6-6.6 0 4.4-3.2 6.6-7.6 6.6z" fill="var(--mk2,#1E5B47)"/>
+      <path d="M20 29.6c0-3.2-2.5-5-5.8-5 0 3.3 2.5 5 5.8 5z" fill="var(--mk2,#1E5B47)"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="util">
+  <div class="wrap">
+    <ul class="util-reg">
+      <li>SEBI registered investment adviser</li>
+      <li>Reg. No. <b>INA000022251</b></li>
+      <li>BSE Enlistment No. <b>2479</b></li>
+    </ul>
+    <div class="a11y" role="group" aria-label="Display settings">
+      <span>Text size</span>
+      <button type="button" data-fs="0" aria-pressed="true" aria-label="Default text size">A</button>
+      <button type="button" data-fs="1" aria-pressed="false" aria-label="Larger text">A+</button>
+      <button type="button" data-fs="2" aria-pressed="false" aria-label="Largest text">A++</button>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Make My Plan, a product of Artha Advisory. Go to the home page">
+      <svg aria-hidden="true"><use href="#mk"/></svg>
+      <span class="brand-t"><b>Make My Plan<i>MMP</i></b><small>A product of Artha Advisory</small></span>
+    </a>
+    <nav aria-label="Main">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i>Menu</button>
+      <ul class="navlist" id="navlist">
+        <li><a href="#for-you">Who it’s for</a></li>
+        <li><a href="#receive">What you get</a></li>
+        <li><a href="#advice">How advice works</a></li>
+        <li><a href="#how">Steps</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+        <li><a href="#disclosures">Disclosures</a></li>
+        <li class="m-only"><a class="btn btn-primary" href="#apply" data-track="menu">Make my plan</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary hdr-cta" href="#apply" data-track="header">Make my plan</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="home">
+
+<!-- ========================= HERO ========================= -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <svg class="arches" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#C9A24B" stroke-opacity=".16" stroke-width="1.2">
+      <path d="M320 820V420a80 80 0 0 1 160 0v400"/>
+      <path d="M260 820V420a140 140 0 0 1 280 0v400"/>
+      <path d="M200 820V420a200 200 0 0 1 400 0v400"/>
+      <path d="M140 820V420a260 260 0 0 1 520 0v400"/>
+      <path d="M80 820V420a320 320 0 0 1 640 0v400"/>
+      <path d="M20 820V420a380 380 0 0 1 760 0v400"/>
+    </g>
+  </svg>
+  <div class="wrap hero-g">
+    <div>
+      <p class="hero-kicker">Financial planning from Artha Advisory, a SEBI registered investment adviser</p>
+      <h1 id="hero-h"><span>Plan your money</span><span>with clarity.</span></h1>
+      <p class="lead">Make My Plan is a low-cost, one-time financial plan for people starting out. Answer a few questions and get a plan made for you: the insurance you need, an emergency fund, and where to invest for every goal.</p>
+      <div class="cta-row row" style="margin-top:0">
+        <a class="btn btn-gold" href="#apply" data-track="hero">Make my plan</a>
+        <a class="btn btn-ghost" href="#advice">See how advice is worked out</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>No commissions</b><span>on anything you buy</span></li>
+        <li><b>Pay after you sign</b><span>with Aadhaar eSign</span></li>
+        <li><b>One-time fee</b><span>₹1,000 to ₹5,000</span></li>
+      </ul>
+    </div>
+    <figure class="hero-paper" aria-labelledby="paperCap">
+      <div class="paper" id="paper">
+        <div class="p-hd">
+          <span class="p-brand"><svg aria-hidden="true"><use href="#mk"/></svg>Make My Plan</span>
+          <span class="p-tag">Sample report</span>
+        </div>
+        <p class="p-title" id="pTitle">Ananya’s financial plan</p>
+        <p class="p-meta" id="pMeta"></p>
+        <div class="p-rlab"><span>Risk profile</span><b id="pCat"></b></div>
+        <div id="pMeter" style="color:#14211B"></div>
+        <ol class="p-rows" id="pRows"></ol>
+        <figcaption class="p-foot" id="paperCap">An illustrative client. Your plan is worked out from your own answers using the same rules.</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<div class="regstrip">
+  <ul class="wrap">
+    <li><small>Registered with</small><b>SEBI</b></li>
+    <li><small>Registration no.</small><b>INA000022251</b></li>
+    <li><small>BSE enlistment no.</small><b>2479</b></li>
+    <li><small>Grievances resolved within</small><b>21 working days</b></li>
+  </ul>
+</div>
+
+<!-- ========================= WHO IT'S FOR ========================= -->
+<section class="sec" id="for-you" aria-labelledby="fy-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="fy-h">Made for people starting their financial journey.</h2>
+      <p>Make My Plan is a low-cost, SEBI-compliant plan for someone who is starting out, or is in the early stage of, managing their money. It is a foundation to build on until your net worth needs one-on-one advice.</p>
+    </div>
+    <div class="fit">
+      <div>
+        <h3>It suits you if you are</h3>
+        <ul class="marks yes">
+          <li>between 18 and 35 years old</li>
+          <li>about to start earning, or have just started</li>
+          <li>someone who has built some savings or investments</li>
+          <li>ready to share your income, expenses, assets and loans so the plan fits you</li>
+        </ul>
+      </div>
+      <div>
+        <h3>It is not designed for you if you are</h3>
+        <ul class="marks no">
+          <li>looking for a highly bespoke portfolio, or are an HNI or UHNI</li>
+          <li>seeking guaranteed returns, quick tips or to get rich quickly</li>
+          <li>unwilling to provide financial information</li>
+          <li>an NRI, or a corporate body</li>
+          <li>retired, or going to retire within 10 years</li>
+        </ul>
+        <p class="fit-cta">Not the right fit? <a href="#consult">Ask for one-on-one advice instead</a>.</p>
+      </div>
+    </div>
+    <div class="why">
+      <p class="lbl">Why we built it</p>
+      <p class="q">To make financial advice cheaper, and to reach every person who wants to start their financial journey in the right direction.</p>
+    </div>
+    <div class="principles">
+      <div><b>No commissions</b><span>We earn nothing from the insurance or investments you buy.</span></div>
+      <div><b>Pay after you sign</b><span>Payment comes only after your Aadhaar OTP eSign.</span></div>
+      <div><b>SEBI registered</b><span>Advice from a registered investment adviser, Reg. No. INA000022251.</span></div>
+      <div><b>Fair to everyone</b><span>No discrimination by gender, race or religion.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= WHAT YOU RECEIVE ========================= -->
+<section class="sec alt" id="receive" aria-labelledby="rc-h">
+  <div class="wrap">
+    <div class="recv">
+      <div class="docstack" aria-hidden="true">
+        <div class="doc">
+          <div class="doc-hd"><svg><use href="#mk"/></svg>Artha Advisory</div>
+          <h3>Client agreement</h3>
+          <div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:64%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:72%"></div>
+          <span class="sig">eSigned with Aadhaar OTP</span>
+        </div>
+        <div class="doc">
+          <div class="doc-hd"><svg><use href="#mk"/></svg>Artha Advisory</div>
+          <h3>Payment receipt</h3>
+          <div class="kv2"><span>Make My Plan fee</span><b>₹ ●●●●</b></div>
+          <div class="kv2"><span>GST</span><b>₹ ●●●</b></div>
+          <div class="kv2"><span>Gateway charges</span><b>₹ ●●</b></div>
+          <div class="kv2"><span>Total paid</span><b>₹ ●●●●</b></div>
+          <div class="ln" style="width:70%;margin-top:12px"></div><div class="ln" style="width:50%"></div>
+        </div>
+        <div class="doc">
+          <div class="doc-hd"><svg><use href="#mk"/></svg>Make My Plan</div>
+          <h3>Your financial plan</h3>
+          <div class="bars"><i style="flex:23;background:#6E9C84"></i><i style="flex:22;background:#C9A24B"></i><i style="flex:28;background:#C47A3A"></i><i style="flex:27;background:#9C3B2E"></i></div>
+          <div class="kv2"><span>Emergency fund</span><b>●●●</b></div>
+          <div class="kv2"><span>Health insurance</span><b>●●●</b></div>
+          <div class="kv2"><span>Term life insurance</span><b>●●●</b></div>
+          <div class="kv2"><span>Personal accident</span><b>●●●</b></div>
+          <div class="kv2"><span>Model portfolios</span><b>●  ●  ●</b></div>
+        </div>
+      </div>
+      <div>
+        <h2 id="rc-h" style="margin-bottom:22px">Three documents, one clear plan.</h2>
+        <p class="muted" style="font-size:1.125rem;margin-bottom:24px">Make My Plan is a one-time service. You receive three files during onboarding and after payment.</p>
+        <dl class="dl-docs">
+          <div><dt>1</dt><dd><b>Client agreement</b><span>The standard SEBI agreement between you and Artha Advisory, signed with your Aadhaar eSign.</span></dd></div>
+          <div><dt>2</dt><dd><b>Payment receipt</b><span>Shows the service amount, the tax paid and the total amount paid.</span></dd></div>
+          <div><dt>3</dt><dd><b>Financial Plan report</b><span>Tailor-made from your risk profile, income, expenses, assets, loans and personal needs.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="inside">
+      <h3>Inside your Financial Plan report</h3>
+      <ol>
+        <li><b>Build an emergency fund</b><span>The exact amount, worked out from your expenses, EMIs, dependents and job stability.</span></li>
+        <li><b>Protect your health and income</b><span>Recommended health, term life and personal accident covers, with plans to compare.</span></li>
+        <li><b>Invest for each goal</b><span>Three model portfolios, for short, medium and long-term goals, chosen by your risk profile.</span></li>
+        <li><b>Put the plan into action</b><span>How to buy each cover and investment at the lowest cost, through any platform you like.</span></li>
+      </ol>
+    </div>
+    <p class="onetime">Once you receive your Financial Plan report, Artha Advisory’s responsibility under this service ends, and you are not considered an active client.</p>
+  </div>
+</section>
+
+<!-- ========================= ADVICE EXPLORER ========================= -->
+<section class="sec" id="advice" aria-labelledby="ad-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ad-h">See how your advice is worked out.</h2>
+      <p>These are the same rules we use to prepare your report. Try them with your own numbers. Nothing you type here is saved or sent anywhere.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Advice areas" id="tabs">
+      <button type="button" role="tab" id="tab-inv" aria-controls="pan-inv" aria-selected="true">Investments</button>
+      <button type="button" role="tab" id="tab-ins" aria-controls="pan-ins" aria-selected="false" tabindex="-1">Insurance</button>
+      <button type="button" role="tab" id="tab-ef" aria-controls="pan-ef" aria-selected="false" tabindex="-1">Emergency fund</button>
+    </div>
+
+    <div role="tabpanel" id="pan-inv" aria-labelledby="tab-inv">
+      <div class="tool">
+        <div>
+          <h3>Your risk profile picks your portfolios.</h3>
+          <p class="muted">You answer 15 questions. Each answer scores 2, 4, 6, 8 or 10 points, so your total runs from 30 to 120. The total places you in a risk category, and the category chooses three model portfolios: one each for short, medium and long-term goals.</p>
+          <div class="gauge-box">
+            <svg class="gauge" viewBox="0 0 300 182" role="img" aria-labelledby="gTitle">
+              <title id="gTitle">Risk Profile Score gauge from 30 to 120</title>
+              <g id="gArcs" fill="none" stroke-width="24"></g>
+              <g id="needle"><line x1="150" y1="150" x2="150" y2="54" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="currentColor"/></g>
+              <text x="32" y="178" text-anchor="middle">30</text>
+              <text x="268" y="178" text-anchor="middle">120</text>
+            </svg>
+            <div class="gauge-read" aria-live="polite"><b id="gScore">60</b><span id="gCat">Moderate</span></div>
+          </div>
+          <label class="range-l" for="rs">Move the slider to try a score</label>
+          <input type="range" id="rs" min="30" max="120" step="2" value="60" aria-describedby="gDesc">
+          <div class="rticks" aria-hidden="true"><span>30</span><span>51</span><span>71</span><span>96</span><span>120</span></div>
+          <p class="muted small" id="gDesc" style="margin-top:14px"></p>
+        </div>
+        <div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <caption class="sr">Risk Profile Score, category and model portfolios</caption>
+              <thead><tr><th scope="col">Score</th><th scope="col">Risk category</th><th scope="col">Short term<br>0 to 3 years</th><th scope="col">Medium term<br>3 to 7 years</th><th scope="col">Long term<br>over 7 years</th></tr></thead>
+              <tbody id="catBody"></tbody>
+            </table>
+          </div>
+          <p class="note">Model portfolio funds and weights come from our Investment thesis, which we review every quarter to track performance and make changes when needed.</p>
+          <details class="more">
+            <summary>All 15 questions and what each answer scores</summary>
+            <div class="qa" id="qAll"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="pan-ins" aria-labelledby="tab-ins" hidden>
+      <div class="tool">
+        <div>
+          <h3>Health, life and accident cover.</h3>
+          <p class="muted">Your post-tax income and city decide your health and accident cover. Term life cover is based on your Human Life Value: your expenses, inflation, long-term equity return, current and retirement age, and your liabilities.</p>
+          <div class="grid2" id="insIn1"></div>
+          <p class="sub-h">For your term life cover</p>
+          <div class="grid2" id="insIn2"></div>
+        </div>
+        <div class="res" id="insOut" aria-live="polite"></div>
+      </div>
+      <details class="more">
+        <summary>Features every health plan should have, built in or as an add-on</summary>
+        <ul class="feat" id="hFeat"></ul>
+      </details>
+      <p class="sub-h">Term life insurance plans we compare</p>
+      <div class="plans" id="termPlans"></div>
+      <p class="sub-h">Personal accident insurance plans we compare</p>
+      <div class="plans" id="paPlans"></div>
+      <p class="note">We review the recommended insurance plans every quarter and update them if anything changes. Insurance products are not under the regulatory purview of SEBI.</p>
+    </div>
+
+    <div role="tabpanel" id="pan-ef" aria-labelledby="tab-ef" hidden>
+      <div class="tool">
+        <div>
+          <h3>How many months of cushion do you need?</h3>
+          <p class="muted">We start with 1 month of expenses and add months for dependents, the outlook for your industry and how stable your income is. Your fund is the months needed times your monthly expenses plus EMIs.</p>
+          <div class="grid2" id="efIn"></div>
+        </div>
+        <div class="res" id="efOut" aria-live="polite"></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:40px">
+        <table class="tbl ef-tbl">
+          <caption>How months are added</caption>
+          <thead><tr><th scope="col">Start with</th><th scope="col">Dependents</th><th scope="col">Industry</th><th scope="col">Source of income</th></tr></thead>
+          <tbody><tr><td>1 month of monthly expenses</td><td>Yes: add 3 months<br>No: add 0 months</td><td>Dying, few jobs: add 3<br>Dying, many jobs: add 1<br>Growing, few jobs: add 1<br>Growing, many jobs: add 0</td><td>Salary, 1 source: add 3<br>Salary, 2 sources: add 1<br>Salary, 3 sources: add 0<br>Business: add 5</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= HOW IT WORKS ========================= -->
+<section class="sec alt" id="how" aria-labelledby="hw-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hw-h">Seven steps from sign-up to your report.</h2>
+      <p>Everything happens online, in order. Your answers are saved on your device as you go, so you can stop and come back.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><h3>Basic details</h3><p>Name as per PAN, PAN, date of birth and contact details.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Risk profile</h3><p>15 drop-down questions, then a few about your income and expenses.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>KYC</h3><p>We fetch your KYC from the KRA, with your consent.</p></li>
+      <li><span class="num" aria-hidden="true">4</span><h3>Agreement eSign</h3><p>Read the agreement and sign with Aadhaar OTP.</p></li>
+      <li><span class="num" aria-hidden="true">5</span><h3>Payment</h3><p>See the fee, tax and charges, then pay securely.</p></li>
+      <li><span class="num" aria-hidden="true">6</span><h3>Final report</h3><p>Download your Financial Plan report. It is also emailed.</p></li>
+      <li><span class="num" aria-hidden="true">7</span><h3>Survey</h3><p>Tell us how we did.</p></li>
+    </ol>
+    <div class="ask">
+      <div>
+        <h3>What we will ask you</h3>
+        <p class="muted" style="margin-top:10px">Only what we need for your plan. Where an answer is a choice, you pick it from a drop-down.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>For your investment advice</summary>
+          <div><p>15 questions about your savings, experience, reaction to market falls, knowledge and goals. Your answers add up to a Risk Profile Score, which places you in a category and chooses your model portfolios.</p></div>
+        </details>
+        <details>
+          <summary>For your insurance advice</summary>
+          <div><ul>
+            <li><b>Post-tax annual income</b>, for health plan, health cover and personal accident cover recommendations</li>
+            <li><b>Whether you live in a metro city</b>, because the minimum health cover differs</li>
+            <li><b>For term life cover:</b> current age, planned retirement age, monthly expenses excluding EMIs, total loans outstanding, the amount your dependents would need for their life goals after your demise, existing life cover excluding employer cover, and total assets</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary>For your emergency fund</summary>
+          <div><ul>
+            <li>Whether anyone depends on your income</li>
+            <li>Your industry: dying or growing, with few or many jobs</li>
+            <li>Your income source, salary or business, and the number of income sources</li>
+            <li>Your monthly EMIs</li>
+          </ul></div>
+        </details>
+      </div>
+    </div>
+    <div class="row" style="margin-top:48px"><a class="btn btn-primary" href="#apply" data-track="steps">Make my plan</a></div>
+  </div>
+</section>
+
+<!-- ========================= IMPLEMENTATION ========================= -->
+<section class="sec" id="action" aria-labelledby="ac-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ac-h">Putting your plan into action.</h2>
+      <p>You are free to buy the insurance and investments we recommend through any mode, online or offline. We suggest low-commission or no-commission routes, and we receive no commission, directly or indirectly, on anything you buy.</p>
+    </div>
+    <div class="irow"><h3>Health insurance</h3><ul><li>If you can follow up with the insurer yourself, buy directly from the insurer’s website.</li><li>If you want someone to support you during a claim, buy through an agent in your locality, or use a platform such as Ditto or Policybazaar.</li></ul></div>
+    <div class="irow"><h3>Term life and personal accident insurance</h3><p>Buy directly from the insurer’s website. You can also use a platform such as Ditto or Policybazaar.</p></div>
+    <div class="irow"><h3>Investments</h3><ul><li>Always buy direct plans of mutual funds, not regular plans.</li><li>Choose the growth option, not IDCW.</li><li>Prefer low-cost platforms that offer direct mutual fund schemes, or use MF Central.</li></ul></div>
+  </div>
+</section>
+
+<!-- ========================= PRICING ========================= -->
+<section class="sec alt" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head solo"><h2 id="pr-h">One plan, one transparent fee.</h2></div>
+    <div class="price">
+      <div class="price-l">
+        <h3>Make My Plan</h3>
+        <p class="price-amt">₹1,000 to ₹5,000</p>
+        <p>A one-time fee. The price depends on demand, promotional offers and the cost of the service. You see the final fee, the GST and any payment gateway charges before you pay.</p>
+        <div class="row"><a class="btn btn-gold" href="#apply" data-track="pricing">Make my plan</a></div>
+      </div>
+      <div class="price-r">
+        <h3>What the fee covers</h3>
+        <ul class="marks yes">
+          <li>Your risk profile, score and category</li>
+          <li>Your emergency fund amount</li>
+          <li>Health, term life and personal accident cover recommendations, with plans to compare</li>
+          <li>Three model portfolios for short, medium and long-term goals</li>
+          <li>Your SEBI client agreement and payment receipt</li>
+        </ul>
+        <p class="note">You pay only after you eSign the agreement. Pay through the secure payment gateway only; we never ask for payment to a personal account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FAQs ========================= -->
+<section class="sec" id="faqs" aria-labelledby="fq-h">
+  <div class="wrap faq-g">
+    <div class="faq-side">
+      <h2 id="fq-h" style="margin-bottom:20px">Questions, answered.</h2>
+      <p>Can’t find what you need? Call <a href="tel:+917735736380">+91 77357-36380</a> or write to <a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a>, Monday to Saturday, 10 AM to 6 PM.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>What is Make My Plan?</summary><div class="ans"><p>Make My Plan (MMP) is a one-time, low-cost financial plan from Artha Advisory, a SEBI registered investment adviser. You answer questions about your risk appetite and finances, and receive a Financial Plan report with your emergency fund, insurance covers and three model portfolios.</p></div></details>
+      <details><summary>Who should use it?</summary><div class="ans"><p>It is built for people between 18 and 35 who are about to start earning, or have just started, and have some savings or investments. It is not designed for HNIs or UHNIs, NRIs, corporate bodies, or people who are retired or retiring within 10 years. If that is you, use the one-on-one consultation form.</p></div></details>
+      <details><summary>How much does it cost, and when do I pay?</summary><div class="ans"><p>The fee is between ₹1,000 and ₹5,000, depending on demand, offers and the cost of the service. Before you pay, you see the fee, GST and any payment gateway charges. You pay only after you have signed the agreement with your Aadhaar eSign.</p></div></details>
+      <details><summary>Do you earn commission on what you recommend?</summary><div class="ans"><p>No. Artha Advisory does not receive any commission, directly or indirectly, on any insurance or investment you buy. Our only income from Make My Plan is the fee you pay.</p></div></details>
+      <details><summary>Do I have to buy the products through you?</summary><div class="ans"><p>No. You are free to buy through any mode, online or offline. We recommend direct mutual fund plans with the growth option, low-cost platforms or MF Central, and buying insurance directly from the insurer where you can.</p></div></details>
+      <details><summary>Why do you need my PAN and KYC?</summary><div class="ans"><p>SEBI requires investment advisers to complete KYC for every client before giving advice. With your consent, we fetch your KYC from a KYC Registration Agency using your PAN. If your KYC is not complete, we show you how to complete it first.</p></div></details>
+      <details><summary>Will you track my plan after I get the report?</summary><div class="ans"><p>No. Make My Plan is a one-time service. Once you receive your report, our responsibility under this service ends and you are not considered an active client. Revisit your plan, or ask us for a fresh one, after a big change such as marriage, a child, a new job or a home loan.</p></div></details>
+      <details><summary>Does the plan guarantee returns?</summary><div class="ans"><p>No. Investment in securities markets is subject to market risks, and no adviser can promise returns. Be wary of anyone who does. Our model portfolios are reviewed every quarter, and the report shows them as on the report date.</p></div></details>
+      <details><summary>How do I raise a complaint?</summary><div class="ans"><p>Write to our grievance officer at <a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a>. We aim to resolve complaints within 21 working days. If you are not satisfied, you can escalate on SEBI SCORES and then the Online Dispute Resolution portal. See <a href="#disclosures">SEBI disclosures</a> for the details.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CONSULTATION ========================= -->
+<section class="sec consult" id="consult" aria-labelledby="cs-h">
+  <div class="wrap consult-g">
+    <div>
+      <h2 id="cs-h">Want one-on-one advice instead?</h2>
+      <p class="lead2">If you need a bespoke plan, or Make My Plan is not designed for you, tell us what you are looking for. The Artha Advisory team will reach out to understand your needs and let you know if we can serve them.</p>
+      <ul class="marks yes">
+        <li>HNIs and UHNIs who want a bespoke portfolio</li>
+        <li>People retiring within 10 years, or already retired</li>
+        <li>Anyone whose needs go beyond a starter plan</li>
+      </ul>
+    </div>
+    <div class="formbox">
+      <form id="cf" novalidate aria-describedby="cfNote">
+        <div class="grid2">
+          <div class="fld"><label for="c_name">Full name</label><input id="c_name" type="text" autocomplete="name" aria-describedby="c_name_e"><span class="ferr" id="c_name_e"></span></div>
+          <div class="fld"><label for="c_mob">Mobile number</label><input id="c_mob" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" aria-describedby="c_mob_h c_mob_e"><span class="hint" id="c_mob_h">10 digits, without +91</span><span class="ferr" id="c_mob_e"></span></div>
+          <div class="fld"><label for="c_mail">Email</label><input id="c_mail" type="email" autocomplete="email" aria-describedby="c_mail_e"><span class="ferr" id="c_mail_e"></span></div>
+          <div class="fld"><label for="c_city">City</label><input id="c_city" type="text" autocomplete="address-level2" aria-describedby="c_city_e"><span class="ferr" id="c_city_e"></span></div>
+          <div class="fld span2"><label for="c_need">What are you looking for?</label>
+            <select id="c_need" aria-describedby="c_need_e"><option value="">Select</option><option>A bespoke portfolio (HNI or UHNI)</option><option>Retirement planning, retiring within 10 years</option><option>Advice as an NRI</option><option>Ongoing advice and reviews</option><option>Something else</option></select><span class="ferr" id="c_need_e"></span></div>
+          <div class="fld span2"><label for="c_msg">Tell us a little more (optional)</label><textarea id="c_msg" maxlength="600"></textarea></div>
+        </div>
+        <label class="check"><input type="checkbox" id="c_ok" aria-describedby="c_ok_e"><span>I agree that Artha Advisory may contact me by phone, SMS or email about my request.</span></label>
+        <span class="ferr" id="c_ok_e"></span>
+        <div class="row"><button class="btn btn-primary" type="submit">Request a consultation</button></div>
+        <p class="note" id="cfNote">We use these details only to respond to your request.</p>
+      </form>
+      <div id="cfOk" hidden tabindex="-1">
+        <h3 style="margin-bottom:10px">Thank you. We have your request.</h3>
+        <p class="muted">The Artha Advisory team will contact you to understand your needs, and let you know if we can serve them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ABOUT ========================= -->
+<section class="sec" id="about" aria-labelledby="ab-h">
+  <div class="wrap about-g">
+    <h2 id="ab-h">Artha Advisory, the firm behind Make My Plan.</h2>
+    <div class="txt">
+      <p>Artha, in Sanskrit, means wealth with purpose: money that serves the life you want to live.</p>
+      <p>Artha Advisory is an investment advisory firm registered with the Securities and Exchange Board of India (Reg. No. INA000022251) and enlisted with BSE (Enlistment No. 2479). We are paid only by the fees our clients pay us, never by commissions.</p>
+      <p>Make My Plan is our product for people starting out. It follows our documented process: risk profiling under our Client Risk Profiling Process, insurance needs from our Advice Logic, an emergency fund, and model portfolios from our Investment thesis, which we review every quarter.</p>
+      <div class="people">
+        <div><b>Preetam Mohanty</b><span>Principal Officer and Customer Care</span></div>
+        <div><b>Subhalaxmi Raul</b><span>Compliance Officer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= SEBI DISCLOSURES ========================= -->
+<section class="sec alt" id="disclosures" aria-labelledby="ds-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ds-h">SEBI disclosures and grievance redressal.</h2>
+      <p>The information SEBI asks every registered investment adviser to publish, so you can check who we are and know what to do if something goes wrong.</p>
+    </div>
+
+    <div class="disc-b">
+      <h3>Grievance redressal contacts</h3>
+      <p class="muted">These details help you approach us directly before filing a complaint with SEBI. See the <a href="https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20241209-41" target="_blank" rel="noopener">BSE notice</a> for more.</p>
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table class="tbl">
+          <caption class="sr">Grievance redressal contacts</caption>
+          <thead><tr><th scope="col">Designation</th><th scope="col">Contact person</th><th scope="col">Phone</th><th scope="col">Email</th><th scope="col">Working hours</th></tr></thead>
+          <tbody>
+            <tr><td>Customer Care</td><td>Preetam Mohanty</td><td><a href="tel:+917735736380">+91 77357-36380</a></td><td><a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a></td><td>Mon–Sat, 10 AM to 6 PM</td></tr>
+            <tr><td>Compliance Officer</td><td>Subhalaxmi Raul</td><td><a href="tel:+917609887077">+91 76098-87077</a></td><td><a href="mailto:co@arthaadvisoryia.com">co@arthaadvisoryia.com</a></td><td>Mon–Sat, 10 AM to 6 PM</td></tr>
+            <tr><td>Principal Officer</td><td>Preetam Mohanty</td><td><a href="tel:+917735736380">+91 77357-36380</a></td><td><a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a></td><td>Mon–Sat, 10 AM to 6 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Registered office: Plot no. 604/2205/6799 &amp; 603/2208/6800, At-Amalapada, Old Bus Stand, Angul, Bhubaneswar, Odisha, 759122</p>
+    </div>
+
+    <div class="disc-b">
+      <h3>How to escalate a complaint</h3>
+      <ol class="esc">
+        <li><b>Write to us first</b><p>Email <a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a> or call our grievance officer. We aim to resolve every grievance within 21 working days of receiving it.</p></li>
+        <li><b>SEBI SCORES</b><p>If it is not resolved in time, lodge it on <a href="https://scores.sebi.gov.in" target="_blank" rel="noopener">scores.sebi.gov.in</a>. It is reviewed first by the IAASB and then by SEBI.</p></li>
+        <li><b>Online Dispute Resolution</b><p>If you are still not satisfied, seek online conciliation or arbitration on the <a href="https://smartodr.in" target="_blank" rel="noopener">SMART ODR portal</a>.</p></li>
+      </ol>
+      <p class="note">Physical complaints can be sent to the Office of Investor Assistance and Education, Securities and Exchange Board of India, SEBI Bhavan, Plot No. C4-A, ‘G’ Block, Bandra-Kurla Complex, Bandra (E), Mumbai 400 051.</p>
+    </div>
+
+    <div class="disc-b">
+      <h3>Investor charter for investment advisers</h3>
+      <p class="muted">A summary of the charter SEBI requires investment advisers to share with every client. See SEBI’s <a href="https://investor.sebi.gov.in/investment_advisor.html" target="_blank" rel="noopener">investor pages on investment advisers</a> for the full text.</p>
+      <div class="charter" style="margin-top:16px">
+        <details><summary>Vision and mission</summary><div><p><b>Vision:</b> Invest with knowledge and safety.</p><p><b>Mission:</b> Every investor should be able to choose investment products that suit their needs, manage and monitor them to meet their goals, access reports and enjoy financial wellness.</p></div></details>
+        <details><summary>What an investment adviser does for you</summary><div><ul class="cols2">
+          <li>Signs a written agreement with you covering fees, conflicts of interest and confidentiality</li>
+          <li>Profiles your risk without bias and checks that advice suits you</li>
+          <li>Completes your KYC and shares the agreement during onboarding</li>
+          <li>Discloses its business, affiliations, compensation, conflicts and use of AI tools</li>
+          <li>Gives suitable, honest advice and discloses material facts</li>
+          <li>Cautions you about complex or high-risk products</li>
+          <li>Keeps your information confidential and keeps to service timelines</li>
+          <li>Does not discriminate among clients using the same services</li>
+          <li>Employs qualified, certified staff and deals with you only through official numbers</li>
+          <li>Keeps records of advice and follows the advertisement code</li>
+          <li>Has an annual audit and publishes complaint status and registration details on its website</li>
+        </ul></div></details>
+        <details><summary>Your rights as an investor</summary><div><ol class="cols2">
+          <li>Privacy and confidentiality</li><li>Transparent practices</li><li>Fair and equitable treatment</li><li>Adequate information</li><li>Initial and continuing disclosure</li><li>Fair and true advertising</li><li>Awareness of service parameters and turnaround times</li><li>To be informed of the timeline for each service</li><li>To be heard and get satisfactory grievance redressal</li><li>Suitable financial products</li><li>To exit from a product or service</li><li>Clear guidance and caution notices for complex or high-risk products</li><li>Additional protection for vulnerable consumers</li><li>To give feedback on products and services</li><li>Protection from coercive, unfair or one-sided clauses in agreements</li>
+        </ol></div></details>
+        <details><summary>Do’s for investors</summary><div><ul class="cols2">
+          <li>Deal only with SEBI registered investment advisers</li><li>Check the adviser’s registration certificate and SEBI registration number</li><li>Pay advisory fees only through banking channels and keep signed receipts</li><li>Insist on risk profiling before accepting advice</li><li>Ask questions and clear your doubts before acting</li><li>Weigh risk, return and liquidity before investing</li><li>Insist on written, signed terms</li><li>Stay vigilant in your transactions</li><li>Approach the right authority for grievances</li><li>Report any adviser who promises assured or guaranteed returns</li><li>Know your right to exit, to seek guidance and to give feedback</li><li>Know that clauses contrary to regulations do not bind you</li>
+        </ul></div></details>
+        <details><summary>Don’ts for investors</summary><div><ul class="cols2">
+          <li>Don’t act on stock tips presented as advice</li><li>Don’t give money for investment to the adviser</li><li>Don’t believe promises of assured or high returns</li><li>Don’t act on advertisements or market rumours</li><li>Don’t act only on calls or messages from advisers, or because of repeated calls</li><li>Don’t accept incentives or gifts</li><li>Don’t invest in anything that does not match your goals or risk appetite</li><li>Don’t share trading, demat or bank account credentials with the adviser</li>
+        </ul></div></details>
+      </div>
+    </div>
+
+    <div class="disc-b">
+      <h3>Complaint data</h3>
+      <p class="muted">Published every month, by the 7th of the following month, in the format SEBI prescribes.</p>
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table class="tbl" id="cmpTbl">
+          <caption id="cmpCap">Data for the month ending —</caption>
+          <thead><tr><th scope="col">Sr. no.</th><th scope="col">Received from</th><th scope="col" class="n">Pending at the end of last month</th><th scope="col" class="n">Received</th><th scope="col" class="n">Resolved*</th><th scope="col" class="n">Total pending#</th><th scope="col" class="n">Pending more than 3 months</th><th scope="col" class="n">Average resolution time^ (days)</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="cmpNote">* Includes complaints of previous months resolved in the current month. # Includes complaints pending as on the last day of the month. ^ Total days taken to resolve each complaint in the month, divided by the number of complaints resolved in the month.</p>
+    </div>
+
+    <div class="disc-b legal">
+      <h3>Disclaimer and disclosure to clients</h3>
+      <p class="warn">Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p>
+      <p>Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.</p>
+      <p>Insurance products, and our advice on them, are not under the regulatory purview of SEBI. No recourse is available with SEBI for grievances related to them.</p>
+      <p>Artha Advisory does not receive any commission, directly or indirectly, on any insurance or investment product you buy, and has no arrangement with any product provider. You are free to implement our advice through any mode or platform.</p>
+      <p>Make My Plan is a one-time service based on the information you provide as on the report date. Artha Advisory does not monitor or update the plan after delivering it. Model portfolios and recommended insurance plans are reviewed every quarter and are shown as on the report date.</p>
+      <p>Artha Advisory does not handle client funds or securities, and will never ask you to transfer money to any account other than through the secure payment step for its advisory fee.</p>
+      <dl class="regdl">
+        <div><dt>Investment adviser</dt><dd>Artha Advisory (Non-Individual)<br>SEBI Reg. No. INA000022251<br>BSE Enlistment No. 2479</dd></div>
+        <div><dt>Principal Officer</dt><dd>Preetam Mohanty<br>+91 77357-36380<br>contacts@arthaadvisoryia.com</dd></div>
+        <div><dt>Compliance Officer</dt><dd>Subhalaxmi Raul<br>+91 76098-87077<br>co@arthaadvisoryia.com</dd></div>
+      </dl>
+    </div>
+
+    <div class="disc-b">
+      <h3>SEBI references</h3>
+      <ul class="links">
+        <li><a href="https://www.sebi.gov.in/legal/master-circulars/jun-2025/master-circular-for-investment-advisers_94821.html" target="_blank" rel="noopener">Master circular for investment advisers</a></li>
+        <li><a href="https://www.sebi.gov.in/sebi_data/faqfiles/aug-2025/1755174193178.pdf" target="_blank" rel="noopener">FAQs on SEBI registered investment advisers</a></li>
+        <li><a href="https://investor.sebi.gov.in/investment_advisor.html" target="_blank" rel="noopener">Understanding investment advisers</a></li>
+        <li><a href="https://scores.sebi.gov.in" target="_blank" rel="noopener">SEBI SCORES</a></li>
+        <li><a href="https://smartodr.in" target="_blank" rel="noopener">SMART ODR portal</a></li>
+        <li><a href="https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20241209-41" target="_blank" rel="noopener">BSE notice on IA grievance details</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div><!-- /home -->
+
+<!-- ========================= ONBOARDING (7 pages) ========================= -->
+<div id="apply-view" hidden>
+  <section class="apply" aria-labelledby="apply-h">
+    <div class="wrap apply-g">
+      <aside class="apply-side">
+        <a class="back" href="#top">Back to home</a>
+        <h1 id="apply-h" tabindex="-1">Make my plan</h1>
+        <p>Seven pages, in order. Your answers are saved on this device as you go.</p>
+        <ol class="stepper" id="stepper" aria-label="Progress"></ol>
+        <p class="side-help">Need help? Call <a href="tel:+917735736380">+91 77357-36380</a> or email <a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a>, Mon–Sat, 10 AM to 6 PM.</p>
+      </aside>
+      <div>
+        <div class="mprog" id="mprog" aria-hidden="true"></div>
+        <p class="step-count" id="stepCount" aria-live="polite"></p>
+        <div class="demo-note" id="demoNote" hidden></div>
+        <div class="wz-card">
+          <form id="wz" novalidate>
+            <div id="wzBody"></div>
+            <div class="form-err" id="wzErr" role="alert"></div>
+            <div class="wz-nav" id="wzNav">
+              <button type="button" class="btn btn-outline" id="wzBack">Back</button>
+              <button type="submit" class="btn btn-primary" id="wzNext">Continue</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand" href="#top" aria-label="Make My Plan, home">
+          <svg aria-hidden="true"><use href="#mk"/></svg>
+          <span class="brand-t"><b>Make My Plan<i>MMP</i></b><small>A product of Artha Advisory</small></span>
+        </a>
+        <p>A low-cost, one-time financial plan for people starting out on their investing and financial planning journey.</p>
+        <p class="row" style="margin-top:8px"><a class="btn btn-gold" href="#apply" data-track="footer">Make my plan</a></p>
+      </div>
+      <div>
+        <h2 class="f-h">Contact</h2>
+        <ul>
+          <li><a href="tel:+917735736380">+91 77357-36380</a></li>
+          <li><a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a></li>
+          <li><a href="https://www.arthaadvisoryia.com" rel="noopener">www.arthaadvisoryia.com</a></li>
+          <li>Mon–Sat, 10 AM to 6 PM</li>
+          <li>Plot no. 604/2205/6799 &amp; 603/2208/6800, At-Amalapada, Old Bus Stand, Angul, Bhubaneswar, Odisha, 759122</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-h">Explore</h2>
+        <ul>
+          <li><a href="#for-you">Who it’s for</a></li>
+          <li><a href="#receive">What you get</a></li>
+          <li><a href="#advice">How advice works</a></li>
+          <li><a href="#how">Steps</a></li>
+          <li><a href="#action">Putting it into action</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#consult">One-on-one advice</a></li>
+          <li><a href="#about">About Artha Advisory</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-h">Regulatory</h2>
+        <ul>
+          <li><a href="#disclosures">SEBI disclosures</a></li>
+          <li><a href="#disclosures">Investor charter</a></li>
+          <li><a href="#cmpTbl">Complaint data</a></li>
+          <li><a href="https://scores.sebi.gov.in" target="_blank" rel="noopener">SEBI SCORES</a></li>
+          <li><a href="https://smartodr.in" target="_blank" rel="noopener">SMART ODR portal</a></li>
+          <li><a href="https://investor.sebi.gov.in/investment_advisor.html" target="_blank" rel="noopener">Understanding investment advisers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-legal">
+      <p class="warn">Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p>
+      <p>Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors. Artha Advisory is a SEBI registered investment adviser, Reg. No. INA000022251, BSE Enlistment No. 2479. Insurance products are not under the regulatory purview of SEBI.</p>
+      <p>Accessibility: we aim to meet WCAG 2.1 Level AA. Use the text size and dark mode controls at the top of the page. To report a barrier, email <a href="mailto:contacts@arthaadvisoryia.com">contacts@arthaadvisoryia.com</a>.</p>
+      <p>© <span id="yr">2026</span> Artha Advisory. Make My Plan (MMP) is a product of Artha Advisory.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   CONFIGURATION — complete these before going live
+   ===================================================================== */
+const CFG = {
+  // HTTPS endpoint that receives every record as JSON: Register A (leads), Register B (clients) and click events.
+  // The backend should also send the notification email to contacts@arthaadvisoryia.com on each submission.
+  endpoint: '',
+  // KRA KYC lookup (Artha Advisory is registered with NDML). POST {pan, name, dob} -> {status: 'complied' | 'not_complied'}
+  kycEndpoint: '',
+  // Aadhaar eSign provider. POST {record} -> {redirectUrl}. Return to this page with ?esign=success
+  esignEndpoint: '',
+  // Payment gateway order API. POST {amount, breakup, record} -> {redirectUrl}. Return with ?payment=success&ref=...&mode=...
+  paymentEndpoint: '',
+  fee: 1999,          // Make My Plan fee in rupees before GST. CONFIRM the current price (policy range ₹1,000 to ₹5,000).
+  gstPct: 18,         // GST on advisory services
+  gatewayPct: 0,      // Payment gateway charges passed on to the client, if any (% of fee + GST)
+  surveyUrl: 'https://forms.gle/Wjzw8LFwzYLkM6PE9',
+  reviewUrl: '',      // Google review link, if available
+  agreementHTML: '',  // Paste the full client agreement in SEBI's prescribed format (HTML). Until then, the key terms are shown.
+  // Model portfolio constituents from the Investment thesis, reviewed quarterly. Example: A: [{name:'Fund name', weight:60}]
+  portfolios: {A:[],B:[],C:[],D:[],E:[],F:[],G:[],H:[]},
+  // Monthly complaint data (SEBI format). Example: {month:'October 2026', rows:[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]], impersonation:'Nil'}
+  complaints: {month:'', rows:null, impersonation:''}
+};
+const LIVE = {kyc: !!CFG.kycEndpoint, esign: !!CFG.esignEndpoint, pay: !!CFG.paymentEndpoint};
+
+/* =====================================================================
+   POLICY DATA (Client Risk Profiling Process and Advice Logic)
+   ===================================================================== */
+const FIRM = {name:'Artha Advisory', regNo:'INA000022251', bse:'2479', type:'Non-Individual',
+  address:'Plot no. 604/2205/6799 & 603/2208/6800, At-Amalapada, Old Bus Stand, Angul, Bhubaneswar, Odisha, 759122',
+  phone:'+91 77357-36380', email:'contacts@arthaadvisoryia.com', web:'www.arthaadvisoryia.com',
+  po:['Preetam Mohanty','+91 77357-36380','contacts@arthaadvisoryia.com'], co:['Subhalaxmi Raul','+91 76098-87077','co@arthaadvisoryia.com']};
+const Q=[["How much % of monthly income are you saving currently?",["Nil","Less than 10%","10% to 40%","More than 40%"]],["Where would you like to invest the majority of your surplus income?",["Savings account / Fixed deposit","EPF / PPF / NPS / Post Office Scheme","Bonds / Debt Mutual Fund","Direct Stock / Equity Mutual Fund","Unlisted Shares / Crypto / Foreign Equity / P2P Lending"]],["If the market goes down by 10%, what steps would you take?",["Sell and exit","Hold my investments","Invest more"]],["You have invested in a share that you expected to become a multi-bagger in 5 years. The share dips 30% after you have invested in it. What would you do now?",["Sell","Wait and watch","Buy more"]],["Which of the statements would best describe your level of knowledge as an investor?",["I don’t understand any investment terminology","I am not very familiar with investment options and financial planning","I know and understand how to invest in stocks and mutual funds","I know basic investment principles and trade in shares","I have been an experienced investor and able to explain terms like Alpha, Beta, Standard Deviation and Technical Analysis"]],["When it comes to investing in stocks, bonds, mutual funds and ETFs, I would consider myself:",["Very inexperienced","Somewhat inexperienced","Somewhat experienced","Experienced","Very experienced"]],["Generally, I prefer investments with little or no fluctuations in value, and I am willing to accept the lower return associated with these investments.",["Strongly agree","Agree","Somewhat agree","Disagree","Strongly disagree"]],["Which of the below describes your awareness?",["I never read the finance section of the newspaper or follow any online finance content or news","I follow my portfolio value and the market index regularly","I closely follow and read most business and finance articles and follow the companies I have invested in"]],["In how many years would you have met all your financial commitments (retirement and other goals)?",["More than 20 years","10 to 20 years","5 to 10 years","Less than 5 years"]],["What is your approach to taking a financial decision?",["Take a random guess","Seek friendly advice","Take an educated guess","Analyse various options with calculation, cost-benefit, opportunity cost, etc."]],["Excluding your house, your savings including your EPF and NPS would:",["Hardly be anything significant","Be less than 6 months of take-home income","Be between 6 to 15 months of take-home income","Be between 16 to 36 months of take-home income","Be more than 36 months of take-home income"]],["Do you own a house?",["I live in a rented or company house","I live in my parents’ house","I have a house but I will buy a better one in future","I own a house and I will keep it"]],["When do you expect to start withdrawing your investments?",["Less than 3 years","Between 3 to 7 years","More than 7 years"]],["What percentage of your total net worth do you feel comfortable investing in higher-risk assets (small-cap stocks, unlisted shares, P2P lending, crypto coins)?",["Less than 20%","20% to 50%","More than 50%"]],["What factor is most important to you while choosing an investment?",["Preservation of capital (invested amount)","Regular income","Regular income and marginal capital appreciation","Highest potential return"]]];
+const CAT=[
+  {min:30,max:50,name:'Conservative',mmp:'Conservative',desc:'Prefers safety, with a low tolerance for losses.',strategy:'Fixed income, with low or no exposure to equity depending on goal feasibility (index funds, large-cap allocation). Capital protection is the primary intention.',p:['A','C','F']},
+  {min:51,max:70,name:'Moderate',mmp:'Moderate',desc:'A balanced approach to risk, with some equity allocation.',strategy:'Large-cap equity, a small allocation to small and mid-cap, and a debt mix.',p:['B','D','G']},
+  {min:71,max:95,name:'Moderately aggressive',mmp:'Aggressive',desc:'A high allocation to equity, with some debt.',strategy:'Large-cap equity, small and mid-cap, some debt, and exposure to global markets.',p:['B','E','H']},
+  {min:96,max:120,name:'Very aggressive',mmp:'Aggressive',desc:'Seeks high returns and tolerates volatility.',strategy:'Growth stocks, sectoral funds, alternatives, small and mid-cap, global markets and specialised investment funds.',p:['B','E','H']}
+];
+const RISKC=['#6E9C84','#C9A24B','#C47A3A','#9C3B2E'];
+const HORIZON=[['Short-term portfolio','Goals up to 3 years away, such as a holiday'],['Medium-term portfolio','Goals 3 to 7 years away, such as a car'],['Long-term portfolio','Goals over 7 years away, such as retirement']];
+const HEALTH=[["ICICI Elevate","Aditya Birla Activ One Max","Niva Bupa ReAssure 3.0"],["HDFC Ergo OptimaSecure+","Aditya Birla Activ One Max","Niva Bupa ReAssure 3.0"],["HDFC Ergo OptimaSecure+","Niva Bupa ReAssure 3.0","SBI General Super Health Platinum Infinite"]];
+const HFEAT=["No room rent cap","Day care procedures","Domiciliary hospitalisation","Refill (restore) benefit","Emergency road ambulance","60 days pre and 180 days post hospitalisation cover","Modern treatments","Non-payable items covered","No co-payment","Deductibles, only if required","Nearby hospitals in the insurer’s network"];
+const TERM=[["ICICI Pru iProtect Smart Plus",["Four variant options","Accidental death benefit up to ₹2 crore","Critical illness benefit","Life stage benefit: marriage, child birth or adoption, home loan","Terminal illness benefit","HIV/AIDS covered","Insta payout","Premium deferment up to 12 months","Smart exit benefit"]],["HDFC Life Click 2 Protect Supreme Plus",["Premium deferment up to 12 months","Critical illness waiver add-on","Parent Secure and Parent Protect care","Spouse cover add-on","Terminal illness benefit up to age 80","Return of premium option add-on","Accidental death benefit add-on"]],["Axis Max Life Smart Term Plan Plus",["6 plan variants","Insta payment","Critical illness and disability rider, 64 conditions, up to ₹40 lakh","200% premium return with special exit value","Optional women’s benefits","Income protection cover","Inbuilt terminal illness cover","Accidental death benefit add-on"]]];
+const PA=[["Niva Bupa Personal Accident",["Cover from ₹5 lakh to ₹10 crore","Emergency accidental hospitalisation","Emergency road ambulance","Loan protector","Adventure sports cover","Children’s education cover","Children’s marriage cover","Comatose cover and burn benefit","Bonus on sum assured","Elderly care","Modifications to home or vehicle"]],["Aditya Birla Activ Secure Plan",["Cover from ₹5 lakh to ₹20 crore","Optional emergency accidental hospitalisation","Emergency road ambulance","Loan protector","Adventure sports cover","Children’s education cover","Children’s marriage not covered","Comatose cover","Inbuilt bonus on sum assured","Burn benefit"]],["ICICI Lombard Family Shield",["Cover from ₹5 lakh to ₹1 crore","Emergency accidental hospitalisation","Emergency road ambulance","Loan protector available","Adventure sports covered","Children’s education cover","Children’s marriage not covered","Comatose cover","Bonus on sum assured","Comparatively cheaper","Assault, mysterious disappearance and burn benefits"]]];
+const INDUSTRY={'Dying/Few Jobs':{m:3,t:'Shrinking industry, few jobs'},'Dying/Many Jobs':{m:1,t:'Shrinking industry, many jobs'},'Growing/Few Jobs':{m:1,t:'Growing industry, few jobs'},'Growing/Many Jobs':{m:0,t:'Growing industry, many jobs'}};
+const IND_OPTS=[['Dying/Few Jobs','Dying industry, few jobs'],['Dying/Many Jobs','Dying industry, many jobs'],['Growing/Few Jobs','Growing industry, few jobs'],['Growing/Many Jobs','Growing industry, many jobs']];
+const ASSUMP={inflation:0.07,equity:0.12,termRound:500000};
+const IMPL={health:'If you can follow up with the insurer yourself, buy directly from the insurer’s website. If you want someone to support you during a claim, buy through an agent in your locality or a platform such as Ditto or Policybazaar.',protect:'Buy directly from the insurer’s website. You can also use a platform such as Ditto or Policybazaar.',invest:'Always buy direct plans of mutual funds, not regular plans, and choose the growth option, not IDCW. Prefer low-cost platforms that offer direct plans, or use MF Central.'};
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const STD_WARN='Investment in securities market are subject to market risks. Read all the related documents carefully before investing.';
+const IAASB_TXT='Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.';
+
+/* =====================================================================
+   Helpers
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const trimN=(v,dp)=>Number(v.toFixed(dp)).toLocaleString('en-IN',{maximumFractionDigits:dp});
+const inr=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
+const pct=v=>trimN(v*100,2);
+const inr2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function inrShort(x){const a=Math.abs(x);if(a>=1e7)return(x<0?'−':'')+'₹'+trimN(a/1e7,2)+' crore';if(a>=1e5)return(x<0?'−':'')+'₹'+trimN(a/1e5,2)+' lakh';return inr(x)}
+function fmtDate(iso,withTime){if(!iso)return'—';const d=new Date(iso);if(isNaN(d))return'—';return withTime?d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function calcAge(v){if(!v)return'';const d=new Date(v+'T00:00:00');if(isNaN(d))return'';const t=new Date();let a=t.getFullYear()-d.getFullYear();const m=t.getMonth()-d.getMonth();if(m<0||(m===0&&t.getDate()<d.getDate()))a--;return a>=0&&a<120?String(a):''}
+function toast(msg){const t=$('#toast');t.textContent=msg;clearTimeout(toast.t);toast.t=setTimeout(()=>t.textContent='',4000)}
+async function postJSON(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(()=>({}))}
+function send(body){if(!CFG.endpoint)return;postJSON(CFG.endpoint,body).catch(()=>{})}
+
+/* =====================================================================
+   Advice logic (single source of truth)
+   ===================================================================== */
+function band(score){return score==null?null:CAT.find(c=>score>=c.min&&score<=c.max)||null}
+function riskScore(ans){let t=0;for(let i=0;i<15;i++){const v=+ans[i];if(!v)return null;t+=v*2}return t} // a=2, b=4, c=6, d=8, e=10
+function hlv(exp,age,ret){const i=((1+ASSUMP.equity)/(1+ASSUMP.inflation)-1)/12,n=Math.max(0,ret-age)*12;if(!n||!exp)return 0;return exp*(1-Math.pow(1+i,-n))/i}
+function efMonths(o){const parts=[{lab:'Starting point',m:1}];
+  parts.push(o.dep==='Yes'?{lab:'Family depends on you',m:3}:{lab:'No dependents',m:0});
+  const I=INDUSTRY[o.ind];if(I)parts.push({lab:I.t,m:I.m});
+  if(o.src==='Business')parts.push({lab:'Business income',m:5});
+  else{const n=String(o.nsrc||'1');parts.push({lab:n==='1'?'One income source':n==='2'?'Two income sources':'Three income sources',m:n==='1'?3:n==='2'?1:0})}
+  return{parts,months:parts.reduce((t,p)=>t+p.m,0)}}
+const healthBand=inc=>inc<=500000?0:inc<=1500000?1:2;
+const healthCover=(inc,metro)=>inc>1500000?(metro?2500000:1500000):(metro?1500000:1000000);
+const paCover=inc=>inc<750000?0:inc<=1500000?5000000:10000000;
+function advice(d){
+  const v=k=>{const x=parseFloat(d[k]);return isFinite(x)&&x>0?x:0};
+  const age=+d.age||0,inc=v('inc_post'),metro=d.metro==='Yes',exp=v('mexp'),emi=v('emi'),ret=v('ret_age');
+  const loan=v('loan'),goal=v('goal'),cover=v('cover'),assets=v('assets');
+  const h=hlv(exp,age,ret),need=h+loan+goal-cover-assets,termCover=need>0?Math.ceil(need/ASSUMP.termRound)*ASSUMP.termRound:0;
+  const ef=efMonths({dep:d.dep,ind:d.ind4,src:d.src,nsrc:d.nsrc});
+  const ans=[];for(let i=0;i<15;i++)ans.push(d['q'+i]);
+  const score=riskScore(ans),cat=band(score);
+  return{age,inc,metro,exp,emi,ret,loan,goal,cover,assets,netWorth:assets-loan,outflow:exp+emi,ef,fund:ef.months*(exp+emi),
+    hb:healthBand(inc),hcover:healthCover(inc,metro),pa:paCover(inc),hlv:h,need,termCover,score,cat}}
+
+/* Shared UI pieces */
+function meterHTML(score){
+  const w=CAT.map(c=>((c.max===120?120:c.max+.5)-(c.min===30?30:c.min-.5))/90*100);
+  return `<div class="meter" role="img" aria-label="Score ${score} on a scale of 30 to 120">
+    <div class="meter-pin" style="left:${clamp((score-30)/90*100,3,97).toFixed(2)}%">${score}</div>
+    <div class="meter-track">${CAT.map((c,i)=>`<i style="flex:0 0 calc(${w[i].toFixed(2)}% - 3px);background:${RISKC[i]}"></i>`).join('')}</div>
+    <div class="meter-lab" aria-hidden="true">${CAT.map((c,i)=>`<span class="${score>=c.min&&score<=c.max?'on':''}" style="flex:0 0 calc(${w[i].toFixed(2)}% - 3px)">${c.name}<br>${c.min}–${c.max}</span>`).join('')}</div></div>`}
+function monthsHTML(ef){return `<div class="months" role="img" aria-label="${ef.months} months in total">${ef.parts.map((p,i)=>p.m>0
+  ?`<div class="mg"><div class="bl">${'<i></i>'.repeat(p.m)}</div><div class="lb"><b>${i===0?p.m:'+'+p.m}</b> ${esc(p.lab)}</div></div>`
+  :`<div class="mg zero"><div class="lb"><b>+0</b> ${esc(p.lab)}</div></div>`).join('')}</div>`}
+function plansHTML(arr){return arr.map(p=>`<div><h5>${esc(p[0])}</h5><ul>${p[1].map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`).join('')}
+const ol=a=>`<ol class="plist">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+
+/* =====================================================================
+   Display settings: text size and theme
+   ===================================================================== */
+(function(){
+  let pref={};try{pref=JSON.parse(localStorage.getItem('mmp-display')||'{}')}catch(e){}
+  const root=document.documentElement,tb=$('#themeBtn');
+  const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(){root.dataset.fs=pref.fs||'0';if(pref.theme)root.dataset.theme=pref.theme;
+    $$('.a11y [data-fs]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fs===(pref.fs||'0'))));
+    tb.setAttribute('aria-pressed',String(isDark()))}
+  $$('.a11y [data-fs]').forEach(b=>b.addEventListener('click',()=>{pref.fs=b.dataset.fs;save();apply()}));
+  tb.addEventListener('click',()=>{pref.theme=isDark()?'light':'dark';save();apply()});
+  function save(){try{localStorage.setItem('mmp-display',JSON.stringify(pref))}catch(e){}}
+  apply();
+})();
+
+/* =====================================================================
+   Header, menu, active section, source tracking
+   ===================================================================== */
+const hdr=$('#hdr'),menuBtn=$('#menuBtn'),navlist=$('#navlist');
+const onScroll=()=>hdr.classList.toggle('scrolled',window.scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
+menuBtn.addEventListener('click',()=>{const o=navlist.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o))});
+function closeMenu(){navlist.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+navlist.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navlist.classList.contains('open')){closeMenu();menuBtn.focus()}});
+if('IntersectionObserver' in window){
+  const links=$$('.navlist a[href^="#"]:not(.btn)'),map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(en.target.id);if(a)a.classList.add('on')}}),{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
+}
+// Capture where visitors come from (utm_source / ref) and count clicks on each platform
+const SRC=(function(){const p=new URLSearchParams(location.search);let s={source:p.get('utm_source')||p.get('ref')||'',medium:p.get('utm_medium')||'',campaign:p.get('utm_campaign')||''};
+  try{if(s.source)sessionStorage.setItem('mmp-src',JSON.stringify(s));else s=Object.assign(s,JSON.parse(sessionStorage.getItem('mmp-src')||'{}'))}catch(e){}
+  if(!s.source){try{s.source=document.referrer?new URL(document.referrer).hostname:'direct'}catch(e){s.source='direct'}}return s})();
+function track(event,extra){try{const k='mmp-clicks',c=JSON.parse(localStorage.getItem(k)||'{}'),key=SRC.source+'|'+event;c[key]=(c[key]||0)+1;localStorage.setItem(k,JSON.stringify(c))}catch(e){}
+  send(Object.assign({type:'event',event,at:new Date().toISOString(),source:SRC},extra||{}))}
+track('visit');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(a)track('cta_click',{placement:a.dataset.track})});
+$('#yr').textContent=new Date().getFullYear();
+
+/* =====================================================================
+   Hero: sample report
+   ===================================================================== */
+const SAMPLE={name:'Ananya',age:'27',inc_post:'960000',metro:'No',mexp:'32000',emi:'8000',ret_age:'60',loan:'400000',goal:'2500000',cover:'0',assets:'350000',dep:'Yes',ind4:'Growing/Many Jobs',src:'Salary',nsrc:'1'};
+[3,4,2,2,3,3,3,2,1,4,2,2,3,2,3].forEach((v,i)=>SAMPLE['q'+i]=v);
+(function(){
+  const a=advice(SAMPLE),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#pMeta').textContent=`Age ${a.age}, Bhubaneswar, salaried, one dependent`;
+  $('#pCat').textContent=`${a.cat.name}, ${a.score} of 120`;
+  const rows=[
+    ['Emergency fund',`${a.ef.months} months of expenses plus EMIs`,a.fund,inr],
+    ['Health insurance','Minimum sum insured',a.hcover,inrShort],
+    ['Term life insurance','Additional cover, rounded up',a.termCover,inrShort],
+    ['Personal accident','Minimum cover',a.pa,inrShort],
+    ['Model portfolios','Short, medium and long term',null,()=>a.cat.p.join('  ')]
+  ];
+  $('#pRows').innerHTML=rows.map((r,i)=>`<li style="--d:${i}"><div><b>${r[0]}</b><small>${r[1]}</small></div><strong data-v="${r[2]??''}" data-i="${i}">${reduce||r[2]==null?r[3](r[2]):r[3](0)}</strong></li>`).join('');
+  const meter=$('#pMeter');meter.innerHTML=meterHTML(a.score);
+  if(reduce)return;
+  const pin=$('.meter-pin',meter),target=pin.style.left;pin.style.left='3%';
+  $('#paper').classList.add('anim');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{pin.style.left=target}));
+  $$('#pRows strong[data-v]').forEach(el=>{const v=+el.dataset.v,i=+el.dataset.i;if(!el.dataset.v)return;const fmt=rows[i][3],start=performance.now()+350+i*160,dur=900;
+    (function tick(now){const t=clamp((now-start)/dur,0,1),e=1-Math.pow(1-t,3);el.textContent=fmt(t>=1?v:Math.round(v*e/1000)*1000);if(t<1)requestAnimationFrame(tick)})(performance.now())});
+})();
+
+/* =====================================================================
+   Advice explorer
+   ===================================================================== */
+// Tabs (with arrow-key support)
+(function(){const tabs=$$('#tabs [role=tab]');
+  function sel(i,focus){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus()}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(i+1)%tabs.length;if(e.key==='ArrowLeft')k=(i-1+tabs.length)%tabs.length;if(e.key==='Home')k=0;if(e.key==='End')k=tabs.length-1;if(k!=null){e.preventDefault();sel(k,true)}})});
+})();
+// Investments
+(function(){
+  const GB=[0,.2278,.45,.7278,1],gp=(f,r)=>{const t=Math.PI*(1-f);return[(150+r*Math.cos(t)).toFixed(1),(150-r*Math.sin(t)).toFixed(1)]};
+  $('#gArcs').innerHTML=RISKC.map((c,i)=>{const a=gp(GB[i]+.006,118),b=gp(GB[i+1]-.006,118);return `<path d="M${a[0]} ${a[1]}A118 118 0 0 1 ${b[0]} ${b[1]}" stroke="${c}"/>`}).join('');
+  $('#catBody').innerHTML=CAT.map(c=>`<tr><td>${c.min} to ${c.max}</td><td>${c.name}${c.name!==c.mmp?`<small>Plan category: ${c.mmp}</small>`:''}</td><td class="pf">${c.p[0]}</td><td class="pf">${c.p[1]}</td><td class="pf">${c.p[2]}</td></tr>`).join('');
+  $('#qAll').innerHTML=Q.map((q,i)=>`<h4>${i+1}. ${esc(q[0])}</h4><ul>${q[1].map((o,j)=>`<li>${'abcde'[j]}) ${esc(o)}: <b>${(j+1)*2} points</b></li>`).join('')}</ul>`).join('');
+  const rs=$('#rs');
+  function upd(){const v=+rs.value,c=band(v);$('#needle').style.transform=`rotate(${-90+(v-30)/90*180}deg)`;$('#gScore').textContent=v;$('#gCat').textContent=c.name;
+    rs.setAttribute('aria-valuetext',`${v}, ${c.name}`);
+    $('#gDesc').textContent=`${c.desc} Strategy: ${c.strategy} Portfolios ${c.p[0]}, ${c.p[1]} and ${c.p[2]}.`;
+    $$('#catBody tr').forEach((r,i)=>r.className=CAT[i]===c?'on':'')}
+  rs.addEventListener('input',upd);upd();
+})();
+// Explorer field builder
+function xf(id,label,type,val,o={}){
+  const hint=o.hint?`<span class="hint" id="${id}_h">${o.hint}</span>`:'';
+  const ctl=type==='select'?`<select id="${id}"${o.hint?` aria-describedby="${id}_h"`:''}>${o.options.map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`}).join('')}</select>`
+    :`<input id="${id}" type="number" inputmode="numeric" min="0" step="any" value="${val}"${o.money?' data-money':''}${o.hint||o.money?` aria-describedby="${id}_h"`:''}>`;
+  return `<div class="fld${o.wide?' span2':''}"><label for="${id}">${label}</label>${ctl}${o.money&&!o.hint?`<span class="hint" id="${id}_h"></span>`:hint}</div>`}
+function moneyHints(root){$$('[data-money]',root).forEach(i=>{const h=$('#'+i.id+'_h');if(!h)return;const v=parseFloat(i.value);if(h.dataset.base===undefined)h.dataset.base=h.textContent;h.textContent=isFinite(v)&&v>=1000?inrShort(v):h.dataset.base})}
+const gv=id=>{const v=parseFloat($('#'+id).value);return isFinite(v)&&v>0?v:0};
+// Insurance
+(function(){
+  $('#insIn1').innerHTML=xf('x_inc','Post-tax annual income (₹)','number',1200000,{money:true})+xf('x_city','Where do you live?','select','No',{options:[['No','Non-metro city'],['Yes','Metro city']]});
+  $('#insIn2').innerHTML=xf('x_age','Current age','number',32)+xf('x_ret','Planned retirement age','number',65)+xf('x_exp','Monthly expenses, excluding EMIs (₹)','number',40000,{money:true})+xf('x_loan','Total loans outstanding (₹)','number',3000000,{money:true})+xf('x_goal','Amount your dependents need for their life goals after your demise (₹)','number',10000000,{money:true,wide:true})+xf('x_cov','Existing life cover, excluding employer cover (₹)','number',7500000,{money:true})+xf('x_ast','Total assets (₹)','number',2500000,{money:true});
+  $('#hFeat').innerHTML=HFEAT.map(f=>`<li>${esc(f)}</li>`).join('');
+  $('#termPlans').innerHTML=plansHTML(TERM);$('#paPlans').innerHTML=plansHTML(PA);
+  function upd(){
+    const inc=gv('x_inc'),metro=$('#x_city').value==='Yes',age=gv('x_age'),ret=gv('x_ret'),exp=gv('x_exp');
+    const hb=healthBand(inc),hc=healthCover(inc,metro),pa=paCover(inc);
+    let term;
+    if(ret<=age)term=`<p class="muted" style="margin:10px 0 0">Enter a retirement age above your current age.</p>`;
+    else{const h=hlv(exp,age,ret),need=h+gv('x_loan')+gv('x_goal')-gv('x_cov')-gv('x_ast'),rounded=Math.ceil(need/ASSUMP.termRound)*ASSUMP.termRound;
+      term=`<span class="big">${need>0?inrShort(need):'No extra cover needed'}</span><span class="big-sub">${need>0?`Additional cover. Round it up to ${inrShort(rounded)} when you buy.`:'Your existing cover and assets are enough for now.'}</span>
+      <div class="kv"><span>Human Life Value: expenses until retirement</span><b>${inr(h)}</b></div>
+      <div class="kv"><span>Add: loans outstanding</span><b>${inr(gv('x_loan'))}</b></div>
+      <div class="kv"><span>Add: dependents’ life goals</span><b>${inr(gv('x_goal'))}</b></div>
+      <div class="kv"><span>Less: existing life cover</span><b>${inr(gv('x_cov'))}</b></div>
+      <div class="kv"><span>Less: total assets</span><b>${inr(gv('x_ast'))}</b></div>
+      <div class="kv tot"><span>Cover needed</span><b>${need>0?inr(need):'Nil'}</b></div>
+      <p class="note">Working years left: ${ret-age}. Assumes ${pct(ASSUMP.inflation)}% inflation and ${pct(ASSUMP.equity)}% long-term equity return, an inflation-adjusted return of ${(((1+ASSUMP.equity)/(1+ASSUMP.inflation)-1)*100).toFixed(2)}% a year. These are assumptions, not promised returns.</p>`}
+    $('#insOut').innerHTML=`<div class="card"><h4>Health insurance</h4><span class="big">${inrShort(hc)}</span><span class="big-sub">Minimum sum insured for income ${inc>1500000?'above':'up to'} ₹15 lakh in a ${metro?'metro':'non-metro'} city</span><p class="sub-h" style="margin:16px 0 4px">Plans to compare</p>${ol(HEALTH[hb])}</div>
+      <div class="card"><h4>Term life insurance</h4>${term}</div>
+      <div class="card"><h4>Personal accident insurance</h4><span class="big">${pa?inrShort(pa):'Nil'}</span><span class="big-sub">${pa?`Minimum cover for income ${inc>1500000?'above ₹15 lakh':'from ₹7.5 lakh to ₹15 lakh'}`:'Not needed while post-tax income is below ₹7.5 lakh. Revisit when your income grows.'}</span></div>`;
+    moneyHints($('#pan-ins'))}
+  $('#pan-ins').addEventListener('input',upd);$('#pan-ins').addEventListener('change',upd);upd();
+})();
+// Emergency fund
+(function(){
+  $('#efIn').innerHTML=xf('x_dep','Does anyone depend on your income?','select','Yes',{options:['Yes','No']})+xf('x_ind','Your industry','select','Growing/Many Jobs',{options:IND_OPTS})+xf('x_src','Income source','select','Salary',{options:['Salary','Business']})+xf('x_nsrc','Number of income sources','select','1',{options:[['1','1'],['2','2'],['3','3 or more']]})+xf('x_mexp','Monthly expenses, excluding EMIs (₹)','number',40000,{money:true})+xf('x_emi','Monthly EMIs (₹)','number',0,{money:true,hint:'Enter 0 if you have no loans'});
+  function upd(){const biz=$('#x_src').value==='Business';$('#x_nsrc').disabled=biz;
+    const ef=efMonths({dep:$('#x_dep').value,ind:$('#x_ind').value,src:$('#x_src').value,nsrc:$('#x_nsrc').value}),out=gv('x_mexp')+gv('x_emi');
+    $('#efOut').innerHTML=`<div class="card"><h4>Your emergency fund</h4><span class="big">${inr(ef.months*out)}</span><span class="big-sub">${ef.months} months × ${inr(out)} a month (expenses plus EMIs)</span>${monthsHTML(ef)}
+      <p class="note">Keep it apart from your investments, somewhere you can withdraw it quickly, and use it only for emergencies such as a job loss.</p></div>`;
+    moneyHints($('#pan-ef'))}
+  $('#pan-ef').addEventListener('input',upd);$('#pan-ef').addEventListener('change',upd);upd();
+})();
+
+/* =====================================================================
+   Complaint data table
+   ===================================================================== */
+(function(){const C=CFG.complaints||{},src=['Directly from investors','SEBI (SCORES)','Other sources (if any)'];
+  const rows=Array.isArray(C.rows)?C.rows:null,cell=v=>v==null||v===''?'—':esc(v);
+  const tot=i=>rows?rows.reduce((t,r)=>t+(+r[i]||0),0):null;
+  $('#cmpCap').textContent='Data for the month ending '+(C.month||'—');
+  $('#cmpBody').innerHTML=src.map((s,i)=>`<tr><td>${i+1}</td><td>${s}</td>${[0,1,2,3,4,5].map(j=>`<td class="n">${cell(rows&&rows[i]?rows[i][j]:null)}</td>`).join('')}</tr>`).join('')
+    +`<tr><td></td><td><b>Grand total</b></td>${[0,1,2,3,4].map(j=>`<td class="n"><b>${cell(tot(j))}</b></td>`).join('')}<td class="n"><b>${cell(rows?rows[0][5]:null)}</b></td></tr>`;
+  if(!rows)$('#cmpNote').insertAdjacentHTML('beforebegin','<p class="note">This month’s figures will be published here by the 7th of the month.</p>');
+  if(C.impersonation)$('#cmpNote').insertAdjacentHTML('afterend',`<p class="note">Complaints received during the month against the IA due to impersonation by another entity: ${esc(C.impersonation)}</p>`);
+})();
+
+/* =====================================================================
+   One-on-one consultation form (Register A)
+   ===================================================================== */
+$('#cf').addEventListener('submit',e=>{e.preventDefault();
+  const g=id=>$('#'+id).value.trim(),errs=[];
+  const chk=(id,ok,msg)=>{const el=$('#'+id),er=$('#'+id+'_e');if(!ok){errs.push(el);el.setAttribute('aria-invalid','true');er.textContent=msg}else{el.removeAttribute('aria-invalid');er.textContent=''}};
+  chk('c_name',g('c_name').length>1,'Enter your full name');
+  chk('c_mob',/^[6-9]\d{9}$/.test(g('c_mob')),'Enter a 10-digit mobile number');
+  chk('c_mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('c_mail')),'Enter an email address like name@example.com');
+  chk('c_city',g('c_city').length>1,'Enter your city');
+  chk('c_need',!!g('c_need'),'Choose what you are looking for');
+  chk('c_ok',$('#c_ok').checked,'Tick the box so we can contact you');
+  if(errs.length){errs[0].focus();return}
+  const r={type:'register',register:'A',kind:'consultation',at:new Date().toISOString(),name:g('c_name'),mobile:g('c_mob'),email:g('c_mail'),city:g('c_city'),need:g('c_need'),message:g('c_msg'),source:SRC};
+  try{const L=JSON.parse(localStorage.getItem('mmp-register-a')||'[]');L.push(r);localStorage.setItem('mmp-register-a',JSON.stringify(L))}catch(x){}
+  send(r);track('consultation_submitted');
+  $('#cf').hidden=true;$('#cfOk').hidden=false;$('#cfOk').focus();
+});
+
+/* =====================================================================
+   ONBOARDING: the seven pages from the Mainsheet flowchart
+   ===================================================================== */
+const KEY='mmp-onboarding-v1';
+let D={},n=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');D=s.d||{};n=Math.min(s.n||0,6)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({d:D,n}))}catch(e){}}
+const STEPS=[['Basic details','PAN, date of birth, contact'],['Risk profile','15 questions and your finances'],['KYC','Fetched from the KRA'],['Agreement eSign','Aadhaar OTP eSign'],['Payment','Fee, tax and charges'],['Final report','Download your plan'],['Survey','Tell us how we did']];
+function stamp(k,force){D.ts=D.ts||{};if(force||!D.ts[k]){D.ts[k]=new Date().toISOString();save()}}
+const tm=k=>D.ts&&D.ts[k]?fmtDate(D.ts[k],true):'';
+const nameParts=()=>{const p=String(D.name||'').trim().split(/\s+/).filter(Boolean);return{first:p[0]||'Client',last:p.length>1?p[p.length-1]:''}};
+const safe=s=>String(s||'').replace(/[^A-Za-z0-9]+/g,'');
+function base(){const p=nameParts();return[safe(p.first),safe(p.last),safe(String(D.pan||'').toUpperCase()),'MMP'].filter(Boolean).join('_')} // ClientFirstName_ClientLastName_PAN_MMP
+function refNo(){const d=(D.ts&&D.ts.report?new Date(D.ts.report):new Date());const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return `MMP-${y}${m}${dd}-${String(D.pan||'').toUpperCase().slice(-4)||'0000'}`}
+function feeBreakup(){const fee=+CFG.fee||0,tax=Math.round(fee*CFG.gstPct)/100,gw=Math.round((fee+tax)*(+CFG.gatewayPct||0))/100,total=Math.round((fee+tax+gw)*100)/100;return{fee,tax,gw,total}}
+function maxDob(){const d=new Date();d.setFullYear(d.getFullYear()-18);return d.toISOString().slice(0,10)}
+
+function fld(k,label,type,o={}){const id='f_'+k,desc=`${o.hint?id+'_h ':''}${id}_e`;let ctl;
+  if(type==='select')ctl=`<select id="${id}" data-k="${k}" aria-describedby="${desc}"${o.money?' data-money':''}><option value="">Select</option>${o.options.map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}">${esc(l)}</option>`}).join('')}</select>`;
+  else ctl=`<input id="${id}" data-k="${k}" type="${type}" aria-describedby="${desc}"${type==='number'?' inputmode="numeric" min="0" step="any"':''}${o.money?' data-money':''}${o.attrs?' '+o.attrs:''}>`;
+  return `<div class="fld${o.wide?' span2':''}"><label for="${id}">${label}</label>${ctl}${o.hint||o.money?`<span class="hint" id="${id}_h">${o.hint||''}</span>`:''}<span class="ferr" id="${id}_e"></span></div>`}
+function chk(k,text){return `<label class="check"><input type="checkbox" id="f_${k}" data-k="${k}" aria-describedby="f_${k}_e"><span>${text}</span></label><span class="ferr" id="f_${k}_e"></span>`}
+
+function moreQueries(){return `<h3 class="wz-h3">A few more answers for your plan</h3><p class="wz-sub" style="margin-bottom:18px">Used for your insurance and emergency fund advice. Enter 0 where something does not apply.</p>
+  <p class="sub-h" style="margin-top:8px">Insurance</p><div class="grid2">
+  ${fld('inc_post','Post-tax annual income (₹)','number',{money:true})}${fld('metro','Do you live in a metro city?','select',{options:['Yes','No']})}
+  ${fld('ret_age','Planned retirement age','number')}${fld('mexp','Current monthly expenses, excluding EMIs (₹)','number',{money:true})}
+  ${fld('loan','Total loans outstanding (₹)','number',{money:true})}${fld('cover','Existing life insurance cover, excluding employer cover (₹)','number',{money:true})}
+  ${fld('goal','Total amount your dependents would need for their life goals after your demise (₹)','number',{money:true,wide:true})}
+  ${fld('assets','Total assets (₹)','number',{money:true})}</div>
+  <p class="sub-h">Emergency fund</p><div class="grid2">
+  ${fld('dep','Do you have dependents?','select',{options:['Yes','No']})}${fld('ind4','Is your industry','select',{options:IND_OPTS})}
+  ${fld('src','Income source','select',{options:['Salary','Business']})}${fld('nsrc','Number of income sources','select',{options:[['1','1'],['2','2'],['3','3 or more']]})}
+  ${fld('emi','Monthly EMIs (₹)','number',{money:true})}</div>`}
+
+function agreementBody(){
+  if(CFG.agreementHTML)return CFG.agreementHTML;
+  const c=band(riskScore([...Array(15)].map((_,i)=>D['q'+i])));
+  return `<h3>Investment advisory agreement: key terms</h3>
+  <p>Between <b>${esc(D.name||'the client')}</b> (PAN ${esc(String(D.pan||'').toUpperCase())}), the client, and <b>Artha Advisory</b>, a SEBI registered investment adviser (${FIRM.type}, Reg. No. ${FIRM.regNo}, BSE Enlistment No. ${FIRM.bse}), the adviser.</p>
+  <ol>
+    <li><b>Service.</b> The adviser will prepare a one-time Make My Plan financial plan for the client: a risk profile, an emergency fund amount, health, term life and personal accident insurance recommendations, and three model portfolios for short, medium and long-term goals.</li>
+    <li><b>Risk profile.</b> The plan is based on the client’s risk profile${c?`, assessed as <b>${c.name}</b>`:''}, and on the information the client provides. The client confirms that this information is true and complete.</li>
+    <li><b>Fee.</b> The client pays a one-time fee, with GST and any payment gateway charges shown before payment. The fee is paid only after this agreement is eSigned, and only through the adviser’s payment gateway.</li>
+    <li><b>No commission or conflict.</b> The adviser receives no commission, directly or indirectly, on any product the client buys, and has no arrangement with any product provider.</li>
+    <li><b>Implementation.</b> The client is free to implement the advice through any mode or platform. The adviser does not handle the client’s funds or securities.</li>
+    <li><b>No assured returns.</b> ${STD_WARN} The adviser does not guarantee any return. ${IAASB_TXT}</li>
+    <li><b>Insurance.</b> Insurance products, and advice on them, are not under the regulatory purview of SEBI.</li>
+    <li><b>Duration.</b> The service ends when the client receives the Financial Plan report. The adviser does not monitor or update the plan after delivery, and the client is not an active client thereafter.</li>
+    <li><b>Confidentiality.</b> The adviser keeps the client’s information confidential, except where disclosure is required by law or a regulator.</li>
+    <li><b>Grievances.</b> Complaints go first to the grievance officer (${FIRM.po[0]}, ${FIRM.po[1]}, ${FIRM.po[2]}), who aims to resolve them within 21 working days, then to SEBI SCORES, and then to the SMART ODR portal.</li>
+  </ol>`}
+
+const S=[
+/* 1 Basic details */
+()=>`<h2 class="wz-h">Basic details</h2><p class="wz-sub">Enter your name exactly as it appears on your PAN card. We use these details for your KYC, agreement and plan.</p>
+  <div class="grid2">
+  ${fld('name','Full name as per PAN','text',{wide:true,attrs:'autocomplete="name"'})}
+  ${fld('pan','PAN','text',{attrs:'maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE1234F" style="text-transform:uppercase"'})}
+  ${fld('dob','Date of birth','date',{attrs:`autocomplete="bday" max="${maxDob()}"`})}
+  ${fld('age','Age','text',{attrs:'readonly',hint:'Worked out from your date of birth'})}
+  ${fld('gender','Gender','select',{options:['Male','Female','Other']})}
+  ${fld('fsn','Father’s or spouse’s name','text',{wide:true})}
+  ${fld('state','State','select',{options:STATES})}
+  ${fld('city','City','text',{attrs:'autocomplete="address-level2"'})}
+  ${fld('pin','Pincode','text',{attrs:'inputmode="numeric" maxlength="6" autocomplete="postal-code"'})}
+  ${fld('mobile','Mobile number','tel',{attrs:'inputmode="numeric" maxlength="10" autocomplete="tel-national"',hint:'10 digits, without +91'})}
+  ${fld('email','Email','email',{wide:true,attrs:'autocomplete="email"'})}
+  </div>
+  ${chk('consent','I agree that Artha Advisory may contact me by phone, SMS or email about Make My Plan, and may use the details I give to prepare my plan and keep the records SEBI requires.')}
+  ${chk('elig','I am a resident individual, not an NRI or a corporate body. I am not looking for guaranteed returns or quick tips, and I am not retired or retiring within 10 years.')}`,
+/* 2 Risk profile */
+()=>{
+  if(!D.scored)return `<h2 class="wz-h">Risk profile</h2><p class="wz-sub">Choose the answer closest to you for each question. There are no right or wrong answers.</p><p class="qcount" id="qcount" aria-live="polite"></p>
+  <ol class="qlist">${Q.map((q,i)=>`<li class="fld" id="qi${i}"><label for="f_q${i}"><span class="qn" aria-hidden="true">${i+1}</span><span><span class="sr">Question ${i+1}. </span>${esc(q[0])}</span></label><select id="f_q${i}" data-k="q${i}" aria-describedby="f_q${i}_e"><option value="">Select an answer</option>${q[1].map((o,j)=>`<option value="${j+1}">${'abcde'[j]}) ${esc(o)}</option>`).join('')}</select><span class="ferr" id="f_q${i}_e"></span></li>`).join('')}</ol>
+  <div class="row"><button type="button" class="btn btn-primary" data-act="score">See my risk profile</button></div>`;
+  const a=advice(D),c=a.cat;
+  return `<h2 class="wz-h">Your risk profile</h2>
+  <div class="rres"><div class="sc lnum">${a.score}<small>of 120</small></div><div class="cn">${c.name}</div></div>
+  <div style="max-width:560px;margin:18px 0 6px">${meterHTML(a.score)}</div>
+  <dl class="dlx"><dt>Characteristics</dt><dd>${c.desc}</dd><dt>Investment strategy</dt><dd>${c.strategy}</dd></dl>
+  <div class="pfs">${c.p.map((p,i)=>`<div><small>${HORIZON[i][0]}, ${['0 to 3 years','3 to 7 years','over 7 years'][i]}</small><b>Portfolio ${p}</b></div>`).join('')}</div>
+  <p class="note">Your score of ${a.score} falls in the ${c.name} band (${c.min} to ${c.max})${c.name!==c.mmp?`, plan category ${c.mmp}`:''}, which selects portfolios ${c.p.join(', ')}.</p>
+  <details class="more"><summary>How your score was worked out</summary><div class="tbl-wrap"><table class="tbl compact"><thead><tr><th scope="col">Question and your answer</th><th scope="col" class="n">Points</th></tr></thead><tbody>
+  ${Q.map((q,i)=>{const v=+D['q'+i];return `<tr><td><b>${i+1}.</b> ${esc(q[0])}<small>${'abcde'[v-1]}) ${esc(q[1][v-1])}</small></td><td class="n">${v*2}</td></tr>`}).join('')}
+  <tr class="on"><td><b>Total</b></td><td class="n"><b>${a.score}</b></td></tr></tbody></table></div></details>
+  <div class="row" style="margin-top:12px"><button type="button" class="btn-link" data-act="redo">Change my answers</button></div>
+  ${moreQueries()}`},
+/* 3 KYC */
+()=>{let h=`<h2 class="wz-h">KYC</h2><p class="wz-sub">SEBI requires a completed KYC before we can advise you. With your consent, we fetch it from a KYC Registration Agency (KRA) using your PAN, <b>${esc(String(D.pan||'').toUpperCase())}</b>.</p>${chk('kc','I consent to Artha Advisory fetching my KYC records from the KRA.')}`;
+  if(D.kyc==='complied')return h+`<div class="okb" role="status"><p><b>KYC complied.</b> Your KYC is complete. Checked on ${tm('kyc')}.</p></div>`;
+  if(D.kyc==='checking')return h+`<div class="infob" role="status"><span class="spin" aria-hidden="true"></span>Checking KRA records for your PAN…</div>`;
+  if(D.kyc==='demo')return h+`<div class="infob" role="status"><p><b>Demo mode.</b> Choose the response the KRA would return. This step connects to the live KRA service before launch.</p></div><div class="row"><button type="button" class="btn btn-primary" data-act="kyc-ok">KYC complied</button><button type="button" class="btn btn-outline" data-act="kyc-no">KYC not complied</button></div>`;
+  if(D.kyc==='not')h+=`<div class="errb" role="alert"><p><b>Your KYC is not complete, so the process is paused.</b></p><p>Complete your KYC on the <a href="https://validate.cvlindia.com/CVLKRAVerification_V1/" target="_blank" rel="noopener">CVL KRA website</a>, then check again here.</p></div>`;
+  if(D.kycErr)h+=`<div class="errb" role="alert"><p>We could not reach the KRA just now. Try again in a few minutes.</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn btn-primary" data-act="kyc">${D.kyc==='not'?'Check my KYC again':'Fetch my KYC'}</button></div>`},
+/* 4 Agreement eSign */
+()=>{const c=band(riskScore([...Array(15)].map((_,i)=>D['q'+i])));
+  let h=`<h2 class="wz-h">Agreement</h2><p class="wz-sub">Read the agreement between you and Artha Advisory. You sign it with an Aadhaar OTP; payment comes only after you sign.</p>
+  <div class="agbox" tabindex="0" role="region" aria-label="Agreement text"><p><b>Date and time:</b> ${tm('agview')}<br><b>Client:</b> ${esc(D.name)}<br><b>Risk profile category:</b> ${c?c.name:'—'}</p>${agreementBody()}</div>`;
+  if(D.esign)return h+`<div class="okb" role="status"><p><b>eSigned.</b> Your agreement carries your Aadhaar eSign (${tm('agree')}) and the Principal Officer’s eSign.</p></div><div class="files"><button type="button" class="btn btn-outline" data-act="dl-agr">Download agreement (PDF)</button></div><p class="note">A copy is sent to your email and to Artha Advisory (contacts@arthaadvisoryia.com, co@arthaadvisoryia.com).</p>`;
+  if(D.esigning)return h+`<div class="infob" role="status"><span class="spin" aria-hidden="true"></span>Connecting to the Aadhaar eSign service…</div>`;
+  return h+`${chk('agree','I have read the agreement and agree to its terms. Proceed to eSign.')}${D.esignErr?`<div class="errb" role="alert"><p>The eSign service did not respond. Try again.</p></div>`:''}<div class="row"><button type="button" class="btn btn-primary" data-act="esign">eSign with Aadhaar OTP</button></div><p class="note">You enter your Aadhaar number and OTP on the eSign provider’s secure page, never on this site.</p>`},
+/* 5 Payment */
+()=>{const b=feeBreakup();let h=`<h2 class="wz-h">Payment</h2><p class="wz-sub">Here is the full breakup of what you pay. Payment is processed by a secure payment gateway.</p>
+  <div class="fee"><div><span>Make My Plan fee</span><span>${inr2(b.fee)}</span></div><div><span>GST at ${CFG.gstPct}%</span><span>${inr2(b.tax)}</span></div><div><span>Payment gateway charges${b.gw?'':', if any'}</span><span>${inr2(b.gw)}</span></div><div class="tot"><span>Total to pay</span><span>${inr2(b.total)}</span></div></div>`;
+  if(D.paid)return h+`<div class="okb" role="status"><p><b>Payment received.</b> ${tm('pay')}. Reference ${esc(D.pay&&D.pay.ref||'')}.</p></div><div class="files"><button type="button" class="btn btn-outline" data-act="dl-rcpt">Download receipt (PDF)</button></div><p class="note">Your receipt is also sent to your email.</p>`;
+  if(D.paying==='wait')return h+`<div class="infob" role="status"><span class="spin" aria-hidden="true"></span>Opening the secure payment window…</div>`;
+  if(D.paying==='demo')return h+`<div class="infob" role="status"><p><b>Demo mode.</b> Choose the result the payment gateway would return. This step connects to the live gateway before launch.</p></div><div class="row"><button type="button" class="btn btn-primary" data-act="pay-ok">Payment successful</button><button type="button" class="btn btn-outline" data-act="pay-fail">Payment failed</button></div>`;
+  if(D.payFail)h+=`<div class="errb" role="alert"><p><b>Your payment did not go through.</b> No money has been taken for this attempt. You can try again.</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn btn-primary" data-act="pay">${D.payFail?'Try again':'Pay '+inr2(b.total)}</button></div>`},
+/* 6 Final report */
+()=>{const a=advice(D),c=a.cat;
+  return `<h2 class="wz-h">Your Financial Plan is ready</h2><p class="wz-sub">Prepared on ${fmtDate(D.ts&&D.ts.report)} from your risk profile and the answers you gave. Download the full report for the details and the reasons behind each number.</p>
+  <div class="sum">
+   <div><h4>Emergency fund</h4><b>${inr(a.fund)}</b><small>${a.ef.months} months of expenses plus EMIs</small></div>
+   <div><h4>Health insurance</h4><b>${inrShort(a.hcover)}</b><small>Minimum sum insured</small>${ol(HEALTH[a.hb])}</div>
+   <div><h4>Term life insurance</h4><b>${a.termCover>0?inrShort(a.termCover):'Nil'}</b><small>${a.termCover>0?`Additional cover, rounded up from ${inr(a.need)}`:'Your existing cover and assets are enough'}</small>${a.termCover>0?ol(TERM.map(t=>t[0])):''}</div>
+   <div><h4>Personal accident</h4><b>${a.pa?inrShort(a.pa):'Nil'}</b><small>${a.pa?'Minimum cover':'Not needed below ₹7.5 lakh income'}</small>${a.pa?ol(PA.map(t=>t[0])):''}</div>
+   <div><h4>Model portfolios</h4><b>${c.p.join(', ')}</b><small>Short, medium and long term, for your ${c.name.toLowerCase()} profile</small></div>
+  </div>
+  <div class="files"><button type="button" class="btn btn-primary" data-act="dl-rep">Download Financial Plan report (PDF)</button><button type="button" class="btn btn-outline" data-act="dl-agr">Agreement</button><button type="button" class="btn btn-outline" data-act="dl-rcpt">Payment receipt</button></div>
+  <p class="note">The report is also sent to your email and to Artha Advisory. See <a href="#action">how to put your plan into action</a>.</p>`},
+/* 7 Survey */
+()=>`<h2 class="wz-h">Thank you, ${esc(nameParts().first)}.</h2><p class="wz-sub">Thank you for choosing Make My Plan. Please take two minutes to complete our customer satisfaction survey${CFG.reviewUrl?' and leave us a Google review':''}. We have also emailed you the link.</p>
+  <div class="files"><a class="btn btn-primary" href="${esc(CFG.surveyUrl)}" target="_blank" rel="noopener">Start the survey</a>${CFG.reviewUrl?`<a class="btn btn-outline" href="${esc(CFG.reviewUrl)}" target="_blank" rel="noopener">Leave a Google review</a>`:''}<button type="button" class="btn btn-outline" data-act="dl-rep">Download my report again</button></div>
+  <dl class="dlx" style="margin-top:28px"><dt>Your files</dt><dd>Agreement, payment receipt and Financial Plan report</dd><dt>What happens next</dt><dd>Make My Plan is a one-time service. With your report delivered, Artha Advisory’s responsibility under this service ends, and you are not an active client. Revisit your plan after a big life change.</dd></dl>
+  <div class="row"><button type="button" class="btn-link" data-act="reset">Start a new plan on this device</button></div>`
+];
+
+function restore(){$$('#wzBody [data-k]').forEach(t=>{const v=D[t.dataset.k];if(t.type==='checkbox')t.checked=!!v;else t.value=v==null?'':v});moneyHints($('#wzBody'));
+  if($('#f_nsrc'))$('#f_nsrc').disabled=D.src==='Business'}
+function qcount(){const e=$('#qcount');if(!e)return;let c=0;for(let i=0;i<15;i++){const ok=!!D['q'+i];if(ok)c++;const li=$('#qi'+i);if(li)li.classList.toggle('ans',ok)}e.textContent=`${c} of 15 answered`}
+function maxAllowed(){const t=D.ts||{};if(!t.details)return 0;if(!t.profile)return 1;if(D.kyc!=='complied')return 2;if(!D.esign)return 3;if(!D.paid)return 4;return 6}
+function renderStep(i,quiet){
+  i=clamp(i,0,Math.min(6,maxAllowed()));
+  if(i===6&&!D.ts?.survey){} // reachable once paid
+  n=i;
+  if(i===3)stamp('agview');
+  if(i===5){stamp('report');finalise()}
+  save();
+  $('#wzBody').innerHTML=S[i]();restore();$('#wzErr').textContent='';
+  $('#stepper').innerHTML=STEPS.map((s,j)=>`<li class="${j<i?'done':j===i?'cur':''}"${j===i?' aria-current="step"':''}><span class="dot" aria-hidden="true">${j<i?'✓':j+1}</span><b>${s[0]}</b><small>${j<i?'Done':s[1]}</small></li>`).join('');
+  $('#mprog').innerHTML=STEPS.map((s,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+  $('#stepCount').textContent=`Page ${i+1} of 7: ${STEPS[i][0]}`;
+  const demo=(i===2&&!LIVE.kyc)||(i===3&&!LIVE.esign)||(i===4&&!LIVE.pay);
+  const dn=$('#demoNote');dn.hidden=!demo;dn.textContent=demo?'Demo mode: KYC, eSign and payment are simulated on this page until the live services are connected. No real check, signature or payment takes place.':'';
+  $('#wzNav').hidden=i===6;
+  $('#wzBack').hidden=i===0||i>=5;
+  $('#wzNext').hidden=i===1&&!D.scored;
+  $('#wzNext').textContent=i===5?'Continue to survey':'Continue';
+  if(i===1)qcount();
+  updateCtas();
+  if(!quiet){$('.wz-card').scrollIntoView({block:'start',behavior:'smooth'});const h=$('#wzBody .wz-h');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+}
+function updateCtas(){const t=n===6?'View my plan':n>0?'Continue my plan':'Make my plan';$$('.hdr-cta,.navlist .m-only a').forEach(b=>b.textContent=t)}
+
+function validate(i){const e=[],has=k=>D[k]!==undefined&&String(D[k]).trim()!=='',num=k=>has(k)&&isFinite(+D[k])&&+D[k]>=0;
+  const r=(k,msg,ok)=>{if(!(ok===undefined?has(k):ok))e.push([k,msg])};
+  if(i===0){
+    r('name','Enter your full name as per PAN',has('name')&&D.name.trim().length>1);
+    r('pan','Enter a valid PAN, for example ABCDE1234F',/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(String(D.pan||'').toUpperCase()));
+    r('dob','Enter your date of birth. You must be 18 or older',has('dob')&&+calcAge(D.dob)>=18);
+    r('gender','Select your gender');r('fsn','Enter your father’s or spouse’s name');r('state','Select your state');r('city','Enter your city');
+    r('pin','Enter a 6-digit pincode',/^[1-9]\d{5}$/.test(D.pin||''));
+    r('mobile','Enter a 10-digit mobile number starting with 6, 7, 8 or 9',/^[6-9]\d{9}$/.test(D.mobile||''));
+    r('email','Enter an email address like name@example.com',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email||''));
+    r('consent','Tick the box to agree to be contacted',D.consent===true);
+    r('elig','Confirm the eligibility statement to continue',D.elig===true)}
+  if(i===1){
+    r('inc_post','Enter your post-tax annual income',num('inc_post')&&+D.inc_post>0);r('metro','Select whether you live in a metro city');
+    r('ret_age','Enter a retirement age above your current age',num('ret_age')&&+D.ret_age>+D.age);
+    r('mexp','Enter your monthly expenses, excluding EMIs',num('mexp'));r('loan','Enter your total loans outstanding, or 0',num('loan'));
+    r('cover','Enter your existing life cover, or 0',num('cover'));r('goal','Enter an amount, or 0',num('goal'));r('assets','Enter your total assets, or 0',num('assets'));
+    r('dep','Select whether you have dependents');r('ind4','Select your industry');r('src','Select your income source');
+    if(D.src!=='Business')r('nsrc','Select the number of income sources');
+    r('emi','Enter your monthly EMIs, or 0',num('emi'));
+    if(num('ret_age')&&+D.ret_age>+D.age&&+D.ret_age-+D.age<=10)e.push(['ret_age','Make My Plan is not designed for people retiring within 10 years. Please use the one-on-one consultation form on the home page.'])}
+  if(i===2&&D.kyc!=='complied')e.push(['kc','Complete your KYC to continue']);
+  if(i===3&&!D.esign)e.push(['agree','eSign the agreement to continue']);
+  if(i===4&&!D.paid)e.push(['','Complete the payment to continue']);
+  return e}
+function showErrors(e){$$('#wzBody [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$$('#wzBody .ferr').forEach(x=>x.textContent='');
+  if(!e.length){$('#wzErr').textContent='';return}
+  e.forEach(([k,m])=>{const f=$('#f_'+k),er=$('#f_'+k+'_e');if(f)f.setAttribute('aria-invalid','true');if(er&&!er.textContent)er.textContent=m});
+  $('#wzErr').textContent=e.length>1?`${e.length} answers need attention. ${e[0][1]}.`:e[0][1]+'.';
+  const f0=$('#f_'+e[0][0]);if(f0)f0.focus()}
+
+function bind(ev){const t=ev.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  if(t.type==='checkbox')D[k]=t.checked;else{if(k==='pan'){const p=t.selectionStart;t.value=t.value.toUpperCase();try{t.setSelectionRange(p,p)}catch(x){}}D[k]=t.value}
+  if(k==='dob'){D.age=calcAge(t.value);const a=$('#f_age');if(a)a.value=D.age}
+  if(k==='src'&&$('#f_nsrc')){$('#f_nsrc').disabled=t.value==='Business'}
+  if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const er=$('#f_'+k+'_e');if(er)er.textContent=''}
+  if(t.dataset.money!==undefined)moneyHints($('#wzBody'));
+  save();if(n===1)qcount()}
+$('#wzBody').addEventListener('input',bind);$('#wzBody').addEventListener('change',bind);
+
+function registerA(){const r={type:'register',register:'A',kind:'onboarding',at:new Date().toISOString(),name:D.name,mobile:D.mobile,city:D.city,email:D.email,source:SRC};
+  try{const L=JSON.parse(localStorage.getItem('mmp-register-a')||'[]');L.push(r);localStorage.setItem('mmp-register-a',JSON.stringify(L))}catch(x){}send(r)}
+function rec(){const a=advice(D),c=a.cat,t=D.ts||{},b=feeBreakup(),f=base();
+  return{type:'register',register:'B',updated:new Date().toISOString(),folder:f,files:{agreement:f+'_Agreement.pdf',receipt:f+'_receipt.pdf',report:f+'_report.pdf'},source:SRC,
+    client:{name:D.name,pan:String(D.pan||'').toUpperCase(),dob:D.dob,age:D.age,gender:D.gender,fatherOrSpouse:D.fsn,state:D.state,city:D.city,pincode:D.pin,mobile:D.mobile,email:D.email},
+    riskProfile:{answers:Q.map((_,i)=>D['q'+i]?'abcde'[D['q'+i]-1]:null),points:Q.map((_,i)=>D['q'+i]?D['q'+i]*2:null),score:a.score,category:c?c.name:null,mmpCategory:c?c.mmp:null,portfolios:c?{shortTerm:c.p[0],mediumTerm:c.p[1],longTerm:c.p[2]}:null},
+    queries:{postTaxIncome:D.inc_post,metro:D.metro,retirementAge:D.ret_age,monthlyExpenses:D.mexp,loans:D.loan,dependentsGoal:D.goal,existingCover:D.cover,assets:D.assets,dependents:D.dep,industry:D.ind4,incomeSource:D.src,monthlyEmis:D.emi,incomeSources:D.nsrc},
+    kyc:{complied:D.kyc==='complied'?'Yes':'No',checkedAt:D.kycAt||null,live:LIVE.kyc},
+    agreement:{viewedAt:t.agview||null,esignedAt:t.agree||null,live:LIVE.esign},
+    payment:D.paid?Object.assign({live:LIVE.pay},D.pay):{status:null,fee:b.fee,tax:b.tax,gatewayCharges:b.gw,total:b.total},
+    report:{preparedAt:t.report||null,reference:refNo()},
+    advice:{emergencyFundMonths:a.ef.months,emergencyFund:a.fund,healthCover:a.hcover,healthPlans:HEALTH[a.hb],humanLifeValue:Math.round(a.hlv),termCoverNeed:Math.round(a.need),termCoverRecommended:a.termCover,personalAccidentCover:a.pa},
+    timestamps:t}}
+function finalise(){if(D.finalised)return;D.finalised=true;const r=rec();try{localStorage.setItem(KEY+'-register-b',JSON.stringify(r))}catch(x){}send(r);track('report_ready');save()}
+function markPaid(info){const b=feeBreakup(),now=new Date();D.paid=true;D.payFail=false;D.paying='';stamp('pay',true);
+  D.pay={status:'Payment Received',date:now.toLocaleDateString('en-IN'),time:now.toLocaleTimeString('en-IN'),mode:info.mode||'Online',ref:info.ref||('DEMO-'+now.getTime().toString(36).toUpperCase()),fee:b.fee,tax:b.tax,gatewayCharges:b.gw,total:b.total,receiptNo:'MMP-R-'+now.getTime().toString().slice(-8)};
+  save();send(Object.assign(rec(),{event:'payment'}))}
+
+const ACT={
+  score(){for(let i=0;i<15;i++)if(!D['q'+i]){showErrors([['q'+i,'Answer question '+(i+1)]]);return}D.scored=true;stamp('score',true);renderStep(1,true);$('#wzBody .wz-h').tabIndex=-1;$('#wzBody .wz-h').focus()},
+  redo(){D.scored=false;renderStep(1,true)},
+  async kyc(){if(!D.kc){showErrors([['kc','Tick the box to give your consent']]);return}D.kycErr=false;D.kyc='checking';renderStep(2,true);
+    if(LIVE.kyc){try{const r=await postJSON(CFG.kycEndpoint,{pan:String(D.pan||'').toUpperCase(),name:D.name,dob:D.dob});D.kyc=r.status==='complied'?'complied':'not';D.kycAt=new Date().toISOString();if(D.kyc==='complied')stamp('kyc',true)}catch(x){D.kyc='';D.kycErr=true}renderStep(2,true)}
+    else setTimeout(()=>{D.kyc='demo';renderStep(2,true)},1100)},
+  'kyc-ok'(){D.kyc='complied';D.kycAt=new Date().toISOString();stamp('kyc',true);renderStep(2,true)},
+  'kyc-no'(){D.kyc='not';D.kycAt=new Date().toISOString();renderStep(2,true)},
+  async esign(){if(!D.agree){showErrors([['agree','Tick the box to confirm you have read the agreement']]);return}D.esignErr=false;D.esigning=true;renderStep(3,true);
+    if(LIVE.esign){try{const r=await postJSON(CFG.esignEndpoint,{record:rec()});if(r.redirectUrl){location.href=r.redirectUrl;return}throw new Error('no redirect')}catch(x){D.esigning=false;D.esignErr=true;renderStep(3,true)}}
+    else setTimeout(()=>{D.esigning=false;D.esign=true;stamp('agree',true);send(Object.assign(rec(),{event:'esign'}));renderStep(3,true)},1400)},
+  async pay(){D.payFail=false;D.paying='wait';renderStep(4,true);const b=feeBreakup();
+    if(LIVE.pay){try{const r=await postJSON(CFG.paymentEndpoint,{amount:b.total,breakup:b,record:rec()});if(r.redirectUrl){location.href=r.redirectUrl;return}throw new Error('no redirect')}catch(x){D.paying='';D.payFail=true;renderStep(4,true)}}
+    else setTimeout(()=>{D.paying='demo';renderStep(4,true)},1000)},
+  'pay-ok'(){markPaid({mode:'UPI (demo)'});renderStep(4,true)},
+  'pay-fail'(){D.paying='';D.payFail=true;save();renderStep(4,true)},
+  'dl-rep'(){openDoc(base()+'_report',reportHTML())},
+  'dl-agr'(){openDoc(base()+'_Agreement',agreementDoc())},
+  'dl-rcpt'(){if(!D.paid){toast('Your receipt is ready once payment is received.');return}openDoc(base()+'_receipt',receiptDoc())},
+  reset(){if(!confirm('Start a new plan? This clears the answers saved on this device.'))return;D={};n=0;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-register-b')}catch(x){}renderStep(0)}
+};
+$('#wzBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act]()}});
+$('#wzBack').addEventListener('click',()=>renderStep(n-1));
+$('#wz').addEventListener('submit',e=>{e.preventDefault();const er=validate(n);showErrors(er);if(er.length)return;
+  if(n===0){if(!D.ts||!D.ts.details)registerA();stamp('details',true)}
+  if(n===1){stamp('profile',true);D.finalised=false}
+  if(n===5)stamp('survey');
+  renderStep(n+1)});
+
+/* Return from live eSign / payment providers */
+(function(){const p=new URLSearchParams(location.search);let ch=false;
+  if(p.get('esign')==='success'){D.esign=true;D.esigning=false;stamp('agree',true);ch=true}
+  if(p.get('payment')==='success'){markPaid({mode:p.get('mode')||'Online',ref:p.get('ref')||''});ch=true}
+  if(p.get('payment')==='failed'){D.paying='';D.payFail=true;ch=true}
+  if(ch){save();history.replaceState(null,'',location.pathname+'#apply')}
+})();
+
+/* =====================================================================
+   Documents: report, agreement and receipt (print-ready, Save as PDF)
+   ===================================================================== */
+const MARK=`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M8 35V19a12 12 0 0 1 24 0v16" fill="none" stroke="#C9A24B" stroke-width="2.6" stroke-linecap="round"/><path d="M20 35V22.5" stroke="#1E5B47" stroke-width="2.4" stroke-linecap="round"/><path d="M20 26.2c0-4.2 3.2-6.6 7.6-6.6 0 4.4-3.2 6.6-7.6 6.6z" fill="#1E5B47"/><path d="M20 29.6c0-3.2-2.5-5-5.8-5 0 3.3 2.5 5 5.8 5z" fill="#1E5B47"/></svg>`;
+const DOC_CSS=`@page{size:A4;margin:12mm}*{box-sizing:border-box}html,body{margin:0}body{font:9.6pt/1.42 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#14211B;background:#E4E9E4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 20px;background:#10231C;color:#EEF2EC;font-size:14px}.bar button{background:#C9A24B;border:0;color:#10231C;font:700 14px "DM Sans",sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer}
+.sheet{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:13mm 14mm 10mm;box-shadow:0 4px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;position:relative}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;font-variant-numeric:lining-nums;color:#14211B}p{margin:0 0 6px}ul,ol{margin:0}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:9px;border-bottom:2px solid #1E5B47}.db{display:flex;align-items:center;gap:9px}.db b{display:block;font:600 15pt/1 "Cormorant Garamond",Georgia,serif;color:#1E5B47}.db small{font-size:7.8pt;color:#4F5E57}.dm{text-align:right;font-size:8pt;color:#4F5E57;line-height:1.35}.dm b{display:block;font:600 11.5pt "Cormorant Garamond",Georgia,serif;color:#14211B}
+.body{flex:1;padding-top:12px;display:flex;flex-direction:column;gap:12px}.df{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #D3DCD5;padding-top:6px;margin-top:10px;font-size:7.4pt;color:#5A6962}
+h1.t{font-size:23pt;line-height:1.05}.lede{color:#43534C;margin-top:4px}.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:8px}.facts dt{font-size:7.6pt;color:#5A6962}.facts dd{margin:0;font-weight:700}
+.sh{font-size:12.5pt;margin-bottom:5px}.two{display:grid;grid-template-columns:78mm 1fr;gap:8mm;align-items:end}.cat b{font-size:12.5pt;color:#1E5B47}
+.meter{position:relative;padding-top:16px}.meter-pin{position:absolute;top:0;transform:translateX(-50%);font-size:7.6pt;font-weight:700;line-height:1}.meter-pin::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #14211B}.meter-track{display:flex;gap:2px;height:7px}.meter-track i{display:block;border-radius:2px}.meter-lab{display:flex;gap:2px;margin-top:4px;font-size:6.8pt;color:#5A6962;line-height:1.2}.meter-lab span.on{color:#14211B;font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(6,1fr);gap:4mm}.figs .k{font-size:7.6pt;color:#43534C}.figs .v{font-size:12pt;font-weight:700;margin-top:1px}.figs .s{font-size:7pt;color:#5A6962}
+.glance{background:#E7EFEA;border-radius:8px;padding:9px 12px}.gl{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}.gl .k{font-size:7.8pt;font-weight:700;color:#43534C}.gl .v{font:600 16pt/1.1 "Cormorant Garamond",Georgia,serif;margin-top:2px;font-variant-numeric:lining-nums}.gl .s{font-size:7pt;color:#43534C}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:3mm}.no{width:7mm;height:7mm;border-radius:50%;background:#1E5B47;color:#fff;display:grid;place-items:center;font:700 10pt "DM Sans",sans-serif}.step h2{font-size:14pt;margin:1px 0 4px}
+.months{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}.mg .bl{display:flex;gap:2px}.mg .bl i{display:block;width:4.6mm;height:4.6mm;border-radius:1mm;background:#1E5B47}.mg:first-child .bl i{background:#C9A24B}.mg .lb{font-size:7pt;color:#43534C;margin-top:2px;max-width:30mm;line-height:1.2}.mg.zero .lb{padding-top:5mm;color:#5A6962}
+.ins{display:grid;grid-template-columns:1.25fr 1.1fr .85fr;gap:5mm;margin-top:6px}.ins>div{border-top:2px solid #1E5B47;padding-top:6px}.ins h3{font:700 10pt "DM Sans",sans-serif}.ins .w{font-size:7.8pt;color:#43534C}.cov{font:600 16pt/1.1 "Cormorant Garamond",Georgia,serif;margin:5px 0 2px;font-variant-numeric:lining-nums}.cov small{font:600 7.6pt "DM Sans",sans-serif;color:#43534C;margin-left:3px}.ins h4{font-size:8pt;margin:6px 0 2px}.ins ol{padding-left:4mm;font-size:8.4pt}.feat{list-style:none;padding:0;columns:2;column-gap:3mm;font-size:7.4pt}.feat li{padding-left:3mm;position:relative;margin-bottom:1px;break-inside:avoid}.feat li::before{content:"✓";position:absolute;left:0;color:#1E5B47;font-weight:700}
+.calc{width:100%;border-collapse:collapse;font-size:7.8pt;margin-top:3px}.calc td{padding:1px 0;color:#43534C}.calc td.n{text-align:right;color:#14211B;white-space:nowrap}.calc tr.tot td{border-top:1px solid #14211B;font-weight:700;color:#14211B;padding-top:2px}.fn{font-size:6.9pt;color:#5A6962;margin-top:3px}
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6px}.pf>div{border-top:2px solid #1E5B47;padding-top:6px}.pf h3{font:700 10pt "DM Sans",sans-serif}.pf .hz{font-size:7.8pt;color:#43534C}.pf .pn{font:600 18pt/1.1 "Cormorant Garamond",Georgia,serif;color:#1E5B47;margin:4px 0}.pf table{width:100%;border-collapse:collapse;font-size:8pt}.pf td{border-bottom:1px solid #E1E7E2;padding:2px 0}.pf td.n{text-align:right;font-weight:700}.pf .empty{font-size:7.8pt;color:#43534C}
+.impl{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4px}.impl>div{border-top:1px solid #D3DCD5;padding-top:5px}.impl h3{font:700 9pt "DM Sans",sans-serif;margin-bottom:2px}.impl p{font-size:8.4pt}
+.note{background:#E7EFEA;border-radius:8px;padding:8px 12px;font-size:8.8pt}.warn{font-weight:700;border-left:3px solid #1E5B47;background:#E7EFEA;padding:5px 10px;font-size:9.4pt}
+.disc ul{font-size:7.6pt;color:#43534C;padding-left:4mm;margin:6px 0}.reg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;font-size:7.2pt;border-top:1px solid #D3DCD5;padding-top:6px;margin:0}.reg dt{font-weight:700}.reg dd{margin:0 0 4px;color:#43534C}
+table.kvt{width:100%;border-collapse:collapse;font-size:9.4pt}table.kvt td{padding:7px 0;border-bottom:1px solid #E1E7E2;vertical-align:top}table.kvt td.n{text-align:right;font-variant-numeric:tabular-nums}table.kvt tr.tot td{border-top:2px solid #14211B;border-bottom:0;font-weight:700;font-size:11pt}
+.agt ol{padding-left:5mm}.agt li{margin-bottom:5px}.sig{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:14px}.sig>div{border:1.5px solid #1E5B47;border-radius:8px;padding:9px 12px}.sig b{display:block;color:#1E5B47}
+.demo::before{content:"DEMO: NOT A VALID DOCUMENT";position:fixed;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font:700 46px "DM Sans",sans-serif;color:rgba(163,40,31,.12);white-space:nowrap;pointer-events:none;z-index:9}
+@media print{body{background:#fff}.bar{display:none}.sheet{width:auto;min-height:calc(297mm - 24mm);margin:0;padding:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}`;
+function docShell(title,sheets,demo){return `<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet"><style>${DOC_CSS}</style></head><body class="${demo?'demo':''}"><div class="bar"><span>${esc(title)}.pdf: choose “Save as PDF” in the print window.</span><button type="button" onclick="window.print()">Save as PDF</button></div>${sheets}</body></html>`}
+function openDoc(title,html){const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),w=window.open(url,'_blank');
+  if(!w){const a=document.createElement('a');a.href=url;a.download=title+'.html';document.body.appendChild(a);a.click();a.remove();toast('Your browser blocked the new tab, so the document was downloaded instead.')}
+  setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function docHead(right){return `<header class="dh"><div class="db">${MARK}<div><b>Make My Plan</b><small>A product of Artha Advisory</small></div></div><div class="dm">${right}</div></header>`}
+function docFoot(p,of){return `<footer class="df"><span>Artha Advisory | SEBI Reg. No. ${FIRM.regNo} | BSE Enlistment No. ${FIRM.bse}</span><span>Prepared for ${esc(D.name||'client')}. Confidential.</span><span>Page ${p} of ${of}</span></footer>`}
+
+function reportHTML(){
+  const a=advice(D),c=a.cat,date=fmtDate(D.ts&&D.ts.report),ref=refNo(),first=nameParts().first;
+  const work=D.src==='Business'?'Business income':`Salaried, ${D.nsrc==='3'?'3 or more income sources':D.nsrc==='2'?'2 income sources':'1 income source'}`;
+  const facts=[['Age',a.age+' years'],['City',`${D.city||'—'}${D.state?', '+D.state:''} (${a.metro?'metro':'non-metro'})`],['Work',work],['Dependents',D.dep==='Yes'?'Yes':'None'],['Plan reference',ref]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const figs=[['Take-home income',inrShort(a.inc),'a year, after tax'],['Monthly expenses',inr(a.exp),'excluding EMIs'],['Monthly EMIs',inr(a.emi),a.emi?'loan repayments':'no loan repayments'],['Total assets',inrShort(a.assets),'what you own'],['Loans outstanding',inrShort(a.loan),'what you owe'],['Net worth',inrShort(a.netWorth),'assets minus loans']].map(([k,v,s])=>`<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const gl=[['1  Emergency fund',inrShort(a.fund),`${a.ef.months} months of outgoings`],['2  Health insurance',inrShort(a.hcover),'minimum sum insured'],['2  Term life insurance',a.termCover?inrShort(a.termCover):'Nil',a.termCover?'additional cover':'existing cover is enough'],['2  Personal accident',a.pa?inrShort(a.pa):'Nil',a.pa?'minimum cover':'not needed yet'],['3  Model portfolios',c.p.join(', '),'short, medium, long term']].map(([k,v,s])=>`<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const termRows=[[`Expenses until retirement at ${a.ret}*`,a.hlv],['Add: loans outstanding',a.loan],['Add: dependents’ future goals',a.goal],['Less: existing life cover',a.cover],['Less: your assets',a.assets]].map(([k,v])=>`<tr><td>${k}</td><td class="n">${inrShort(v)}</td></tr>`).join('');
+  const port=c.p.map((k,i)=>{const rows=(CFG.portfolios[k]||[]).filter(r=>r&&r.name);
+    return `<div><h3>${HORIZON[i][0]}</h3><p class="hz">${HORIZON[i][1]}</p><p class="pn">Portfolio ${k}</p>${rows.length?`<table>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="n">${esc(r.weight)}%</td></tr>`).join('')}</table>`:`<p class="empty">Funds and weights for Portfolio ${k} are set by our Investment thesis, reviewed every quarter, and shown as on the report date.</p>`}</div>`}).join('');
+  const reg=`<dl class="reg"><div><dt>Investment adviser</dt><dd>Artha Advisory (${FIRM.type})<br>SEBI Reg. No. ${FIRM.regNo}<br>BSE Enlistment No. ${FIRM.bse}</dd></div><div><dt>Registered office</dt><dd>${esc(FIRM.address)}<br>Tel ${FIRM.phone}, ${FIRM.email}</dd></div><div><dt>Principal Officer and grievance officer</dt><dd>${FIRM.po.join('<br>')}</dd></div><div><dt>Compliance Officer</dt><dd>${FIRM.co.join('<br>')}</dd></div><div style="grid-column:span 2"><dt>If you have a complaint</dt><dd>Write to our grievance officer first; we aim to resolve complaints within 21 working days. If it is not resolved, lodge it on SEBI SCORES (scores.sebi.gov.in), and after that on the SMART ODR portal (smartodr.in).</dd></div></dl>`;
+  const p1=`<section class="sheet">${docHead(`<b>Personal financial plan</b>Reference ${ref}<br>${date}`)}<div class="body">
+    <section><h1 class="t">${esc(D.name)}’s financial plan</h1><p class="lede">Prepared on ${date} from the details you shared with us. Follow the four steps in order.</p><dl class="facts">${facts}</dl></section>
+    <section class="two"><div><h2 class="sh">Your risk profile</h2><p class="cat"><b>${c.name}</b> (score ${a.score} of 120)</p><p style="color:#43534C;font-size:8.6pt">${c.desc}</p></div>${meterHTML(a.score)}</section>
+    <section><h2 class="sh">Your money today</h2><div class="figs">${figs}</div></section>
+    <section class="glance"><h2 class="sh">Your plan at a glance</h2><div class="gl">${gl}</div></section>
+    <section class="step"><div class="no">1</div><div><h2>Build an emergency fund of ${inr(a.fund)}</h2><p>That is ${a.ef.months} months of your monthly outgoings of ${inr(a.outflow)} (${inr(a.exp)} expenses${a.emi?' + '+inr(a.emi)+' EMIs':''}). Keep it apart from your investments, where you can withdraw it quickly, and use it only for emergencies such as a job loss.</p>${monthsHTML(a.ef)}</div></section>
+    <section class="step"><div class="no">2</div><div><h2>Protect your health and income</h2><p>These covers stop an illness, an accident or a death from undoing your family’s finances.</p>
+      <div class="ins">
+        <div><h3>Health insurance</h3><p class="w">Pays hospital bills in a health emergency.</p><p class="cov">${inrShort(a.hcover)}<small>minimum</small></p><p class="w">For income ${a.inc>1500000?'above':'up to'} ₹15 lakh in a ${a.metro?'metro':'non-metro'} city.</p><h4>Plans to compare</h4><ol>${HEALTH[a.hb].map(p=>`<li>${esc(p)}</li>`).join('')}</ol><h4>Must-have features</h4><ul class="feat">${HFEAT.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+        <div><h3>Term life insurance</h3><p class="w">Replaces your income for your family.</p><p class="cov">${a.termCover?inrShort(a.termCover)+'<small>additional, rounded up</small>':'Nil<small>for now</small>'}</p><table class="calc">${termRows}<tr class="tot"><td>Cover needed</td><td class="n">${a.need>0?inr(a.need):'Nil'}</td></tr></table><p class="fn">*Human Life Value at ${pct(ASSUMP.inflation)}% inflation and ${pct(ASSUMP.equity)}% long-term equity return. These are assumptions, not promised returns.</p>${a.termCover?`<h4>Plans to compare</h4><ol>${TERM.map(t=>`<li>${esc(t[0])}</li>`).join('')}</ol>`:''}</div>
+        <div><h3>Personal accident</h3><p class="w">Covers death or disability from an accident.</p><p class="cov">${a.pa?inrShort(a.pa)+'<small>minimum</small>':'Nil<small>for now</small>'}</p><p class="w">${a.pa?`For income ${a.inc>1500000?'above ₹15 lakh':'from ₹7.5 lakh to ₹15 lakh'}.`:'Not needed while take-home income is below ₹7.5 lakh. Revisit when your income grows.'}</p>${a.pa?`<h4>Plans to compare</h4><ol>${PA.map(t=>`<li>${esc(t[0])}</li>`).join('')}</ol>`:''}</div>
+      </div></div></section>
+  </div>${docFoot(1,2)}</section>`;
+  const p2=`<section class="sheet">${docHead(`<b>${esc(D.name)}’s financial plan</b>Reference ${ref}`)}<div class="body">
+    <section class="step"><div class="no">3</div><div><h2>Invest for each goal by when you need the money</h2><p>Chosen for your ${c.name.toLowerCase()} risk profile. Strategy: ${c.strategy} For each goal, use the portfolio that matches its timeline.</p><div class="pf">${port}</div></div></section>
+    <section class="step"><div class="no">4</div><div><h2>Put the plan into action</h2><div class="impl"><div><h3>Health insurance</h3><p>${IMPL.health}</p></div><div><h3>Term and accident cover</h3><p>${IMPL.protect}</p></div><div><h3>Investments</h3><p>${IMPL.invest}</p></div></div><p style="margin-top:6px;color:#43534C;font-size:8.6pt">Revisit this plan, or ask us for a fresh one, after a big change in your life such as marriage, a child, a new job or a home loan.</p></div></section>
+    <section class="disc" style="margin-top:auto"><h2 class="sh">Important information</h2><p class="warn">${STD_WARN}</p><ul><li>${IAASB_TXT}</li><li>Insurance products, and our advice on them, are not under the regulatory purview of SEBI. No recourse is available with SEBI for grievances related to them.</li><li>Artha Advisory does not receive any commission, directly or indirectly, on any insurance or investment you buy.</li><li>This plan is based on the information you shared as on ${date}. Make My Plan is a one-time service: we do not monitor or update this plan after delivering it. Model portfolios and recommended insurance plans are reviewed quarterly and shown as on the report date.</li></ul>${reg}</section>
+  </div>${docFoot(2,2)}</section>`;
+  return docShell(base()+'_report',p1+p2,!LIVE.pay)}
+
+function agreementDoc(){const body=`<section class="sheet">${docHead(`<b>Client agreement</b>${fmtDate(D.ts&&D.ts.agree,true)}`)}<div class="body agt">
+  <table class="kvt"><tr><td>Client</td><td class="n">${esc(D.name)}</td></tr><tr><td>PAN</td><td class="n">${esc(String(D.pan||'').toUpperCase())}</td></tr><tr><td>Date of birth</td><td class="n">${esc(fmtDate(D.dob))}</td></tr><tr><td>Address</td><td class="n">${esc([D.city,D.state,D.pin].filter(Boolean).join(', '))}</td></tr><tr><td>Mobile and email</td><td class="n">${esc(D.mobile)}, ${esc(D.email)}</td></tr><tr><td>Agreement viewed</td><td class="n">${tm('agview')}</td></tr></table>
+  <div>${agreementBody()}</div>
+  <div class="sig"><div><b>Client eSign (Aadhaar OTP)</b>${esc(D.name)}<br>${tm('agree')||'Not yet signed'}</div><div><b>For Artha Advisory</b>${FIRM.po[0]}, Principal Officer<br>${tm('agree')||'Not yet signed'}</div></div>
+  </div>${docFoot(1,1)}</section>`;return docShell(base()+'_Agreement',body,!LIVE.esign)}
+
+function receiptDoc(){const p=D.pay||{};const body=`<section class="sheet">${docHead(`<b>Payment receipt</b>Receipt no. ${esc(p.receiptNo||'')}<br>${esc(p.date||'')} ${esc(p.time||'')}`)}<div class="body">
+  <h1 class="t" style="font-size:20pt">Payment received</h1>
+  <table class="kvt"><tr><td>Received from</td><td class="n">${esc(D.name)} (PAN ${esc(String(D.pan||'').toUpperCase())})</td></tr><tr><td>Email</td><td class="n">${esc(D.email)}</td></tr><tr><td>Payment mode</td><td class="n">${esc(p.mode||'')}</td></tr><tr><td>Payment reference</td><td class="n">${esc(p.ref||'')}</td></tr><tr><td>Status</td><td class="n">${esc(p.status||'')}</td></tr></table>
+  <table class="kvt" style="margin-top:10px"><tr><td>Make My Plan fee</td><td class="n">${inr2(+p.fee||0)}</td></tr><tr><td>GST at ${CFG.gstPct}%</td><td class="n">${inr2(+p.tax||0)}</td></tr><tr><td>Payment gateway charges</td><td class="n">${inr2(+p.gatewayCharges||0)}</td></tr><tr class="tot"><td>Total paid</td><td class="n">${inr2(+p.total||0)}</td></tr></table>
+  <p class="note" style="margin-top:10px">Artha Advisory, SEBI registered investment adviser, Reg. No. ${FIRM.regNo}. ${esc(FIRM.address)}. Tel ${FIRM.phone}, ${FIRM.email}.</p>
+  </div>${docFoot(1,1)}</section>`;return docShell(base()+'_receipt',body,!LIVE.pay)}
+
+/* =====================================================================
+   Routing: #apply shows the onboarding pages; everything else is the home page
+   ===================================================================== */
+function route(){const apply=location.hash==='#apply';
+  $('#home').hidden=apply;$('#apply-view').hidden=!apply;closeMenu();if(apply)$$('.navlist a.on').forEach(l=>l.classList.remove('on'));
+  if(apply){renderStep(n,true);window.scrollTo(0,0);$('#apply-h').focus({preventScroll:true})}
+  else if(location.hash.length>1){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
+addEventListener('hashchange',route);
+updateCtas();
+if(location.hash==='#apply')route();
+</script>
+</body>
+</html>

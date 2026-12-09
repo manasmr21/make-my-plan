@@ -1,0 +1,16 @@
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px 64px;
+}
+.contact p {
+  color: var(--ink2);
+}
+.contact h2 {
+  margin-bottom: 20px;
+}
+@media (max-width: 900px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

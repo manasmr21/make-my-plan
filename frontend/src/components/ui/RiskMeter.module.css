@@ -1,0 +1,58 @@
+.meter {
+  position: relative;
+  padding-top: 22px;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  left: var(--pin-position);
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: currentColor;
+  transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate .pin:not([data-started]) {
+    left: 3%;
+  }
+}
+.pin::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 3px auto 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+}
+.track {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+.track i {
+  display: block;
+  border-radius: 3px;
+}
+.labels {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  opacity: 0.85;
+}
+.labels span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+.labels span.active {
+  font-weight: 700;
+  opacity: 1;
+}

@@ -1,0 +1,13 @@
+docs
+
+/node_modules/
+/.next/
+/.npm-cache/
+/out/
+/build/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.env*
+!.env.example

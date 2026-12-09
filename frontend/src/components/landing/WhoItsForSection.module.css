@@ -1,0 +1,102 @@
+.fit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--ink);
+}
+.fit > div {
+  padding: 30px 40px 0 0;
+}
+.fit > div + div {
+  padding-left: 40px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.fit h3 {
+  margin-bottom: 14px;
+}
+.purpose {
+  margin: 72px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 24px 64px;
+  align-items: start;
+}
+.purpose p.purposeQuote {
+  font: 500 clamp(1.75rem, 3.2vw, 2.6rem)/1.2 var(--hd);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.purpose .purposeLabel {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--gold-d);
+  padding-top: 12px;
+  border-top: 2px solid var(--gold);
+}
+.principles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.principles div {
+  padding: 26px 24px 26px 0;
+}
+.principles div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.principles b {
+  display: block;
+  font: 600 1.375rem/1.2 var(--hd);
+  margin-bottom: 4px;
+}
+.principles span {
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+.consultation {
+  margin-top: 28px;
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .fit,
+  .purpose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fit > div + div {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 36px;
+  }
+  .fit > div {
+    padding-right: 0;
+  }
+  .principles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .principles div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .principles div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .purpose {
+    margin-top: 56px;
+  }
+}
+@media (max-width: 600px) {
+  .principles {
+    grid-template-columns: 1fr;
+  }
+  .principles div,
+  .principles div + div {
+    padding: 18px 0;
+    border-left: 0;
+  }
+  .principles div + div {
+    border-top: 1px solid var(--line);
+  }
+}

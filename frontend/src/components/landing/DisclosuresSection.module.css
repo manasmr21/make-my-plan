@@ -1,0 +1,138 @@
+.block {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.block > h3 {
+  font-size: 1.875rem;
+  margin-bottom: 8px;
+}
+.block > p:global(.muted) {
+  max-width: 48em;
+}
+.escalation {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  counter-reset: es;
+}
+.escalation li {
+  counter-increment: es;
+  padding: 0 24px 0 0;
+  position: relative;
+}
+.escalation li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.escalation li::before {
+  content: counter(es);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  font: 700 0.875rem var(--ui);
+  margin-bottom: 12px;
+}
+.escalation b {
+  display: block;
+  font: 600 1.3rem/1.2 var(--hd);
+  margin-bottom: 6px;
+}
+.escalation p {
+  font-size: 0.9375rem;
+  color: var(--ink2);
+  margin: 0;
+}
+.charterList {
+  columns: 2;
+  column-gap: 40px;
+}
+.charterList li {
+  break-inside: avoid;
+}
+.legal p {
+  font-size: 0.9375rem;
+  color: var(--ink2);
+  max-width: 60em;
+}
+.legal .warning {
+  font-weight: 700;
+  color: var(--ink);
+  border-left: 3px solid var(--gold);
+  padding: 10px 16px;
+  background: var(--paper2);
+  font-size: 1rem;
+}
+.registration {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 32px;
+  margin: 20px 0 0;
+}
+.registration div {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.registration dt {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+.registration dd {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 0.9375rem;
+}
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 32px;
+}
+.links a {
+  font-weight: 500;
+}
+.table {
+  margin-top: 18px;
+}
+.charter {
+  margin-top: 16px;
+}
+.charterPanel > div > .charterList {
+  padding-left: 22px;
+}
+@media (max-width: 900px) {
+  .escalation {
+    grid-template-columns: 1fr;
+  }
+  .escalation li + li {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .escalation li {
+    padding-bottom: 20px;
+  }
+  .registration,
+  .links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .charterList {
+    columns: 1;
+  }
+}
+@media (max-width: 600px) {
+  .registration,
+  .links {
+    grid-template-columns: 1fr;
+  }
+}

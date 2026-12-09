@@ -1,0 +1,227 @@
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--paper3);
+  border-radius: 999px;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 44px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px 22px;
+  min-height: 46px;
+  font: 700 0.9375rem var(--ui);
+  color: var(--ink2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(16, 35, 28, 0.18);
+}
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.tool h3 {
+  margin-bottom: 12px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 32px);
+}
+.gaugeBox {
+  max-width: 400px;
+  margin: 22px 0 6px;
+  color: var(--ink);
+}
+.gauge {
+  width: 100%;
+}
+.gauge text {
+  font: 500 12px var(--ui);
+  fill: var(--muted);
+}
+.needle {
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transform-origin: 150px 150px;
+}
+.gaugeRead {
+  text-align: center;
+  margin-top: -6px;
+}
+.gaugeRead b {
+  display: block;
+  font: 600 3rem/1 var(--hd);
+  font-variant-numeric: lining-nums;
+}
+.gaugeRead span {
+  font-weight: 700;
+  color: var(--green);
+}
+.rangeLabel {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin: 18px 0 2px;
+}
+.range {
+  width: 100%;
+  max-width: 400px;
+  accent-color: var(--green);
+  height: 32px;
+  margin: 0;
+  display: block;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  max-width: 400px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.questions h4 {
+  font: 700 1rem/1.4 var(--ui);
+  margin: 18px 0 6px;
+}
+.questions ul {
+  padding-left: 20px;
+  color: var(--ink2);
+  font-size: 0.9375rem;
+}
+.questions li {
+  margin-bottom: 2px;
+}
+.questions li b {
+  color: var(--green);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.features {
+  columns: 2;
+  column-gap: 40px;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+.features li {
+  break-inside: avoid;
+}
+.results {
+  display: grid;
+  gap: 16px;
+}
+.results .card h4 {
+  font: 700 0.9375rem/1.3 var(--ui);
+  color: var(--ink2);
+  margin: 0 0 6px;
+}
+.big {
+  display: block;
+  font: 600 clamp(2.2rem, 3.6vw, 3rem)/1.05 var(--hd);
+  font-variant-numeric: lining-nums;
+}
+.bigSub {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.ledger {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.ledger:first-of-type {
+  margin-top: 14px;
+}
+.ledger b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.ledger.total {
+  border-top: 2px solid var(--ink);
+}
+.planList {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: var(--ink2);
+  font-size: 0.9375rem;
+}
+.planList li {
+  margin-bottom: 3px;
+}
+.subheading {
+  font: 700 1.0625rem/1.3 var(--ui);
+  margin: 36px 0 14px;
+}
+.plansLabel {
+  margin: 16px 0 4px;
+}
+.retirementWarning {
+  margin: 10px 0 0;
+}
+.strategy {
+  margin-top: 14px;
+}
+.portfolio {
+  font: 600 1.5rem/1 var(--hd);
+}
+.tableLines {
+  white-space: pre-line;
+}
+.details {
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.details[open] > div {
+  padding-bottom: 22px;
+  font-size: inherit;
+  color: inherit;
+}
+.details > div > ul.features {
+  padding-left: 0;
+}
+.details > div > ul.features li {
+  margin-bottom: 6px;
+}
+.fundTable {
+  margin-top: 40px;
+}
+.fundTable td {
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .features {
+    columns: 1;
+  }
+}
+@media (max-width: 600px) {
+  .tabs button {
+    padding: 10px 16px;
+  }
+}
+@media print {
+  .tabs {
+    display: none;
+  }
+}

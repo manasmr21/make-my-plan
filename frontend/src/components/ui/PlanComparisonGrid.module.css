@@ -1,0 +1,36 @@
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--ink);
+}
+.plans > div {
+  padding: 20px 24px 4px 0;
+}
+.plans > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.plans h5 {
+  font: 600 1.25rem/1.2 var(--hd);
+  margin: 0 0 10px;
+}
+.plans ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.875rem;
+  color: var(--ink2);
+}
+.plans li {
+  margin-bottom: 4px;
+}
+@media (max-width: 900px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+  .plans > div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+}

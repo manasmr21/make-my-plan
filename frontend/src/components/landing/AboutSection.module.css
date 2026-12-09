@@ -1,0 +1,42 @@
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 64px;
+  align-items: start;
+}
+.about .copy p {
+  color: var(--ink2);
+  font-size: 1.0625rem;
+}
+.about .copy p:first-child {
+  font: 500 1.6rem/1.35 var(--hd);
+  color: var(--ink);
+}
+.people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+.people div {
+  border-top: 2px solid var(--green);
+  padding-top: 12px;
+}
+.people b {
+  display: block;
+  font: 600 1.3rem/1.2 var(--hd);
+}
+.people span {
+  font-size: 0.875rem;
+  color: var(--ink2);
+}
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .people {
+    grid-template-columns: 1fr;
+  }
+}

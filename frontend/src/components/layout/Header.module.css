@@ -1,0 +1,134 @@
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.hdr.scrolled {
+  border-bottom-color: var(--line);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 78px;
+  position: relative;
+}
+.navlist {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+.navlist a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+.navlist a:hover,
+.navlist a.active {
+  border-bottom-color: var(--gold);
+  color: var(--ink);
+}
+.navlist .mobileCta {
+  display: none;
+}
+.menu {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 0.875rem var(--ui);
+  cursor: pointer;
+}
+.menu i {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 -5px 0 currentColor,
+    0 5px 0 currentColor;
+}
+@media (max-width: 1120px) {
+  .menu {
+    display: inline-flex;
+  }
+  .navlist {
+    display: none;
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    top: 100%;
+    background: var(--paper);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 24px 22px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px -18px rgba(16, 35, 28, 0.35);
+  }
+  .navlist.open {
+    display: flex;
+  }
+  .navlist a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .navlist .mobileCta {
+    display: block;
+    margin-top: 16px;
+  }
+  .navlist .mobileCta a {
+    border: 0;
+    padding: 0;
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+  .cta {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .nav {
+    gap: 12px;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .brand b {
+    white-space: normal;
+  }
+  .brand i {
+    display: inline-block;
+  }
+  .menu {
+    padding-inline: 12px;
+  }
+  .navlist {
+    left: -16px;
+    right: -16px;
+    padding-inline: 16px;
+  }
+}
+@media print {
+  .hdr {
+    display: none !important;
+  }
+}

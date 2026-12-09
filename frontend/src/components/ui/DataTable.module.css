@@ -1,0 +1,52 @@
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 540px;
+}
+.table caption {
+  text-align: left;
+  padding: 14px 16px 0;
+  font-weight: 700;
+}
+.table th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--ink2);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper2);
+  vertical-align: bottom;
+  line-height: 1.35;
+}
+.table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table tr.active td {
+  background: color-mix(in srgb, var(--gold) 17%, var(--paper));
+}
+.table small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.8125rem;
+}
+.table.compact {
+  min-width: 0;
+}
+.table td.numeric,
+.table th.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,80 @@
+.accordion {
+  border-top: 1px solid var(--line);
+}
+.accordion:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.accordion summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  font: 600 1.3rem / 1.3 var(--hd);
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+.accordion .content {
+  padding: 0 0 20px;
+  color: var(--ink2);
+}
+.accordion .content ul,
+.accordion .content ol {
+  padding-left: 20px;
+}
+.accordion .content li {
+  margin-bottom: 4px;
+}
+
+.chevron summary::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+  margin-top: -6px;
+}
+
+.chevron[open] summary::after {
+  transform: rotate(-135deg);
+  margin-top: 6px;
+}
+.faq summary {
+  gap: 24px;
+  min-height: 68px;
+  padding: 12px 0;
+  font-size: 1.375rem;
+}
+.faq .content {
+  padding-bottom: 24px;
+  max-width: 46em;
+}
+.faq .content p:last-child {
+  margin: 0;
+}
+
+.toggle summary {
+  min-height: 56px;
+  font-size: 1.25rem;
+}
+.toggle .content {
+  font-size: 0.9375rem;
+}
+.indicator {
+  color: var(--green);
+  font: 700 0.875rem var(--ui);
+}
+.indicator::after {
+  content: "Show";
+}
+.toggle[open] .indicator::after {
+  content: "Hide";
+}

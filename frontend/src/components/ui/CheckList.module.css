@@ -1,0 +1,21 @@
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  position: relative;
+  padding: 11px 0 11px 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list svg {
+  position: absolute;
+  left: 0;
+  top: 14px;
+}
+.dark li {
+  border-color: rgba(238, 242, 236, 0.16);
+  color: var(--on-dark);
+}
