@@ -112,12 +112,6 @@
   .brand {
     min-width: 0;
   }
-  .brand b {
-    white-space: normal;
-  }
-  .brand i {
-    display: inline-block;
-  }
   .menu {
     padding-inline: 12px;
   }

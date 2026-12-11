@@ -26,6 +26,7 @@
 }
 
 :root[data-theme="dark"] {
+  --brand-logo-filter: url(#brand-logo-on-dark);
   --paper: #0F1814;
   --paper2: #141F1A;
   --paper3: #1C2A23;
@@ -46,6 +47,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --brand-logo-filter: url(#brand-logo-on-dark);
     --paper: #0F1814;
     --paper2: #141F1A;
     --paper3: #1C2A23;

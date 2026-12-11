@@ -5,7 +5,7 @@ import { CHROME, LANDING } from '@/data/landing';
 import { SAMPLE } from '@/data/policy';
 import { calculateAdvice } from '@/lib/advice';
 import { clamp, inr, inrShort } from '@/lib/formatters';
-import { BrandMark } from '../ui/BrandMark';
+import { BrandLogo } from '../ui/BrandLogo';
 import { RiskMeter } from '../ui/RiskMeter';
 import styles from './HeroSection.module.css';
 
@@ -60,7 +60,7 @@ export function SampleReportCard() {
     <figure className={styles.report} aria-labelledby="paperCap">
       <div className={elapsed === null ? styles.paper : `${styles.paper} ${styles.animate}`}>
         <div className={styles.paperHeader}>
-          <span className={styles.paperBrand}><BrandMark size={24} />{CHROME.brand.name}</span>
+          <BrandLogo width={94} alt={CHROME.brand.name} />
           <span className={styles.paperTag}>{copy.tag}</span>
         </div>
         <p className={styles.paperTitle}>{copy.title}</p>

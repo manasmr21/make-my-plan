@@ -122,19 +122,6 @@
   padding-bottom: 12px;
   border-bottom: 2px solid #1e5b47;
 }
-.paperBrand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 1.1rem/1 var(--hd);
-  color: #1e5b47;
-}
-.paperBrand svg {
-  width: 24px;
-  height: 24px;
-  color: #c9a24b;
-  --mk2: #1e5b47;
-}
 .paperTag {
   font-size: 0.75rem;
   font-weight: 700;

@@ -58,6 +58,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: displaySettingsScript }} />
       </head>
       <body>
+        <svg aria-hidden="true" focusable="false" width="0" height="0" style={{ position: 'absolute' }}>
+          <filter id="brand-logo-on-dark" colorInterpolationFilters="sRGB">
+            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 1 0" result="darkLettering" />
+            <feFlood floodColor="#EEF2EC" result="lightInk" />
+            <feComposite in="lightInk" in2="darkLettering" operator="in" result="lightLettering" />
+            <feComposite in="lightLettering" in2="SourceGraphic" operator="atop" />
+          </filter>
+        </svg>
         <DisplaySettingsProvider>
           <PlanApplicationProvider>
             <ToastProvider>

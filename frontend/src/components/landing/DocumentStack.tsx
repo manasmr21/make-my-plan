@@ -1,6 +1,6 @@
-import { LANDING } from '@/data/landing';
+import { CHROME, LANDING } from '@/data/landing';
 import { RISK_COLORS } from '@/data/policy';
-import { BrandMark } from '../ui/BrandMark';
+import { BrandLogo } from '../ui/BrandLogo';
 import styles from './WhatYouReceiveSection.module.css';
 
 const AGREEMENT_LINES = [92, 80, 88, 64, 84, 72] as const;
@@ -11,7 +11,10 @@ export function DocumentStack() {
     <div className={styles.stack} aria-hidden="true">
       {LANDING.deliverables.previewCards.map((card, index) => (
         <div className={styles.document} key={card.title}>
-          <div className={styles.documentHeader}><BrandMark size={16} />{card.brand}</div>
+          <div className={styles.documentHeader}>
+            <BrandLogo width={60} />
+            {card.brand !== CHROME.brand.name && card.brand}
+          </div>
           <h3>{card.title}</h3>
           {'signature' in card ? (
             <>

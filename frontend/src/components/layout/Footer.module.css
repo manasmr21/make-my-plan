@@ -11,6 +11,7 @@
   padding: 72px 0 48px;
 }
 .intro .brandLink {
+  --brand-logo-filter: url(#brand-logo-on-dark);
   color: var(--on-dark);
   margin-bottom: 18px;
 }

@@ -1,0 +1,7 @@
+.logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}

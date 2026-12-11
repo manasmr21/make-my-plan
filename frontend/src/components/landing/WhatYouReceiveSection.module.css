@@ -46,12 +46,6 @@
   padding-bottom: 8px;
   border-bottom: 1.5px solid #1e5b47;
 }
-.documentHeader svg {
-  width: 16px;
-  height: 16px;
-  color: #c9a24b;
-  --mk2: #1e5b47;
-}
 .document h3 {
   font-size: 1.25rem;
   margin: 12px 0 10px;

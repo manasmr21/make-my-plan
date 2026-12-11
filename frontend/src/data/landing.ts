@@ -938,7 +938,6 @@ export const LANDING = {
 export const CHROME = {
   brand: {
     name: "Make My Plan",
-    tag: "MMP",
     subtitle: "A product of Artha Advisory"
   },
   skipLabel: "Skip to main content",
