@@ -261,7 +261,7 @@ function safeMailError(error: unknown): string {
   if (error instanceof Error && error.message.trim()) {
     const msg = error.message.trim();
     if (/invalid login|auth|535|username and password not accepted/i.test(msg)) {
-      return 'SMTP authentication failed. Check SMTP_USER and your Gmail App Password in SMTP_PASS.';
+      return 'SMTP authentication failed. Check SMTP_USER and SMTP_PASS for the configured mail server.';
     }
     if (/econnrefused|etimedout|enotfound|esocket/i.test(msg)) {
       return 'Could not connect to the SMTP server. Please try again.';
@@ -314,7 +314,7 @@ export async function sendApplicationPdfEmails(
     await transport.sendMail(companyMessage);
 
     let applicantConfirmation: 'sent' | 'skipped' | 'failed' = 'skipped';
-    if (config.sendApplicantConfirmation && data.email?.trim()) {
+    if (data.email?.trim()) {
       try {
         await transport.sendMail(buildApplicantConfirmationMessage(data, pdf, config, now));
         applicantConfirmation = 'sent';

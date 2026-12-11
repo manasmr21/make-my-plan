@@ -7,6 +7,7 @@ import type { OnboardingData } from '@/types/mmp';
 import type { PlanEmailApiResponse } from '@/types/pdfEmail';
 
 export type ApplicationStep = 0 | 1;
+type ConfirmationStatus = 'sent' | 'failed';
 
 interface ApplicationState {
   d: OnboardingData;
@@ -15,9 +16,12 @@ interface ApplicationState {
   sending: boolean;
   submission: 'saved' | 'submitted' | null;
   emailStatus: 'pending' | 'sent' | 'failed' | null;
+  confirmationStatus: ConfirmationStatus | null;
 }
 
-const INITIAL_STATE: ApplicationState = { d: {}, n: 0, ready: false, sending: false, submission: null, emailStatus: null };
+const INITIAL_STATE: ApplicationState = {
+  d: {}, n: 0, ready: false, sending: false, submission: null, emailStatus: null, confirmationStatus: null,
+};
 const EMPTY_STATE: ApplicationState = { ...INITIAL_STATE, ready: true };
 
 function loadApplication(): ApplicationState {
@@ -35,7 +39,10 @@ function loadApplication(): ApplicationState {
     const emailStatus = submission && (saved.emailStatus === 'pending' || saved.emailStatus === 'sent' || saved.emailStatus === 'failed')
       ? saved.emailStatus
       : null;
-    return { ...EMPTY_STATE, d, n, submission, emailStatus };
+    const confirmationStatus = submission && (saved.confirmationStatus === 'sent' || saved.confirmationStatus === 'failed')
+      ? saved.confirmationStatus
+      : null;
+    return { ...EMPTY_STATE, d, n, submission, emailStatus, confirmationStatus };
   } catch {
     return EMPTY_STATE;
   }
@@ -53,8 +60,8 @@ function createApplicationStore() {
 
   function save(next: ApplicationState) {
     try {
-      const { d, n, submission, emailStatus } = next;
-      localStorage.setItem(STORAGE_KEYS.onboarding, JSON.stringify({ d, n, submission, emailStatus }));
+      const { d, n, submission, emailStatus, confirmationStatus } = next;
+      localStorage.setItem(STORAGE_KEYS.onboarding, JSON.stringify({ d, n, submission, emailStatus, confirmationStatus }));
     } catch {
       // The active form can still run in memory.
     }
@@ -69,12 +76,11 @@ function createApplicationStore() {
     return state.ready && !state.sending && !state.submission;
   }
 
-  async function withSubmissionLock(action: () => Promise<void>): Promise<void> {
-    if (navigator.locks) await navigator.locks.request(`${STORAGE_KEYS.onboarding}:submit`, action);
-    else await action();
+  async function withSubmissionLock<T>(action: () => Promise<T>): Promise<T> {
+    return navigator.locks ? await navigator.locks.request(`${STORAGE_KEYS.onboarding}:submit`, action) : action();
   }
 
-  async function deliverApplicationEmail() {
+  async function deliverApplicationEmail(): Promise<ConfirmationStatus> {
     const { d } = state;
     const submittedAt = d.ts?.profile ?? new Date().toISOString();
     try {
@@ -85,17 +91,15 @@ function createApplicationStore() {
       });
       const result = (await response.json().catch(() => null)) as PlanEmailApiResponse | null;
       if (response.ok && result?.status === 'sent') {
-        save({ ...state, submission: 'submitted', sending: false, emailStatus: 'sent' });
-        return;
-      }
-      if (response.ok && result?.status === 'skipped') {
-        save({ ...state, sending: false, emailStatus: null });
-        return;
+        const confirmationStatus = result.applicantConfirmation === 'sent' ? 'sent' : 'failed';
+        save({ ...state, submission: 'submitted', sending: false, emailStatus: 'sent', confirmationStatus });
+        return confirmationStatus;
       }
     } catch {
       // The accepted application and its local copy are available for retrying email delivery.
     }
-    save({ ...state, sending: false, emailStatus: 'failed' });
+    save({ ...state, sending: false, emailStatus: 'failed', confirmationStatus: 'failed' });
+    return 'failed';
   }
 
   return {
@@ -125,14 +129,14 @@ function createApplicationStore() {
       const d = { ...state.d, scored: true, ts: { ...state.d.ts, score: new Date().toISOString() } };
       save({ ...state, d });
     },
-    async submit() {
+    async submit(): Promise<ConfirmationStatus | undefined> {
       if (!editable() || state.n !== 1 || !state.d.scored || validateRiskQuestions(state.d).length
         || validateOnboardingStep(0, state.d).length || validateOnboardingStep(1, state.d).length) return;
 
       const d = { ...state.d, ts: { ...state.d.ts, profile: new Date().toISOString() } };
       publish({ ...state, sending: true });
       try {
-        await withSubmissionLock(async () => {
+        return await withSubmissionLock(async () => {
           const saved = loadApplication();
           if (saved.submission) {
             publish(saved);
@@ -140,30 +144,31 @@ function createApplicationStore() {
           }
           const submission = await submitPlanApplication(d);
           save({ ...state, d, submission, sending: true, emailStatus: 'pending' });
-          await deliverApplicationEmail();
+          return deliverApplicationEmail();
         });
       } catch (error) {
         publish({ ...state, sending: false });
         throw error;
       }
     },
-    async retryEmail() {
+    async retryEmail(): Promise<ConfirmationStatus | undefined> {
       if (state.sending || !state.submission
         || (state.emailStatus !== 'pending' && state.emailStatus !== 'failed')) return;
 
       publish({ ...state, sending: true });
       try {
-        await withSubmissionLock(async () => {
+        return await withSubmissionLock(async () => {
           const saved = loadApplication();
           if (saved.submission && (saved.d.ts?.profile !== state.d.ts?.profile || saved.emailStatus === 'sent')) {
             publish(saved);
             return;
           }
           save({ ...state, emailStatus: 'pending' });
-          await deliverApplicationEmail();
+          return deliverApplicationEmail();
         });
       } catch {
-        save({ ...state, sending: false, emailStatus: 'failed' });
+        save({ ...state, sending: false, emailStatus: 'failed', confirmationStatus: 'failed' });
+        return 'failed';
       }
     },
     startOver() {

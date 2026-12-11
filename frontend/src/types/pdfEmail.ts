@@ -21,7 +21,6 @@ export interface SmtpConfig {
   pass: string;
   fromEmail: string;
   toEmail: string;
-  sendApplicantConfirmation: boolean;
 }
 
 export interface PlanEmailRequestBody {

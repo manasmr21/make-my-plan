@@ -36,7 +36,6 @@ export function getSmtpConfig(env: Record<string, string | undefined> = process.
     pass: normalizePassword(env.SMTP_PASS, host),
     fromEmail: env.SMTP_FROM_EMAIL?.trim() || user,
     toEmail: env.SMTP_TO_EMAIL?.trim() || user,
-    sendApplicantConfirmation: env.SMTP_SEND_APPLICANT_CONFIRMATION?.trim().toLowerCase() === 'true',
   };
 }
 

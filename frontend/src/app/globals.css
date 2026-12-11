@@ -107,6 +107,35 @@ button, input, select, textarea {
   max-width: calc(100vw - 32px);
 }
 
+.toast[data-success="true"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  line-height: 1.4;
+}
+
+.toast-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+}
+
+.toast strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
 .toast:empty {
   width: 1px;
   height: 1px;

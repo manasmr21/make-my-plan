@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePlanApplication } from '@/context/PlanApplicationContext';
 import { useToast } from '@/context/ToastContext';
 import { FIRM } from '@/data/policy';
 import { calcAge } from '@/lib/formatters';
-import { downloadApplicationPdf } from '@/lib/pdf/downloadPdf';
 import { captureVisitSource, trackEvent } from '@/lib/tracking';
 import { validateOnboardingStep, validateRiskQuestions } from '@/lib/validation';
 import type { OnboardingData, ValidationError } from '@/types/mmp';
@@ -22,10 +22,10 @@ const STEPS = [
 ] as const;
 
 export function OnboardingWizard() {
-  const { d, n, ready, sending, submission, emailStatus, updateData, goBack, advance, scoreProfile, submit, retryEmail, startOver } = usePlanApplication();
+  const { d, n, ready, sending, submission, emailStatus, confirmationStatus, updateData, goBack, advance, scoreProfile, submit, retryEmail, startOver } = usePlanApplication();
+  const router = useRouter();
   const showToast = useToast();
   const [errors, setErrors] = useState<WizardError[]>([]);
-  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -119,6 +119,11 @@ export function OnboardingWizard() {
     scoreProfile();
   }
 
+  function showConfirmation() {
+    showToast({ title: 'Application received', message: 'Check your inbox for your confirmation email.' });
+    if (window.location.pathname === '/apply') router.replace('/');
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!ready || sending || submission) return;
@@ -134,23 +139,14 @@ export function OnboardingWizard() {
       return;
     }
     try {
-      await submit();
+      if (await submit() === 'sent') showConfirmation();
     } catch {
       showErrors([['', 'Your application could not be submitted. Please try again.']]);
     }
   }
 
-  async function handleDownloadPdf() {
-    if (downloadingPdf) return;
-    setDownloadingPdf(true);
-    try {
-      const now = d.ts?.profile ? new Date(d.ts.profile) : new Date();
-      await downloadApplicationPdf(d, captureVisitSource(), { now });
-    } catch {
-      showToast('Your PDF copy could not be prepared. Please try again.');
-    } finally {
-      setDownloadingPdf(false);
-    }
+  async function handleRetryEmail() {
+    if (await retryEmail() === 'sent') showConfirmation();
   }
 
   const summaryText = errors.length > 1 ? `${errors.length} answers need attention. ${errors[0][1]}` : errors[0]?.[1];
@@ -188,13 +184,15 @@ export function OnboardingWizard() {
                 <p className={styles.subtitle}>{submission === 'submitted'
                   ? 'Thank you. Your answers were sent to Artha Advisory.'
                   : 'Your answers were saved on this device.'}</p>
-                {sending && <p className="note" role="status">Sending your application email…</p>}
-                {emailUnconfirmed && <p className="note" role="status">Delivery of your application email could not be confirmed.</p>}
+                {sending && <p className="note" role="status">Sending your confirmation email…</p>}
+                {!sending && confirmationStatus === 'sent' && <p className="note">Check your inbox for your confirmation email.</p>}
+                {!sending && (confirmationStatus === 'failed' || emailUnconfirmed) && (
+                  <p className="note" role="status">{emailUnconfirmed
+                    ? 'We couldn’t send a confirmation email. Please try again.'
+                    : 'We couldn’t send your confirmation email. Contact us for help.'}</p>
+                )}
                 <div className={styles.row}>
-                  {emailUnconfirmed && <Button onClick={retryEmail}>Retry email</Button>}
-                  <Button variant={emailUnconfirmed ? 'outline' : 'primary'} disabled={downloadingPdf} onClick={handleDownloadPdf}>
-                    {downloadingPdf ? 'Preparing PDF…' : 'Download PDF copy'}
-                  </Button>
+                  {emailUnconfirmed && <Button onClick={handleRetryEmail}>Retry email</Button>}
                   <Button variant="outline" href="/">Back to home</Button>
                   <Button variant="outline" disabled={sending} onClick={startOver}>Start a new application</Button>
                 </div>

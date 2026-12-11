@@ -24,7 +24,6 @@ const SMTP_ENV_KEYS = [
   'SMTP_PASS',
   'SMTP_FROM_EMAIL',
   'SMTP_TO_EMAIL',
-  'SMTP_SEND_APPLICANT_CONFIRMATION',
 ] as const;
 
 function readSmtpConfig(overrides: Partial<Record<(typeof SMTP_ENV_KEYS)[number], string>> = {}) {
@@ -81,7 +80,6 @@ test('blank or partial SMTP env is unconfigured and defaults to Gmail TLS settin
   assert.equal(blank.config.host, 'smtp.gmail.com');
   assert.equal(blank.config.port, 465);
   assert.equal(blank.config.secure, true);
-  assert.equal(blank.config.sendApplicantConfirmation, false);
 
   const partial = readSmtpConfig({ SMTP_USER: 'owner@gmail.com', SMTP_PASS: '   ' });
   assert.equal(partial.configured, false);
@@ -103,7 +101,6 @@ test('single-Gmail configuration sends to self by default and strips pasted App 
   assert.equal(gmail.config.fromEmail, 'owner@gmail.com');
   assert.equal(gmail.config.toEmail, 'owner@gmail.com');
   assert.equal(gmail.config.pass, 'abcdefghijklmnop');
-  assert.equal(gmail.config.sendApplicantConfirmation, false);
 });
 
 test('supports explicit SMTP overrides while preserving spaces on non-Gmail hosts', () => {
@@ -114,7 +111,6 @@ test('supports explicit SMTP overrides while preserving spaces on non-Gmail host
     SMTP_PASS: ' pass with space ',
     SMTP_FROM_EMAIL: 'noreply@custom.test',
     SMTP_TO_EMAIL: 'inbox@custom.test',
-    SMTP_SEND_APPLICANT_CONFIRMATION: 'true',
   });
 
   assert.equal(custom.configured, true);
@@ -122,7 +118,6 @@ test('supports explicit SMTP overrides while preserving spaces on non-Gmail host
   assert.equal(custom.config.pass, 'pass with space');
   assert.equal(custom.config.fromEmail, 'noreply@custom.test');
   assert.equal(custom.config.toEmail, 'inbox@custom.test');
-  assert.equal(custom.config.sendApplicantConfirmation, true);
 });
 
 test('skips delivery cleanly when SMTP is unconfigured without calling transport', async () => {
@@ -145,7 +140,7 @@ test('skips delivery cleanly when SMTP is unconfigured without calling transport
   assert.equal(isSmtpConfigured(getSmtpConfig({})), false);
 });
 
-test('sends single self-addressed email with customer details, replyTo, and 3-page PDF attachment', async () => {
+test('sends the 3-page PDF to the company and a confirmation to the applicant by default', async () => {
   const delivered: MailMessage[] = [];
   const transport: MailTransport = {
     async sendMail(message) {
@@ -164,11 +159,11 @@ test('sends single self-addressed email with customer details, replyTo, and 3-pa
     status: 'sent',
     planReference: 'MMP-20261209-234F',
     filename: 'Ananya_Deshmukh_ABCDE1234F_MMP_application.pdf',
-    applicantConfirmation: 'skipped',
+    applicantConfirmation: 'sent',
   });
-  assert.equal(delivered.length, 1);
+  assert.equal(delivered.length, 2);
 
-  const [mail] = delivered;
+  const [mail, confirmation] = delivered;
   assert.equal(mail.from, '"Make My Plan" <owner@gmail.com>');
   assert.equal(mail.to, 'owner@gmail.com');
   assert.equal(mail.replyTo, 'ananya@example.test');
@@ -187,49 +182,30 @@ test('sends single self-addressed email with customer details, replyTo, and 3-pa
 
   const pdf = await PDFDocument.load(attachment.content);
   assert.equal(pdf.getPageCount(), 3);
-});
 
-test('sends optional applicant confirmation with masked PAN and isolates confirmation errors', async () => {
-  const configWithConfirm: SmtpConfig = { ...singleGmailConfig, sendApplicantConfirmation: true };
-  const delivered: MailMessage[] = [];
-  const okTransport: MailTransport = {
-    async sendMail(message) {
-      delivered.push(message);
-      return { messageId: `msg-${delivered.length}` };
-    },
-  };
-
-  const bothOk = await sendApplicationPdfEmails(application, source, {
-    config: configWithConfirm,
-    transport: okTransport,
-    now,
-  });
-  assert.equal(bothOk.status, 'sent');
-  if (bothOk.status === 'sent') assert.equal(bothOk.applicantConfirmation, 'sent');
-  assert.equal(delivered.length, 2);
-
-  const confirmation = delivered[1];
   assert.equal(confirmation.to, 'ananya@example.test');
   assert.equal(confirmation.attachments, undefined);
   assert.ok(confirmation.text.includes('XXXXXX234F'));
   assert.equal(confirmation.text.includes('ABCDE1234F'), false);
+});
 
-  // Company mail succeeds while secondary confirmation throws
-  let attempts = 0;
+test('reports a confirmation failure separately from the successful company delivery', async () => {
+  const recipients: string[] = [];
   const partialFailTransport: MailTransport = {
-    async sendMail() {
-      attempts++;
-      if (attempts === 2) throw new Error('Mailbox full');
+    async sendMail(message) {
+      recipients.push(message.to);
+      if (message.to === application.email) throw new Error('Mailbox full');
       return { messageId: 'company-ok' };
     },
   };
   const partialResult = await sendApplicationPdfEmails(application, source, {
-    config: configWithConfirm,
+    config: singleGmailConfig,
     transport: partialFailTransport,
     now,
   });
   assert.equal(partialResult.status, 'sent');
   if (partialResult.status === 'sent') assert.equal(partialResult.applicantConfirmation, 'failed');
+  assert.deepEqual(recipients, ['owner@gmail.com', 'ananya@example.test']);
 });
 
 test('sanitizes email headers, escapes HTML, and hides credentials on SMTP errors', async () => {
@@ -259,7 +235,7 @@ test('sanitizes email headers, escapes HTML, and hides credentials on SMTP error
   });
   assert.equal(authFailure.status, 'failed');
   if (authFailure.status === 'failed') {
-    assert.ok(authFailure.error.includes('App Password'));
+    assert.match(authFailure.error, /Check SMTP_USER and SMTP_PASS/);
     assert.equal(authFailure.error.includes('abcdefghijklmnop'), false);
   }
 });
