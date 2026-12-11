@@ -12,11 +12,11 @@ export function WhoItsForSection() {
       <SectionHeader id="fy-h" title={title} description={intro} />
       <div className={styles.fit}>
         <div>
-          <h3>{suitable.title}</h3>
+          <h3 className={`${styles.fitTab} ${styles.fitTabYes}`}>{suitable.title}</h3>
           <CheckList items={suitable.items} variant="yes" />
         </div>
         <div>
-          <h3>{unsuitable.title}</h3>
+          <h3 className={`${styles.fitTab} ${styles.fitTabNo}`}>{unsuitable.title}</h3>
           <CheckList items={unsuitable.items} variant="no" />
           <p className={styles.consultation}>
             {consultation.prompt} <Link href={consultation.href}>{consultation.label}</Link>.

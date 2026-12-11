@@ -5,7 +5,7 @@ import { Q, SAMPLE } from '../../data/policy.ts';
 import { band, calculateAdvice, efMonths, feeBreakup, healthBand, healthCover, hlv, paCover, riskScore } from '../advice.ts';
 import { inr, inr2, inrShort, pct } from '../formatters.ts';
 
-test('Ananya’s sample matches the legacy financial plan', () => {
+test('calculates the expected advice for Rahul’s sample', () => {
   const advice = calculateAdvice(SAMPLE);
 
   assert.equal(advice.score, 78);
@@ -15,7 +15,7 @@ test('Ananya’s sample matches the legacy financial plan', () => {
   assert.equal(advice.outflow, 40000);
   assert.equal(advice.fund, 280000);
   assert.equal(advice.hb, 1);
-  assert.equal(advice.hcover, 1000000);
+  assert.equal(advice.hcover, 1500000);
   assert.equal(advice.pa, 5000000);
   assert.equal(advice.netWorth, -50000);
   assert.equal(Math.round(advice.hlv), 6454248);
@@ -89,7 +89,7 @@ test('formats Indian rupees and percentages using the original conventions', () 
 });
 
 test('calculates GST and rounds payment charges and the total to paise', () => {
-  assert.deepEqual(feeBreakup(), { fee: 1999, tax: 359.82, gw: 0, total: 2358.82 });
+  assert.deepEqual(feeBreakup(), { fee: 1499, tax: 269.82, gw: 0, total: 1768.82 });
   assert.deepEqual(
     feeBreakup({ fee: 1999, gstPct: 18, gatewayPct: 2.5 }),
     { fee: 1999, tax: 359.82, gw: 58.97, total: 2417.79 },

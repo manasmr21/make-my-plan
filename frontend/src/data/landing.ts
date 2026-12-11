@@ -1,5 +1,10 @@
 // Copy from the archived landing page. Fields ending in Html preserve its inline links and emphasis.
 
+import { CFG } from '../config/site.ts';
+import { inr } from '../lib/formatters.ts';
+
+const planFee = inr(CFG.fee);
+
 export const LANDING = {
   hero: {
     kicker: "Financial planning from Artha Advisory, a SEBI registered investment adviser",
@@ -30,15 +35,15 @@ export const LANDING = {
       },
       {
         title: "One-time fee",
-        description: "₹1,000 to ₹5,000"
+        description: planFee
       }
     ],
     sample: {
-      title: "Ananya’s financial plan",
+      title: "Rahul’s financial plan",
       tag: "Sample report",
       riskLabel: "Risk profile",
       caption: "An illustrative client. Your plan is worked out from your own answers using the same rules.",
-      locationAndWork: "Bhubaneswar, salaried, one dependent",
+      locationAndWork: "Delhi, salaried, one dependent",
       rows: [
         {
           title: "Emergency fund",
@@ -274,7 +279,7 @@ export const LANDING = {
         "Long term<br>over 7 years"
       ],
       note: "Model portfolio funds and weights come from our Investment thesis, which we review every quarter to track performance and make changes when needed.",
-      questionsLabel: "All 15 questions and what each answer scores"
+      questionsLabel: "All 15 risk profile questions"
     },
     insurance: {
       title: "Health, life and accident cover.",
@@ -347,9 +352,7 @@ export const LANDING = {
         }
       ],
       featuresHeading: "Features every health plan should have, built in or as an add-on",
-      termPlansHeading: "Term life insurance plans we compare",
-      accidentPlansHeading: "Personal accident insurance plans we compare",
-      disclaimer: "We review the recommended insurance plans every quarter and update them if anything changes. Insurance products are not under the regulatory purview of SEBI.",
+      disclaimer: "Insurance products are not under the regulatory purview of SEBI.",
       retirementWarning: "Enter a retirement age above your current age.",
       noExtraCover: "No extra cover needed",
       existingCover: "Your existing cover and assets are enough for now.",
@@ -359,7 +362,6 @@ export const LANDING = {
         "Term life insurance",
         "Personal accident insurance"
       ],
-      plansLabel: "Plans to compare",
       termLedgerLabels: [
         "Human Life Value: expenses until retirement",
         "Add: loans outstanding",
@@ -545,8 +547,8 @@ export const LANDING = {
   pricing: {
     title: "One plan, one transparent fee.",
     product: "Make My Plan",
-    amount: "₹1,000 to ₹5,000",
-    description: "A one-time fee. The price depends on demand, promotional offers and the cost of the service. You see the final fee, the GST and any payment gateway charges before you pay.",
+    amount: planFee,
+    description: "A one-time fee. You see the GST and any payment gateway charges before you pay.",
     cta: {
       label: "Make my plan",
       href: "/apply",
@@ -582,7 +584,7 @@ export const LANDING = {
       {
         title: "How much does it cost, and when do I pay?",
         paragraphsHtml: [
-          "The fee is between ₹1,000 and ₹5,000, depending on demand, offers and the cost of the service. Before you pay, you see the fee, GST and any payment gateway charges. You pay only after you have signed the agreement with your Aadhaar eSign."
+          `The fee is ${planFee}, paid once. Before you pay, you see the fee, GST and any payment gateway charges. You pay only after you have signed the agreement with your Aadhaar eSign.`
         ]
       },
       {
@@ -667,7 +669,7 @@ export const LANDING = {
     officers: [
       {
         title: "Preetam Mohanty",
-        description: "Principal Officer and Customer Care"
+        description: "Principal Officer"
       },
       {
         title: "Subhalaxmi Raul",
@@ -689,19 +691,6 @@ export const LANDING = {
         "Working hours"
       ],
       rows: [
-        {
-          role: "Customer Care",
-          name: "Preetam Mohanty",
-          phone: {
-            label: "+91 77357-36380",
-            href: "tel:+917735736380"
-          },
-          email: {
-            label: "contacts@arthaadvisoryia.com",
-            href: "mailto:contacts@arthaadvisoryia.com"
-          },
-          hours: "Mon–Sat, 10 AM to 6 PM"
-        },
         {
           role: "Compliance Officer",
           name: "Subhalaxmi Raul",

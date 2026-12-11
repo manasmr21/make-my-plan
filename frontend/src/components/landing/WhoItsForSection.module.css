@@ -11,8 +11,36 @@
   padding-right: 0;
   border-left: 1px solid var(--line);
 }
-.fit h3 {
-  margin-bottom: 14px;
+.fit .fitTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 20px 10px 12px;
+  border-radius: 999px;
+  font: 700 1.0625rem/1.25 var(--ui);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+}
+.fitTab::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: no-repeat center/contain;
+}
+.fitTabYes {
+  background: var(--green);
+  color: var(--on-green);
+}
+.fitTabYes::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='white'/%3E%3Cpath d='M6.8 12.4l3.4 3.4 7-7.4' fill='none' stroke='%231E5B47' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fitTabNo {
+  background: var(--nofit);
+  color: var(--on-nofit);
+}
+.fitTabNo::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='white'/%3E%3Cpath d='M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6' stroke='%23A3202F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .purpose {
   margin: 72px 0 0;

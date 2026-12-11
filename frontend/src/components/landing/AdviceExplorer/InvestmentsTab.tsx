@@ -64,18 +64,9 @@ export function InvestmentsTab() {
         />
         <p className="note">{copy.note}</p>
         <Accordion variant="toggle" title={copy.questionsLabel} className={styles.details}>
-          <div className={styles.questions}>
-            {Q.map(([question, options], index) => (
-              <div key={question}>
-                <h4>{index + 1}. {question}</h4>
-                <ul>
-                  {options.map((option, optionIndex) => (
-                    <li key={option}>{'abcde'[optionIndex]}) {option}: <b>{(optionIndex + 1) * 2} points</b></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <ol className={styles.questions}>
+            {Q.map(([question]) => <li key={question}>{question}</li>)}
+          </ol>
         </Accordion>
       </div>
     </div>

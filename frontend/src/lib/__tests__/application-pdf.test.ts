@@ -20,6 +20,7 @@ const fullApplication: OnboardingData = {
   fsn: 'Rajesh Deshmukh',
   state: 'Odisha',
   city: 'Bhubaneswar',
+  metro: 'No',
   pin: '751001',
   mobile: '9876543210',
   email: 'ananya.deshmukh@example.test',

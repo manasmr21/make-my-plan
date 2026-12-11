@@ -27,7 +27,7 @@ export const CFG: SiteConfig = {
   // Payment adapter. POST {requestId, amount, breakup, record} -> {redirectUrl}. Return to /apply?payment=success or ?payment=failed.
   // POST {action: 'verify', requestId} -> {status: 'paid' | 'pending' | 'failed', ref?, mode?}.
   paymentEndpoint: httpsEndpoint(process.env.NEXT_PUBLIC_MMP_PAYMENT_ENDPOINT, 'NEXT_PUBLIC_MMP_PAYMENT_ENDPOINT'),
-  fee: 1999,          // Make My Plan fee in rupees before GST. CONFIRM the current price (policy range ₹1,000 to ₹5,000).
+  fee: 1499,          // Make My Plan fee in rupees before GST.
   gstPct: 18,         // GST on advisory services
   gatewayPct: 0,      // Payment gateway charges passed on to the client, if any (% of fee + GST)
   surveyUrl: 'https://forms.gle/Wjzw8LFwzYLkM6PE9',

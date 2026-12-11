@@ -350,10 +350,10 @@ export const IAASB_TXT = 'Registration granted by SEBI, enlistment with IAASB an
 export const RISK_QUESTION_FIELDS = Q.map((_, index) => `q${index}` as RiskQuestionField);
 
 export const SAMPLE: OnboardingData = {
-  name: 'Ananya',
+  name: 'Rahul',
   age: '27',
   inc_post: '960000',
-  metro: 'No',
+  metro: 'Yes',
   mexp: '32000',
   emi: '8000',
   ret_age: '60',

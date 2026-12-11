@@ -101,6 +101,7 @@
   border-radius: 16px;
   padding: 28px 30px 22px;
   box-shadow:
+    0 0 0 4px #c8102e,
     0 34px 70px -24px rgba(0, 0, 0, 0.6),
     0 12px 26px -14px rgba(0, 0, 0, 0.45);
   max-width: 520px;
@@ -110,7 +111,7 @@
   content: "";
   position: absolute;
   inset: 14px -12px -14px 12px;
-  background: #dce4dd;
+  background: #f4c7ce;
   border-radius: 16px;
   z-index: -1;
 }
@@ -120,7 +121,7 @@
   align-items: center;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #1e5b47;
+  border-bottom: 2px solid #c8102e;
 }
 .paperTag {
   font-size: 0.75rem;

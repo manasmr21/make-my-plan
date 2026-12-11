@@ -11,6 +11,8 @@
   --green: #1E5B47;
   --green-d: #164535;
   --on-green: #FFFFFF;
+  --nofit: #A3202F;
+  --on-nofit: #FFFFFF;
   --forest: #10231C;
   --forest2: #17332A;
   --gold: #C9A24B;
@@ -39,6 +41,8 @@
   --green: #86C9AB;
   --green-d: #A6DBC3;
   --on-green: #0C1410;
+  --nofit: #F0A3AC;
+  --on-nofit: #2A0A0F;
   --gold-d: #E0C27A;
   --err: #F2A49B;
   --ok: #93D6AC;
@@ -60,6 +64,8 @@
     --green: #86C9AB;
     --green-d: #A6DBC3;
     --on-green: #0C1410;
+    --nofit: #F0A3AC;
+    --on-nofit: #2A0A0F;
     --gold-d: #E0C27A;
     --err: #F2A49B;
     --ok: #93D6AC;

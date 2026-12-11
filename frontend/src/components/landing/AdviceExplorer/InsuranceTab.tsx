@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 import { LANDING } from '@/data/landing';
-import { ASSUMP, HEALTH, HFEAT, PA, TERM } from '@/data/policy';
+import { ASSUMP, HFEAT } from '@/data/policy';
 import { ANNUAL_REAL_RETURN, calculateAdvice } from '@/lib/advice';
 import { inr, inrShort, pct } from '@/lib/formatters';
 import type { AdviceResult, YesNo } from '@/types/mmp';
 import { Accordion } from '../../ui/Accordion';
 import { FieldGrid, NumberField, SelectField } from '../../ui/FormFields';
-import { PlanComparisonGrid } from '../../ui/PlanComparisonGrid';
 import styles from './AdviceExplorer.module.css';
 
 const copy = LANDING.advice.insurance;
@@ -100,8 +99,6 @@ export function InsuranceTab() {
             <span className={styles.bigSub}>
               Minimum sum insured for income {higherIncome ? 'above' : 'up to'} ₹15 lakh in a {advice.metro ? 'metro' : 'non-metro'} city
             </span>
-            <p className={`${styles.subheading} ${styles.plansLabel}`}>{copy.plansLabel}</p>
-            <ol className={styles.planList}>{HEALTH[advice.hb].map((plan) => <li key={plan}>{plan}</li>)}</ol>
           </div>
           <div className={styles.card}>
             <h4>{copy.resultHeadings[1]}</h4>
@@ -121,10 +118,6 @@ export function InsuranceTab() {
       <Accordion variant="toggle" title={copy.featuresHeading} className={styles.details}>
         <ul className={styles.features}>{HFEAT.map((feature) => <li key={feature}>{feature}</li>)}</ul>
       </Accordion>
-      <p className={styles.subheading}>{copy.termPlansHeading}</p>
-      <PlanComparisonGrid plans={TERM} />
-      <p className={styles.subheading}>{copy.accidentPlansHeading}</p>
-      <PlanComparisonGrid plans={PA} />
       <p className="note">{copy.disclaimer}</p>
     </>
   );
