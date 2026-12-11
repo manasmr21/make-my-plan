@@ -448,7 +448,7 @@ export const LANDING = {
   },
   process: {
     title: "Seven steps from sign-up to your report.",
-    intro: "Everything happens online, in order. Your answers are saved on your device as you go, so you can stop and come back.",
+    intro: "The online application covers the first two steps. Your answers are saved on your device as you go, so you can stop and come back.",
     steps: [
       {
         title: "Basic details",

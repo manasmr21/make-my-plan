@@ -93,7 +93,7 @@
 .score small { color: var(--muted); font: 500 1rem var(--ui); margin-left: 6px; }
 .category { color: var(--green); font: 600 2rem / 1.1 var(--hd); }
 .riskMeter { max-width: 560px; margin: 18px 0 6px; }
-.portfolios { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0 8px; border-top: 2px solid var(--ink); }
+.portfolios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 8px; border-top: 2px solid var(--ink); }
 .portfolios > div { padding: 14px 16px 0 0; }
 .portfolios > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .portfolios small { display: block; color: var(--muted); font-size: .8125rem; }

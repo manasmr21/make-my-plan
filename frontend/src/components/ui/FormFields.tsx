@@ -22,12 +22,14 @@ function Field({
   hint,
   error,
   wide,
+  reserveHint,
   className,
   describedBy,
   invalid,
   children,
 }: FieldProps & {
   id?: string;
+  reserveHint?: boolean;
   describedBy?: string;
   invalid?: FieldControl['aria-invalid'];
   children: (props: FieldControl) => ReactNode;
@@ -45,8 +47,10 @@ function Field({
         'aria-describedby': [describedBy, hintId, errorId].filter(Boolean).join(' ') || undefined,
         'aria-invalid': error ? true : invalid,
       })}
-      {hintId && <span className={styles.hint} id={hintId}>{hint}</span>}
-      {errorId && <span className={styles.error} id={errorId}>{error}</span>}
+      <div className={styles.meta} data-reserve-hint={reserveHint ? 'true' : undefined}>
+        {hintId && <span className={styles.hint} id={hintId}>{hint}</span>}
+        {errorId && <span className={styles.error} id={errorId}>{error}</span>}
+      </div>
     </div>
   );
 }
@@ -56,10 +60,10 @@ export function FieldGrid({ children, className }: { children: ReactNode; classN
 }
 
 export function TextField({
-  id, label, hint, error, wide, className, type = 'text', 'aria-describedby': describedBy, 'aria-invalid': invalid, ...input
-}: FieldProps & NativeProps<'input'>) {
+  id, label, hint, error, wide, reserveHint, className, type = 'text', 'aria-describedby': describedBy, 'aria-invalid': invalid, ...input
+}: FieldProps & NativeProps<'input'> & { reserveHint?: boolean }) {
   return (
-    <Field {...{ id, label, hint, error, wide, className, describedBy, invalid }}>
+    <Field {...{ id, label, hint, error, wide, reserveHint, className, describedBy, invalid }}>
       {(control) => <input {...input} {...control} type={type} />}
     </Field>
   );
@@ -82,6 +86,7 @@ export function NumberField({
       value={value}
       defaultValue={defaultValue}
       hint={moneyHint}
+      reserveHint={money}
       onChange={(event) => {
         if (value === undefined) setLocalValue(event.currentTarget.value);
         onChange?.(event);

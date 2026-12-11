@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { isEmailTemplateReady } from '@/config/emailjs';
 import { usePlanApplication } from '@/context/PlanApplicationContext';
+import { useToast } from '@/context/ToastContext';
 import { FIRM } from '@/data/policy';
 import { calcAge } from '@/lib/formatters';
+import { downloadApplicationPdf } from '@/lib/pdf/downloadPdf';
 import { captureVisitSource, trackEvent } from '@/lib/tracking';
 import { validateOnboardingStep, validateRiskQuestions } from '@/lib/validation';
 import type { OnboardingData, ValidationError } from '@/types/mmp';
@@ -22,7 +23,9 @@ const STEPS = [
 
 export function OnboardingWizard() {
   const { d, n, ready, sending, submission, emailStatus, updateData, goBack, advance, scoreProfile, submit, retryEmail, startOver } = usePlanApplication();
+  const showToast = useToast();
   const [errors, setErrors] = useState<WizardError[]>([]);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -137,6 +140,19 @@ export function OnboardingWizard() {
     }
   }
 
+  async function handleDownloadPdf() {
+    if (downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const now = d.ts?.profile ? new Date(d.ts.profile) : new Date();
+      await downloadApplicationPdf(d, captureVisitSource(), { now });
+    } catch {
+      showToast('Your PDF copy could not be prepared. Please try again.');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
   const summaryText = errors.length > 1 ? `${errors.length} answers need attention. ${errors[0][1]}` : errors[0]?.[1];
   const emailUnconfirmed = !sending && (emailStatus === 'pending' || emailStatus === 'failed');
 
@@ -175,8 +191,11 @@ export function OnboardingWizard() {
                 {sending && <p className="note" role="status">Sending your application email…</p>}
                 {emailUnconfirmed && <p className="note" role="status">Delivery of your application email could not be confirmed.</p>}
                 <div className={styles.row}>
-                  {emailUnconfirmed && isEmailTemplateReady('makeMyPlan') && <Button onClick={retryEmail}>Retry email</Button>}
-                  <Button href="/">Back to home</Button>
+                  {emailUnconfirmed && <Button onClick={retryEmail}>Retry email</Button>}
+                  <Button variant={emailUnconfirmed ? 'outline' : 'primary'} disabled={downloadingPdf} onClick={handleDownloadPdf}>
+                    {downloadingPdf ? 'Preparing PDF…' : 'Download PDF copy'}
+                  </Button>
+                  <Button variant="outline" href="/">Back to home</Button>
                   <Button variant="outline" disabled={sending} onClick={startOver}>Start a new application</Button>
                 </div>
               </>

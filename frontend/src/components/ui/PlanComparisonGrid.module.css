@@ -1,14 +1,23 @@
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 2px solid var(--ink);
 }
 .plans > div {
+  min-width: 0;
   padding: 20px 24px 4px 0;
 }
 .plans > div + div {
   padding-left: 24px;
   border-left: 1px solid var(--line);
+}
+@supports (grid-template-rows: subgrid) {
+  .plans > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
 }
 .plans h5 {
   font: 600 1.25rem/1.2 var(--hd);
@@ -25,7 +34,12 @@
 }
 @media (max-width: 900px) {
   .plans {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plans > div {
+    display: block;
+    grid-row: auto;
+    grid-template-rows: none;
   }
   .plans > div + div {
     padding-left: 0;

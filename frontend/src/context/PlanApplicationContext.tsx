@@ -1,11 +1,10 @@
 'use client';
 
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { isEmailTemplateReady } from '@/config/emailjs';
-import { sendMakeMyPlanEmail } from '@/lib/emailjs';
 import { captureVisitSource, STORAGE_KEYS, submitPlanApplication } from '@/lib/tracking';
 import { validateOnboardingStep, validateRiskQuestions } from '@/lib/validation';
 import type { OnboardingData } from '@/types/mmp';
+import type { PlanEmailApiResponse } from '@/types/pdfEmail';
 
 export type ApplicationStep = 0 | 1;
 
@@ -77,11 +76,20 @@ function createApplicationStore() {
 
   async function deliverApplicationEmail() {
     const { d } = state;
-    const now = d.ts?.profile ? new Date(d.ts.profile) : new Date();
+    const submittedAt = d.ts?.profile ?? new Date().toISOString();
     try {
-      const result = await sendMakeMyPlanEmail(d, captureVisitSource(), { now });
-      if (result.status === 'sent') {
+      const response = await fetch('/api/send-plan-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: d, source: captureVisitSource(), submittedAt }),
+      });
+      const result = (await response.json().catch(() => null)) as PlanEmailApiResponse | null;
+      if (response.ok && result?.status === 'sent') {
         save({ ...state, submission: 'submitted', sending: false, emailStatus: 'sent' });
+        return;
+      }
+      if (response.ok && result?.status === 'skipped') {
+        save({ ...state, sending: false, emailStatus: null });
         return;
       }
     } catch {
@@ -131,9 +139,8 @@ function createApplicationStore() {
             return;
           }
           const submission = await submitPlanApplication(d);
-          const sendEmail = isEmailTemplateReady('makeMyPlan');
-          save({ ...state, d, submission, sending: sendEmail, emailStatus: sendEmail ? 'pending' : null });
-          if (sendEmail) await deliverApplicationEmail();
+          save({ ...state, d, submission, sending: true, emailStatus: 'pending' });
+          await deliverApplicationEmail();
         });
       } catch (error) {
         publish({ ...state, sending: false });
@@ -141,7 +148,7 @@ function createApplicationStore() {
       }
     },
     async retryEmail() {
-      if (state.sending || !state.submission || !isEmailTemplateReady('makeMyPlan')
+      if (state.sending || !state.submission
         || (state.emailStatus !== 'pending' && state.emailStatus !== 'failed')) return;
 
       publish({ ...state, sending: true });

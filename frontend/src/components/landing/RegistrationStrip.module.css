@@ -4,10 +4,10 @@
 }
 .registration ul {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 24px 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .registration li {
@@ -29,7 +29,7 @@
 }
 @media (max-width: 900px) {
   .registration ul {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
   .registration li:nth-child(3) {
