@@ -3,7 +3,7 @@ import { ASSUMP, CAT, FIRM, HEALTH, HORIZON, IAASB_TXT, PA, Q, RISK_COLORS, RISK
 import type { AdviceResult, OnboardingData, RiskBand, TrafficSource } from '../../types/mmp.ts';
 import type { ApplicationPdfOptions, ApplicationPdfResult } from '../../types/pdfEmail.ts';
 import { calculateAdvice, parseRiskAnswer } from '../advice.ts';
-import { calcAge, clamp, fmtDate, pct, planReference } from '../formatters.ts';
+import { calcAge, clamp, fmtApplicationTimestamp, fmtDate, pct, planReference } from '../formatters.ts';
 import {
   buildApplicationPdfFilename,
   maskPanValue,
@@ -250,7 +250,6 @@ function drawPage1PersonalDetails(
   source: TrafficSource | undefined,
   age: string,
   maskPan: boolean,
-  now: Date,
 ): void {
   let y = drawSectionHeading(
     page,
@@ -331,8 +330,8 @@ function drawPage1PersonalDetails(
     [
       ['Contact & SEBI record consent', data.consent === true ? 'Confirmed by applicant' : 'Not confirmed'],
       ['Resident individual & 10+ yr horizon eligibility', data.elig === true ? 'Confirmed by applicant' : 'Not confirmed'],
-      ['Step 1 (Personal details) completed', pdfSafeText(fmtDate(data.ts?.details, true))],
-      ['Application submitted', pdfSafeText(fmtDate(data.ts?.profile ?? now.toISOString(), true))],
+      ['Step 1 (Personal details) completed', pdfSafeText(fmtApplicationTimestamp(data.ts?.details))],
+      ['Application submitted', meta.submittedLabel],
     ],
     MARGIN_X,
     y,
@@ -856,7 +855,7 @@ export async function buildApplicationPdf(
 
   const pan = data.pan?.trim().toUpperCase();
   const planRef = planReference({ ts: data.ts, pan: pan && pan.length > 4 ? pan : undefined }, now);
-  const submittedLabel = pdfSafeText(fmtDate(data.ts?.profile ?? now.toISOString(), true));
+  const submittedLabel = pdfSafeText(fmtApplicationTimestamp(data.ts?.profile ?? now.toISOString()));
   const meta: PageMeta = {
     clientName: pdfDisplay(data.name),
     planRef: pdfSafeText(planRef),
@@ -880,7 +879,7 @@ export async function buildApplicationPdf(
   // Page 1: Personal Details
   const page1 = doc.addPage([PAGE_W, PAGE_H]);
   drawPageChrome(page1, fonts, meta, 1);
-  drawPage1PersonalDetails(page1, fonts, data, meta, source, age, maskPan, now);
+  drawPage1PersonalDetails(page1, fonts, data, meta, source, age, maskPan);
   drawWatermark(page1, meta.watermarkText, fonts.sansBold);
 
   // Page 2: Risk Score & Profile

@@ -3,7 +3,7 @@ import { HEALTH, PA, TERM } from '../../data/policy.ts';
 import type { NumericInput, OnboardingData, TrafficSource } from '../../types/mmp.ts';
 import type { ApplicationPdfResult, PlanEmailApiResponse, SmtpConfig } from '../../types/pdfEmail.ts';
 import { calculateAdvice } from '../advice.ts';
-import { calcAge, escapeHtml, fmtDate, inr, inrShort } from '../formatters.ts';
+import { calcAge, escapeHtml, fmtApplicationTimestamp, fmtDate, inr, inrShort } from '../formatters.ts';
 import { buildApplicationPdf } from '../pdf/applicationPdf.ts';
 
 const MISSING = '—';
@@ -94,7 +94,7 @@ export function buildCompanyMailMessage(
   const category = plan.cat;
   const clientName = display(data.name);
   const pan = data.pan?.trim().toUpperCase() || MISSING;
-  const submittedAt = fmtDate(data.ts?.profile ?? now.toISOString(), true);
+  const submittedAt = fmtApplicationTimestamp(data.ts?.profile ?? now.toISOString());
   const location = [data.city, data.state, data.pin].map((value) => value?.trim()).filter(Boolean).join(', ') || MISSING;
   const replyTo = sanitizeHeader(data.email?.trim() ?? '');
 

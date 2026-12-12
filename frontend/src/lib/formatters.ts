@@ -50,6 +50,19 @@ export function fmtDate(iso?: string, withTime = false): string {
     : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+export function fmtApplicationTimestamp(iso?: string): string {
+  if (!iso) return '—';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '—';
+
+  const timestamp = date.toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Kolkata',
+  });
+  return `${timestamp} IST`;
+}
+
 export function calcAge(dob?: string, today = new Date()): string {
   if (!dob) return '';
   const birth = new Date(dob + 'T00:00:00');

@@ -168,6 +168,8 @@ test('sends one 3-page PDF to the configured company address', async () => {
   assert.equal(mail.replyTo, 'ananya@example.test');
   assert.ok(mail.subject.includes('Ananya Deshmukh'));
   assert.ok(mail.subject.includes('MMP-20261209-234F'));
+  assert.match(mail.text, /^Submitted: 9 Dec 2026, 10:45 am IST$/m);
+  assert.ok(mail.html.includes('Submitted 9 Dec 2026, 10:45 am IST'));
   assert.ok(mail.text.includes('ABCDE1234F'));
   assert.ok(mail.text.includes('78 / 120'));
   assert.ok(mail.html.includes('ABCDE1234F'));

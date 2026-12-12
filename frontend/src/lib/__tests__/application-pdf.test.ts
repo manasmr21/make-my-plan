@@ -94,10 +94,26 @@ test('generates a compact 3-page A4 PDF with MAKE MY PLAN watermark on every pag
     assert.ok(Math.abs(height - 841.89) < 0.5);
 
     const text = extractPageText(loaded, i);
+    assert.ok(text.includes('Submitted: 9 Dec 2026, 10:45 am IST'), `Missing IST submission time on page ${i + 1}`);
     assert.ok(text.includes('MAKE MY PLAN'), `Missing MAKE MY PLAN watermark on page ${i + 1}`);
     assert.ok(text.includes(`Page ${i + 1} of 3`), `Missing page number on page ${i + 1}`);
     assert.equal(text.includes('ARTHA ADVISORY'), false, `Watermark must not contain Artha Advisory on page ${i + 1}`);
   }
+});
+
+test('shows the Indian calendar date for an application submitted after midnight in India', async () => {
+  const result = await buildApplicationPdf({
+    ...fullApplication,
+    ts: {
+      details: '2026-12-08T18:25:00.000Z',
+      profile: '2026-12-08T18:45:00.000Z',
+    },
+  }, source, { now });
+  const loaded = await PDFDocument.load(result.bytes);
+  const page1 = extractPageText(loaded, 0);
+
+  assert.match(page1, /Step 1 \(Personal details\) completed\n8 Dec 2026, 11:55 pm IST/);
+  assert.match(page1, /Application submitted\n9 Dec 2026, 12:15 am IST/);
 });
 
 test('divides Personal Details, Risk Score, and Financial Details cleanly across pages 1, 2, and 3', async () => {
