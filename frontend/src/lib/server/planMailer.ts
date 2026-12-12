@@ -1,11 +1,10 @@
 import { getSmtpConfig, isSmtpConfigured } from '../../config/smtp.ts';
-import { FIRM, HEALTH, PA, TERM } from '../../data/policy.ts';
+import { HEALTH, PA, TERM } from '../../data/policy.ts';
 import type { NumericInput, OnboardingData, TrafficSource } from '../../types/mmp.ts';
 import type { ApplicationPdfResult, PlanEmailApiResponse, SmtpConfig } from '../../types/pdfEmail.ts';
 import { calculateAdvice } from '../advice.ts';
 import { calcAge, escapeHtml, fmtDate, inr, inrShort } from '../formatters.ts';
 import { buildApplicationPdf } from '../pdf/applicationPdf.ts';
-import { maskPanValue } from '../pdf/pdfFormatters.ts';
 
 const MISSING = '—';
 
@@ -30,8 +29,11 @@ export interface MailTransport {
   close?(): void;
 }
 
+type MailAddresses = Pick<SmtpConfig, 'fromEmail' | 'toEmail'>;
+
 export interface SendPlanEmailOptions {
   config?: SmtpConfig;
+  addresses?: MailAddresses;
   transport?: MailTransport;
   now?: Date;
 }
@@ -83,7 +85,7 @@ function htmlSection(heading: string, rows: readonly [string, string][]): string
 export function buildCompanyMailMessage(
   data: OnboardingData,
   pdf: ApplicationPdfResult,
-  config: SmtpConfig,
+  config: MailAddresses,
   source?: TrafficSource,
   now = new Date(),
 ): MailMessage {
@@ -202,61 +204,6 @@ export function buildCompanyMailMessage(
   };
 }
 
-export function buildApplicantConfirmationMessage(
-  data: OnboardingData,
-  pdf: ApplicationPdfResult,
-  config: SmtpConfig,
-  now = new Date(),
-): MailMessage {
-  const clientName = display(data.name);
-  const maskedPan = maskPanValue(data.pan);
-  const submittedAt = fmtDate(data.ts?.profile ?? now.toISOString(), true);
-
-  const text = [
-    `Hello ${clientName},`,
-    '',
-    `We have received your Make My Plan application.`,
-    `Plan reference: ${pdf.planReference}`,
-    `PAN (masked): ${maskedPan}`,
-    `Submitted: ${submittedAt}`,
-    '',
-    `If you have any questions, contact us at ${FIRM.email} or ${FIRM.phone} (Mon–Sat, 10 AM to 6 PM).`,
-    '',
-    `Regards,`,
-    `Make My Plan`,
-  ].join('\n');
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<body style="margin:0;padding:24px;background:#F6F7F2;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#14211B">
-  <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #D3DCD5;border-radius:10px;overflow:hidden">
-    <div style="background:#10231C;padding:18px 24px;border-bottom:3px solid #C9A24B">
-      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#C9A24B;font-weight:700">Make My Plan</div>
-      <h1 style="margin:4px 0 0;font-size:19px;color:#EEF2EC;font-weight:600">Application Received</h1>
-    </div>
-    <div style="padding:20px 24px;font-size:14px;line-height:1.55;color:#14211B">
-      <p style="margin:0 0 12px">Hello ${escapeHtml(clientName)},</p>
-      <p style="margin:0 0 16px">Thank you for completing your Make My Plan application. We have received your details and will review them shortly.</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #D3DCD5;margin-bottom:16px">
-        <tr><td style="padding:8px 12px;border-bottom:1px solid #E4EAE5;color:#43534C;font-size:13px">Plan reference</td><td style="padding:8px 12px;border-bottom:1px solid #E4EAE5;font-weight:600;text-align:right;font-size:13px">${escapeHtml(pdf.planReference)}</td></tr>
-        <tr style="background:#F3F7F4"><td style="padding:8px 12px;border-bottom:1px solid #E4EAE5;color:#43534C;font-size:13px">PAN (masked)</td><td style="padding:8px 12px;border-bottom:1px solid #E4EAE5;font-weight:600;text-align:right;font-size:13px">${escapeHtml(maskedPan)}</td></tr>
-        <tr><td style="padding:8px 12px;color:#43534C;font-size:13px">Submitted</td><td style="padding:8px 12px;font-weight:600;text-align:right;font-size:13px">${escapeHtml(submittedAt)}</td></tr>
-      </table>
-      <p style="margin:0;font-size:13px;color:#5A6962">Need help? Email <a href="mailto:${escapeHtml(FIRM.email)}" style="color:#1E5B47">${escapeHtml(FIRM.email)}</a> or call ${escapeHtml(FIRM.phone)} (Mon–Sat, 10 AM to 6 PM).</p>
-    </div>
-  </div>
-</body>
-</html>`;
-
-  return {
-    from: `"Make My Plan (No Reply)" <${sanitizeHeader(config.fromEmail)}>`,
-    to: sanitizeHeader(data.email?.trim() ?? ''),
-    subject: `We received your Make My Plan application (${sanitizeHeader(pdf.planReference)})`,
-    text,
-    html,
-  };
-}
-
 function safeMailError(error: unknown): string {
   if (error instanceof Error && error.message.trim()) {
     const msg = error.message.trim();
@@ -293,7 +240,11 @@ export async function sendApplicationPdfEmails(
   options: SendPlanEmailOptions = {},
 ): Promise<PlanEmailApiResponse> {
   const config = options.config ?? getSmtpConfig();
-  if (!isSmtpConfigured(config)) {
+  const addresses = options.addresses ?? config;
+  const configured = options.addresses
+    ? options.transport && addresses.fromEmail.trim() && addresses.toEmail.trim()
+    : isSmtpConfigured(config);
+  if (!configured) {
     return { status: 'skipped', reason: 'not_configured' };
   }
 
@@ -310,24 +261,14 @@ export async function sendApplicationPdfEmails(
 
   try {
     transport ??= await createSmtpTransport(config);
-    const companyMessage = buildCompanyMailMessage(data, pdf, config, source, now);
+    const companyMessage = buildCompanyMailMessage(data, pdf, addresses, source, now);
     await transport.sendMail(companyMessage);
-
-    let applicantConfirmation: 'sent' | 'skipped' | 'failed' = 'skipped';
-    if (data.email?.trim()) {
-      try {
-        await transport.sendMail(buildApplicantConfirmationMessage(data, pdf, config, now));
-        applicantConfirmation = 'sent';
-      } catch {
-        applicantConfirmation = 'failed';
-      }
-    }
 
     return {
       status: 'sent',
       planReference: pdf.planReference,
       filename: pdf.filename,
-      applicantConfirmation,
+      applicantConfirmation: 'skipped',
     };
   } catch (error) {
     return { status: 'failed', error: safeMailError(error) };

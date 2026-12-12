@@ -7,7 +7,6 @@ import type { OnboardingData } from '@/types/mmp';
 import type { PlanEmailApiResponse } from '@/types/pdfEmail';
 
 export type ApplicationStep = 0 | 1;
-type ConfirmationStatus = 'sent' | 'failed';
 
 interface ApplicationState {
   d: OnboardingData;
@@ -16,11 +15,10 @@ interface ApplicationState {
   sending: boolean;
   submission: 'saved' | 'submitted' | null;
   emailStatus: 'pending' | 'sent' | 'failed' | null;
-  confirmationStatus: ConfirmationStatus | null;
 }
 
 const INITIAL_STATE: ApplicationState = {
-  d: {}, n: 0, ready: false, sending: false, submission: null, emailStatus: null, confirmationStatus: null,
+  d: {}, n: 0, ready: false, sending: false, submission: null, emailStatus: null,
 };
 const EMPTY_STATE: ApplicationState = { ...INITIAL_STATE, ready: true };
 
@@ -39,10 +37,7 @@ function loadApplication(): ApplicationState {
     const emailStatus = submission && (saved.emailStatus === 'pending' || saved.emailStatus === 'sent' || saved.emailStatus === 'failed')
       ? saved.emailStatus
       : null;
-    const confirmationStatus = submission && (saved.confirmationStatus === 'sent' || saved.confirmationStatus === 'failed')
-      ? saved.confirmationStatus
-      : null;
-    return { ...EMPTY_STATE, d, n, submission, emailStatus, confirmationStatus };
+    return { ...EMPTY_STATE, d, n, submission, emailStatus };
   } catch {
     return EMPTY_STATE;
   }
@@ -60,8 +55,8 @@ function createApplicationStore() {
 
   function save(next: ApplicationState) {
     try {
-      const { d, n, submission, emailStatus, confirmationStatus } = next;
-      localStorage.setItem(STORAGE_KEYS.onboarding, JSON.stringify({ d, n, submission, emailStatus, confirmationStatus }));
+      const { d, n, submission, emailStatus } = next;
+      localStorage.setItem(STORAGE_KEYS.onboarding, JSON.stringify({ d, n, submission, emailStatus }));
     } catch {
       // The active form can still run in memory.
     }
@@ -80,7 +75,7 @@ function createApplicationStore() {
     return navigator.locks ? await navigator.locks.request(`${STORAGE_KEYS.onboarding}:submit`, action) : action();
   }
 
-  async function deliverApplicationEmail(): Promise<ConfirmationStatus> {
+  async function deliverApplicationEmail(): Promise<void> {
     const { d } = state;
     const submittedAt = d.ts?.profile ?? new Date().toISOString();
     try {
@@ -91,15 +86,13 @@ function createApplicationStore() {
       });
       const result = (await response.json().catch(() => null)) as PlanEmailApiResponse | null;
       if (response.ok && result?.status === 'sent') {
-        const confirmationStatus = result.applicantConfirmation === 'sent' ? 'sent' : 'failed';
-        save({ ...state, submission: 'submitted', sending: false, emailStatus: 'sent', confirmationStatus });
-        return confirmationStatus;
+        save({ ...state, submission: 'submitted', sending: false, emailStatus: 'sent' });
+        return;
       }
     } catch {
       // The accepted application and its local copy are available for retrying email delivery.
     }
-    save({ ...state, sending: false, emailStatus: 'failed', confirmationStatus: 'failed' });
-    return 'failed';
+    save({ ...state, sending: false, emailStatus: 'failed' });
   }
 
   return {
@@ -129,7 +122,7 @@ function createApplicationStore() {
       const d = { ...state.d, scored: true, ts: { ...state.d.ts, score: new Date().toISOString() } };
       save({ ...state, d });
     },
-    async submit(): Promise<ConfirmationStatus | undefined> {
+    async submit(): Promise<void> {
       if (!editable() || state.n !== 1 || !state.d.scored || validateRiskQuestions(state.d).length
         || validateOnboardingStep(0, state.d).length || validateOnboardingStep(1, state.d).length) return;
 
@@ -151,7 +144,7 @@ function createApplicationStore() {
         throw error;
       }
     },
-    async retryEmail(): Promise<ConfirmationStatus | undefined> {
+    async retryEmail(): Promise<void> {
       if (state.sending || !state.submission
         || (state.emailStatus !== 'pending' && state.emailStatus !== 'failed')) return;
 
@@ -167,8 +160,7 @@ function createApplicationStore() {
           return deliverApplicationEmail();
         });
       } catch {
-        save({ ...state, sending: false, emailStatus: 'failed', confirmationStatus: 'failed' });
-        return 'failed';
+        save({ ...state, sending: false, emailStatus: 'failed' });
       }
     },
     startOver() {

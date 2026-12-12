@@ -8,7 +8,6 @@ import { SAMPLE } from '../../data/policy.ts';
 import type { OnboardingData } from '../../types/mmp.ts';
 import type { SmtpConfig } from '../../types/pdfEmail.ts';
 import {
-  buildApplicantConfirmationMessage,
   buildCompanyMailMessage,
   sendApplicationPdfEmails,
   type MailMessage,
@@ -140,7 +139,7 @@ test('skips delivery cleanly when SMTP is unconfigured without calling transport
   assert.equal(isSmtpConfigured(getSmtpConfig({})), false);
 });
 
-test('sends the 3-page PDF to the company and a confirmation to the applicant by default', async () => {
+test('sends one 3-page PDF to the configured company address', async () => {
   const delivered: MailMessage[] = [];
   const transport: MailTransport = {
     async sendMail(message) {
@@ -150,7 +149,7 @@ test('sends the 3-page PDF to the company and a confirmation to the applicant by
   };
 
   const result = await sendApplicationPdfEmails(application, source, {
-    config: singleGmailConfig,
+    addresses: { fromEmail: 'applications@example.test', toEmail: 'office@example.test' },
     transport,
     now,
   });
@@ -159,13 +158,13 @@ test('sends the 3-page PDF to the company and a confirmation to the applicant by
     status: 'sent',
     planReference: 'MMP-20261209-234F',
     filename: 'Ananya_Deshmukh_ABCDE1234F_MMP_application.pdf',
-    applicantConfirmation: 'sent',
+    applicantConfirmation: 'skipped',
   });
-  assert.equal(delivered.length, 2);
+  assert.equal(delivered.length, 1);
 
-  const [mail, confirmation] = delivered;
-  assert.equal(mail.from, '"Make My Plan" <owner@gmail.com>');
-  assert.equal(mail.to, 'owner@gmail.com');
+  const [mail] = delivered;
+  assert.equal(mail.from, '"Make My Plan" <applications@example.test>');
+  assert.equal(mail.to, 'office@example.test');
   assert.equal(mail.replyTo, 'ananya@example.test');
   assert.ok(mail.subject.includes('Ananya Deshmukh'));
   assert.ok(mail.subject.includes('MMP-20261209-234F'));
@@ -182,30 +181,15 @@ test('sends the 3-page PDF to the company and a confirmation to the applicant by
 
   const pdf = await PDFDocument.load(attachment.content);
   assert.equal(pdf.getPageCount(), 3);
-
-  assert.equal(confirmation.to, 'ananya@example.test');
-  assert.equal(confirmation.attachments, undefined);
-  assert.ok(confirmation.text.includes('XXXXXX234F'));
-  assert.equal(confirmation.text.includes('ABCDE1234F'), false);
 });
 
-test('reports a confirmation failure separately from the successful company delivery', async () => {
-  const recipients: string[] = [];
-  const partialFailTransport: MailTransport = {
-    async sendMail(message) {
-      recipients.push(message.to);
-      if (message.to === application.email) throw new Error('Mailbox full');
-      return { messageId: 'company-ok' };
-    },
-  };
-  const partialResult = await sendApplicationPdfEmails(application, source, {
+test('skips delivery when the Cloudflare email binding is missing', async () => {
+  const result = await sendApplicationPdfEmails(application, source, {
     config: singleGmailConfig,
-    transport: partialFailTransport,
+    addresses: { fromEmail: 'applications@example.test', toEmail: 'office@example.test' },
     now,
   });
-  assert.equal(partialResult.status, 'sent');
-  if (partialResult.status === 'sent') assert.equal(partialResult.applicantConfirmation, 'failed');
-  assert.deepEqual(recipients, ['owner@gmail.com', 'ananya@example.test']);
+  assert.deepEqual(result, { status: 'skipped', reason: 'not_configured' });
 });
 
 test('sanitizes email headers, escapes HTML, and hides credentials on SMTP errors', async () => {
@@ -216,13 +200,11 @@ test('sanitizes email headers, escapes HTML, and hides credentials on SMTP error
   };
   const pdf = await buildApplicationPdf(xssApp, source, { now });
   const msg = buildCompanyMailMessage(xssApp, pdf, singleGmailConfig, source, now);
-  const confirm = buildApplicantConfirmationMessage(xssApp, pdf, singleGmailConfig, now);
 
   assert.equal(/[\r\n]/.test(msg.subject), false);
   assert.equal(/[\r\n]/.test(msg.replyTo ?? ''), false);
   assert.equal(msg.html.includes('<script>'), false);
   assert.ok(msg.html.includes('&lt;script&gt;'));
-  assert.equal(confirm.html.includes('<script>'), false);
 
   const authFailure = await sendApplicationPdfEmails(application, source, {
     config: singleGmailConfig,

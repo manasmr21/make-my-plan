@@ -1,4 +1,5 @@
 import { calcAge } from '@/lib/formatters';
+import { getCloudflarePlanEmailOptions } from '@/lib/server/cloudflarePlanEmail';
 import { sendApplicationPdfEmails } from '@/lib/server/planMailer';
 import { validateOnboardingStep, validateRiskQuestions } from '@/lib/validation';
 import type { OnboardingData, TrafficSource } from '@/types/mmp';
@@ -141,7 +142,10 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const result = await sendApplicationPdfEmails(normalizedData, parseSource(rawSource), { now });
+    const result = await sendApplicationPdfEmails(normalizedData, parseSource(rawSource), {
+      ...getCloudflarePlanEmailOptions(),
+      now,
+    });
     if (result.status === 'failed') {
       return jsonResponse(result, 502);
     }
