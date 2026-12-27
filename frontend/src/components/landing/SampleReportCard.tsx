@@ -75,16 +75,18 @@ export function SampleReportCard() {
           {copy.rows.map(({ title, description }, index) => {
             const amount = amounts[index];
             const format = index === 0 ? inr : inrShort;
-            const portfolios = cat?.p.join('  ');
-            const amountText = amount === undefined ? portfolios : format(animateAmount(amount, index, elapsed));
             return (
               <li key={title} style={{ '--row-delay': `${FIRST_ROW_DELAY + ROW_STAGGER * index}ms` } as CSSProperties}>
                 <div>
                   <b>{title}</b>
                   <small>{index === 0 ? `${sample.ef.months} ` : ''}{description}</small>
                 </div>
-                <strong aria-hidden={amount !== undefined}>{amountText}</strong>
-                {amount !== undefined && <span className="sr">{format(amount)}</span>}
+                {amount !== undefined && (
+                  <>
+                    <strong aria-hidden="true">{format(animateAmount(amount, index, elapsed))}</strong>
+                    <span className="sr">{format(amount)}</span>
+                  </>
+                )}
               </li>
             );
           })}

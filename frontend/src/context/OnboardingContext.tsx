@@ -22,18 +22,13 @@ export function maxAllowed(data: OnboardingData): OnboardingStep {
   if (!data.ts?.details) return 0;
   if (!data.ts.profile) return 1;
   if (data.kyc !== 'complied' || (LIVE.kyc && data.providerResults?.kyc !== 'live')) return 2;
-  if (!data.esign || (LIVE.esign && data.providerResults?.esign !== 'live')) return 3;
+  if (!data.agree || !data.ts.agree) return 3;
   if (!data.paid || (LIVE.pay && data.providerResults?.payment !== 'live')) return 4;
   return 6;
 }
 
-function liveAgreementLocked(data: OnboardingData): boolean {
-  // Hold the reviewed plan in place while a live signature can still be confirmed.
-  return LIVE.esign && Boolean(data.esignRequestId || data.esign);
-}
-
 function firstAllowed(data: OnboardingData, lastStep: OnboardingStep): OnboardingStep {
-  return lastStep >= 3 && liveAgreementLocked(data) ? 3 : 0;
+  return lastStep >= 4 && LIVE.pay && (data.paymentRequestId || data.paid) ? 3 : 0;
 }
 
 function allowedStep(data: OnboardingData, step: number): OnboardingStep {
@@ -51,18 +46,17 @@ function clearPayment(data: OnboardingData): OnboardingData {
   };
 }
 
-function clearSignature(data: OnboardingData): OnboardingData {
+function clearAgreement(data: OnboardingData): OnboardingData {
   const reset = clearPayment(data);
   return {
     ...reset,
-    agree: false, esign: false, esigning: false, esignErr: false, esignRequestId: undefined,
+    agree: false,
     ts: { ...reset.ts, agview: undefined, agree: undefined },
-    providerResults: { ...reset.providerResults, esign: undefined },
   };
 }
 
 function clearKyc(data: OnboardingData): OnboardingData {
-  const reset = clearSignature(data);
+  const reset = clearAgreement(data);
   return {
     ...reset,
     kc: false, kyc: '', kycAt: undefined, kycErr: false,
@@ -76,7 +70,6 @@ function restoreProgress(data: OnboardingData): OnboardingData {
   if (LIVE.kyc && (data.kyc === 'demo' || (hasKycResult && data.providerResults?.kyc !== 'live'))) {
     return clearKyc(data);
   }
-  if (LIVE.esign && data.esign && data.providerResults?.esign !== 'live') return clearSignature(data);
   if (LIVE.pay && (data.paying === 'demo' || (data.paid && data.providerResults?.payment !== 'live'))) return clearPayment(data);
   return data;
 }
@@ -121,17 +114,12 @@ function withTimestamp(data: OnboardingData, key: keyof OnboardingTimestamps, no
   return { ...data, ts: { ...data.ts, [key]: now.toISOString() } };
 }
 
-function withSignature(data: OnboardingData): OnboardingData {
-  return withTimestamp({ ...data, esign: true, esigning: false, esignErr: false, esignRequestId: undefined }, 'agree');
-}
-
-type Provider = 'esign' | 'payment';
-type Operation = Provider | 'kyc';
-type Verification = { status: 'signed' | 'paid' | 'failed' | 'pending'; ref: string; mode: string };
+type Operation = 'payment' | 'kyc';
+type Verification = { status: 'paid' | 'failed' | 'pending'; ref: string; mode: string };
 
 const waitForDemo = (milliseconds: number) => new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
 
-function sendMilestone(data: OnboardingData, event: Provider) {
+function sendMilestone(data: OnboardingData, event: 'agreement' | 'payment') {
   sendRecord({ ...buildRegisterB(data, captureVisitSource()), event });
 }
 
@@ -200,91 +188,80 @@ function createOnboardingStore() {
     });
   }
 
-  function finishProvider(kind: Provider, source: ProviderResultSource, info: PaymentInfo = {}) {
+  function finishPayment(source: ProviderResultSource, info: PaymentInfo = {}) {
     const before = state;
     commit((current) => {
-      const expectedStep = kind === 'esign' ? 3 : 4;
-      if (maxAllowed(current.d) !== expectedStep) return current;
-      const d = kind === 'esign' ? withSignature(current.d) : withPayment(current.d, info);
-      return { ...current, d: { ...d, providerResults: { ...d.providerResults, [kind]: source } } };
+      if (maxAllowed(current.d) !== 4) return current;
+      const d = withPayment(current.d, info);
+      return { ...current, d: { ...d, providerResults: { ...d.providerResults, payment: source } } };
     });
-    if (state !== before) sendMilestone(state.d, kind);
+    if (state !== before) sendMilestone(state.d, 'payment');
   }
 
-  function providerFailed(kind: Provider) {
-    if (kind === 'esign') setData({ esigning: false, esignErr: true, esignRequestId: undefined });
-    else setData({ paying: '', payFail: true, paymentRequestId: undefined });
+  function paymentFailed() {
+    setData({ paying: '', payFail: true, paymentRequestId: undefined });
   }
 
-  function setProviderPending(kind: Provider, requestId?: string) {
-    if (kind === 'esign') setData({ esigning: true, esignErr: false, esignRequestId: requestId });
-    else setData({ paying: 'wait', payFail: false, paymentRequestId: requestId });
+  function setPaymentPending(requestId?: string) {
+    setData({ paying: 'wait', payFail: false, paymentRequestId: requestId });
   }
 
-  function providerEndpoint(kind: Provider): string {
-    return kind === 'esign' ? CFG.esignEndpoint : CFG.paymentEndpoint;
-  }
-
-  function startProvider(kind: Provider) {
+  function startPayment() {
     initialize();
-    const endpoint = providerEndpoint(kind);
-    if (kind === 'esign') {
-      if (maxAllowed(state.d) !== 3 || !state.d.agree || state.d.esignRequestId) return;
-    } else if (maxAllowed(state.d) !== 4 || state.d.paying || state.d.paymentRequestId) return;
+    const endpoint = CFG.paymentEndpoint;
+    if (maxAllowed(state.d) !== 4 || state.d.paying || state.d.paymentRequestId) return;
 
-    void runOperation(kind, async (isCurrent) => {
+    void runOperation('payment', async (isCurrent) => {
       try {
         const requestId = endpoint ? window.crypto.randomUUID() : undefined;
-        setProviderPending(kind, requestId);
+        setPaymentPending(requestId);
         if (!endpoint) {
-          await waitForDemo(kind === 'esign' ? 1400 : 1000);
+          await waitForDemo(1000);
           if (!isCurrent()) return;
-          if (kind === 'esign' && state.d.esigning) finishProvider(kind, 'demo');
-          if (kind === 'payment' && state.d.paying === 'wait') setData({ paying: 'demo' });
+          if (state.d.paying === 'wait') setData({ paying: 'demo' });
           return;
         }
 
         const record = buildRegisterB(state.d, captureVisitSource());
         const breakup = feeBreakup();
-        const body = kind === 'esign' ? { requestId, record } : { requestId, amount: breakup.total, breakup, record };
+        const body = { requestId, amount: breakup.total, breakup, record };
         const response = await postJSON<{ redirectUrl: string }>(endpoint, body);
-        if (!isCurrent() || (kind === 'esign' ? state.d.esignRequestId : state.d.paymentRequestId) !== requestId) return;
+        if (!isCurrent() || state.d.paymentRequestId !== requestId) return;
         if (typeof response.redirectUrl !== 'string') throw new Error('Missing provider redirect');
         const redirect = new URL(response.redirectUrl);
         if (redirect.protocol !== 'https:') throw new Error('Invalid provider redirect');
         window.location.assign(redirect.href);
       } catch {
         if (!isCurrent()) return;
-        if (!endpoint || !(kind === 'esign' ? state.d.esignRequestId : state.d.paymentRequestId)) {
-          providerFailed(kind);
+        if (!endpoint || !state.d.paymentRequestId) {
+          paymentFailed();
           return;
         }
         // The provider may have accepted the request before the connection failed.
-        setData(kind === 'esign' ? { esigning: false } : { paying: '' });
+        setData({ paying: '' });
       }
     });
   }
 
-  function verifyProvider(kind: Provider) {
+  function verifyPayment() {
     initialize();
-    const endpoint = providerEndpoint(kind);
-    const requestId = kind === 'esign' ? state.d.esignRequestId : state.d.paymentRequestId;
-    if (!endpoint || !requestId || maxAllowed(state.d) !== (kind === 'esign' ? 3 : 4)) return;
+    const endpoint = CFG.paymentEndpoint;
+    const requestId = state.d.paymentRequestId;
+    if (!endpoint || !requestId || maxAllowed(state.d) !== 4) return;
 
-    void runOperation(kind, async (isCurrent) => {
-      const matchesRequest = () => isCurrent() && (kind === 'esign' ? state.d.esignRequestId : state.d.paymentRequestId) === requestId;
-      setProviderPending(kind, requestId);
+    void runOperation('payment', async (isCurrent) => {
+      const matchesRequest = () => isCurrent() && state.d.paymentRequestId === requestId;
+      setPaymentPending(requestId);
       try {
         const result = await postJSON<Verification>(endpoint, { action: 'verify', requestId });
         if (!matchesRequest()) return;
-        if (kind === 'esign' && result.status === 'signed') finishProvider(kind, 'live');
-        else if (kind === 'payment' && result.status === 'paid' && typeof result.ref === 'string' && result.ref.trim()) {
-          finishProvider(kind, 'live', { ref: result.ref, mode: typeof result.mode === 'string' ? result.mode : undefined });
-        } else if (result.status === 'failed') providerFailed(kind);
+        if (result.status === 'paid' && typeof result.ref === 'string' && result.ref.trim()) {
+          finishPayment('live', { ref: result.ref, mode: typeof result.mode === 'string' ? result.mode : undefined });
+        } else if (result.status === 'failed') paymentFailed();
       } catch {
         // Keep the request available for another status check.
       } finally {
-        if (matchesRequest()) setData(kind === 'esign' ? { esigning: false } : { paying: '' });
+        if (matchesRequest()) setData({ paying: '' });
       }
     });
   }
@@ -293,16 +270,19 @@ function createOnboardingStore() {
     updateData(patch: Partial<OnboardingData>) {
       commit((current) => {
         const { d } = current;
-        if (liveAgreementLocked(d)) return current;
+        if (firstAllowed(d, maxAllowed(d)) > 0) return current;
         const next = { ...d, ...patch };
         const changedIdentity = d.name !== next.name || d.pan !== next.pan || d.dob !== next.dob;
-        return { ...current, d: LIVE.kyc && d.kyc && changedIdentity ? clearKyc(next) : next };
+        if (LIVE.kyc && d.kyc && changedIdentity) return { ...current, d: clearKyc(next) };
+        if (d.ts?.agree && (current.n < 3 || !next.agree)) return { ...current, d: clearAgreement(next) };
+        return { ...current, d: next };
       });
     },
     goToStep(step: number) {
       commit((current) => ({ ...current, n: allowedStep(current.d, step) }));
     },
     advance(step: OnboardingStep) {
+      const before = state;
       let lead: OnboardingData | undefined;
       commit((current) => {
         let { d } = current;
@@ -315,9 +295,11 @@ function createOnboardingStore() {
           if (!d.scored || validateRiskQuestions(d).length) return current;
           d = withTimestamp({ ...d, finalised: false }, 'profile');
         }
+        if (step === 3 && !d.ts?.agree) d = withTimestamp(d, 'agree');
         if (step === 5 && !d.ts?.survey) d = withTimestamp(d, 'survey');
         return { ...current, d, n: allowedStep(d, step + 1) };
       });
+      if (step === 3 && !before.d.ts?.agree && state.d.ts?.agree) sendMilestone(state.d, 'agreement');
       if (lead) saveRegisterA(buildOnboardingRecord(lead, captureVisitSource()));
     },
     enterStep(step: OnboardingStep) {
@@ -374,12 +356,12 @@ function createOnboardingStore() {
     chooseDemoKyc(complied: boolean) {
       if (!LIVE.kyc && state.d.kyc === 'demo') finishKyc(complied, 'demo');
     },
-    startProvider,
-    verifyProvider,
+    startPayment,
+    verifyPayment,
     chooseDemoPayment(paid: boolean) {
       if (LIVE.pay || state.d.paying !== 'demo') return;
-      if (paid) finishProvider('payment', 'demo', { mode: 'UPI (demo)' });
-      else providerFailed('payment');
+      if (paid) finishPayment('demo', { mode: 'UPI (demo)' });
+      else paymentFailed();
     },
     reset() {
       initialize();
@@ -410,35 +392,24 @@ function createOnboardingStore() {
     handleReturn(url: URL) {
       initialize();
       const { searchParams } = url;
-      const esign = searchParams.get('esign');
-      const esignReturn = esign === 'success' || esign === 'failed';
       const payment = searchParams.get('payment');
       const payReturn = payment === 'success' || payment === 'failed';
       const info = { mode: searchParams.get('mode') ?? '', ref: searchParams.get('ref') ?? '' };
-      if (esignReturn || payReturn) {
-        if (esignReturn) searchParams.delete('esign');
-        if (payReturn) {
-          searchParams.delete('payment');
-          searchParams.delete('mode');
-          searchParams.delete('ref');
-        }
+      if (payReturn) {
+        searchParams.delete('payment');
+        searchParams.delete('mode');
+        searchParams.delete('ref');
         window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
       }
 
-      if (esignReturn && LIVE.esign) verifyProvider('esign');
-      else if (esignReturn && state.d.esigning && maxAllowed(state.d) === 3) {
-        if (esign === 'success') finishProvider('esign', 'demo');
-        else providerFailed('esign');
-      }
-      if (payReturn && LIVE.pay) verifyProvider('payment');
+      if (payReturn && LIVE.pay) verifyPayment();
       else if (payReturn && state.d.paying && maxAllowed(state.d) === 4) {
-        if (payment === 'success') finishProvider('payment', 'demo', info);
-        else providerFailed('payment');
+        if (payment === 'success') finishPayment('demo', info);
+        else paymentFailed();
       }
 
       // A reload interrupts any local timer or request that never reached a provider return.
       if (state.d.kyc === 'checking' && !operations.has('kyc')) setData({ kyc: LIVE.kyc ? '' : 'demo' });
-      if (state.d.esigning && !operations.has('esign')) setData({ esigning: false });
       if (state.d.paying === 'wait' && !operations.has('payment')) setData({ paying: LIVE.pay ? '' : 'demo' });
     },
   };

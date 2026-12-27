@@ -6,13 +6,13 @@ import type { OnboardingData } from '../../types/mmp.ts';
 import { buildAgreementHTML, buildReceiptHTML, buildReportHTML } from '../documents.ts';
 import { buildRegisterB } from '../tracking.ts';
 
-const completedPlan: OnboardingData = { ...SAMPLE, kyc: 'complied', esign: true, paid: true };
+const completedPlan: OnboardingData = { ...SAMPLE, kyc: 'complied', agree: true, ts: { agree: "2026-12-27T10:00:00Z" }, paid: true };
 const source = { source: 'test', medium: '', campaign: '' };
 const demoWatermark = /<body class="demo">/;
 
 test('keeps Phase 5 saved results and new demo results marked as demo', () => {
   const demo: OnboardingData = {
-    ...completedPlan, providerResults: { kyc: 'demo', esign: 'demo', payment: 'demo' },
+    ...completedPlan, providerResults: { kyc: 'demo', payment: 'demo' },
   };
   for (const data of [completedPlan, demo]) {
     assert.match(buildAgreementHTML(data), demoWatermark);
@@ -21,25 +21,28 @@ test('keeps Phase 5 saved results and new demo results marked as demo', () => {
 
     const record = buildRegisterB(data, source);
     assert.ok('live' in record.payment);
-    assert.deepEqual([record.kyc.live, record.agreement.live, record.payment.live], [false, false, false]);
+    assert.deepEqual([record.kyc.live, record.payment.live], [false, false]);
   }
 });
 
-test('uses each actual result in mixed mode and watermarks the report until all three are live', () => {
+test('uses each actual result in mixed mode and watermarks the report until both providers are live', () => {
   const mixed: OnboardingData = {
-    ...completedPlan, providerResults: { kyc: 'demo', esign: 'live', payment: 'live' },
+    ...completedPlan, providerResults: { kyc: 'demo', payment: 'live' },
   };
-  assert.doesNotMatch(buildAgreementHTML(mixed), demoWatermark);
+  assert.match(buildAgreementHTML(mixed), demoWatermark);
   assert.doesNotMatch(buildReceiptHTML(mixed), demoWatermark);
   assert.match(buildReportHTML(mixed), demoWatermark);
 
   const record = buildRegisterB(mixed, source);
   assert.ok('live' in record.payment);
-  assert.deepEqual([record.kyc.live, record.agreement.live, record.payment.live], [false, true, true]);
+  assert.deepEqual([record.kyc.live, record.payment.live], [false, true]);
 
   const live: OnboardingData = {
-    ...completedPlan, providerResults: { kyc: 'live', esign: 'live', payment: 'live' },
+    ...completedPlan, providerResults: { kyc: 'live', payment: 'live' },
   };
+  assert.equal(record.agreement.acceptedAt, mixed.ts?.agree);
+  assert.doesNotMatch(buildAgreementHTML(live), demoWatermark);
+  assert.match(buildAgreementHTML({ ...live, agree: false }), /Pending acceptance/);
   assert.doesNotMatch(buildReportHTML(live), demoWatermark);
   assert.match(buildReportHTML({ ...live, paid: false }), demoWatermark);
 });

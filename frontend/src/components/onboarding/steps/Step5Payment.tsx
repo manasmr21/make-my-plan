@@ -8,7 +8,7 @@ import { PlanDocumentButton } from '../PlanDocumentButton';
 import styles from '../OnboardingWizard.module.css';
 
 export function Step5Payment() {
-  const { d, startProvider, verifyProvider, chooseDemoPayment } = useOnboarding();
+  const { d, startPayment, verifyPayment, chooseDemoPayment } = useOnboarding();
   const { fee, tax, gw, total } = feeBreakup();
 
   return (
@@ -40,12 +40,12 @@ export function Step5Payment() {
       ) : d.paymentRequestId ? (
         <>
           <Callout><p>We’re waiting for confirmation from the payment gateway.</p></Callout>
-          <div className={styles.row}><Button onClick={() => verifyProvider('payment')}>Check payment status</Button></div>
+          <div className={styles.row}><Button onClick={verifyPayment}>Check payment status</Button></div>
         </>
       ) : (
         <>
           {d.payFail && <Callout variant="err"><p><b>Your payment did not go through.</b> No money has been taken for this attempt. You can try again.</p></Callout>}
-          <div className={styles.row}><Button onClick={() => startProvider('payment')}>{d.payFail ? 'Try again' : `Pay ${inr2(total)}`}</Button></div>
+          <div className={styles.row}><Button onClick={startPayment}>{d.payFail ? 'Try again' : `Pay ${inr2(total)}`}</Button></div>
         </>
       )}
     </>

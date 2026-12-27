@@ -83,7 +83,7 @@ export function buildAgreementBody(data: OnboardingData): string {
   <ol>
     <li><b>Service.</b> The adviser will prepare a one-time Make My Plan financial plan for the client: a risk profile, an emergency fund amount, health, term life and personal accident insurance recommendations, and three model portfolios for short, medium and long-term goals.</li>
     <li><b>Risk profile.</b> The plan is based on the client’s risk profile${cat ? `, assessed as <b>${cat.name}</b>` : ''}, and on the information the client provides. The client confirms that this information is true and complete.</li>
-    <li><b>Fee.</b> The client pays a one-time fee, with GST and any payment gateway charges shown before payment. The fee is paid only after this agreement is eSigned, and only through the adviser’s payment gateway.</li>
+    <li><b>Fee.</b> The client pays a one-time fee, with GST and any payment gateway charges shown before payment. The fee is paid only after the client accepts this agreement, and only through the adviser’s payment gateway.</li>
     <li><b>No commission or conflict.</b> The adviser receives no commission, directly or indirectly, on any product the client buys, and has no arrangement with any product provider.</li>
     <li><b>Implementation.</b> The client is free to implement the advice through any mode or platform. The adviser does not handle the client’s funds or securities.</li>
     <li><b>No assured returns.</b> ${STD_WARN} The adviser does not guarantee any return. ${IAASB_TXT}</li>
@@ -168,20 +168,19 @@ export function buildReportHTML(data: OnboardingData, now = new Date()): string 
     <section class="disc" style="margin-top:auto"><h2 class="sh">Important information</h2><p class="warn">${STD_WARN}</p><ul><li>${IAASB_TXT}</li><li>Insurance products, and our advice on them, are not under the regulatory purview of SEBI. No recourse is available with SEBI for grievances related to them.</li><li>Artha Advisory does not receive any commission, directly or indirectly, on any insurance or investment you buy.</li><li>This plan is based on the information you shared as on ${date}. Make My Plan is a one-time service: we do not monitor or update this plan after delivering it. Model portfolios and recommended insurance plans are reviewed quarterly and shown as on the report date.</li></ul>${reg}</section>
   </div>${documentFooter(data, 2, 2)}</section>`;
   const liveKyc = data.kyc === 'complied' && data.providerResults?.kyc === 'live';
-  const liveSignature = data.esign && data.providerResults?.esign === 'live';
   const livePayment = data.paid && data.providerResults?.payment === 'live';
-  return documentShell(documentBase(data) + '_report', p1 + p2, !(liveKyc && liveSignature && livePayment));
+  return documentShell(documentBase(data) + '_report', p1 + p2, !(liveKyc && data.agree && data.ts?.agree && livePayment));
 }
 
 export function buildAgreementHTML(data: OnboardingData): string {
   const viewedAt = data.ts?.agview ? fmtDate(data.ts.agview, true) : '';
-  const signedAt = data.ts?.agree ? fmtDate(data.ts.agree, true) : '';
-  const body = `<section class="sheet">${documentHeader(`<b>Client agreement</b>${fmtDate(data.ts?.agree, true)}`)}<div class="body agt">
+  const acceptedAt = data.agree && data.ts?.agree ? fmtDate(data.ts.agree, true) : '';
+  const body = `<section class="sheet">${documentHeader(`<b>Client agreement</b>${acceptedAt}`)}<div class="body agt">
   <table class="kvt"><tr><td>Client</td><td class="n">${esc(data.name)}</td></tr><tr><td>PAN</td><td class="n">${esc(String(data.pan||'').toUpperCase())}</td></tr><tr><td>Date of birth</td><td class="n">${esc(fmtDate(data.dob))}</td></tr><tr><td>Address</td><td class="n">${esc([data.city,data.state,data.pin].filter(Boolean).join(', '))}</td></tr><tr><td>Mobile and email</td><td class="n">${esc(data.mobile)}, ${esc(data.email)}</td></tr><tr><td>Agreement viewed</td><td class="n">${viewedAt}</td></tr></table>
   <div>${buildAgreementBody(data)}</div>
-  <div class="sig"><div><b>Client eSign (Aadhaar OTP)</b>${esc(data.name)}<br>${signedAt||'Not yet signed'}</div><div><b>For Artha Advisory</b>${FIRM.po[0]}, Principal Officer<br>${signedAt||'Not yet signed'}</div></div>
+  <div class="sig"><div><b>Client</b>${esc(data.name)}<br>${acceptedAt ? 'Accepted on ' + acceptedAt : 'Pending acceptance'}</div><div><b>For Artha Advisory</b>${FIRM.po[0]}, Principal Officer</div></div>
   </div>${documentFooter(data, 1, 1)}</section>`;
-  return documentShell(documentBase(data) + '_Agreement', body, !(data.esign && data.providerResults?.esign === 'live'));
+  return documentShell(documentBase(data) + '_Agreement', body, !(acceptedAt && data.kyc === 'complied' && data.providerResults?.kyc === 'live'));
 }
 
 export function buildReceiptHTML(data: OnboardingData): string {

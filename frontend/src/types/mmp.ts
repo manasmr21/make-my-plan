@@ -125,16 +125,12 @@ export type OnboardingData = AdviceInputs & {
   kycAt?: string;
   kycErr?: boolean;
   agree?: boolean;
-  esign?: boolean;
-  esigning?: boolean;
-  esignErr?: boolean;
-  esignRequestId?: string;
   paid?: boolean;
   paying?: '' | 'wait' | 'demo';
   payFail?: boolean;
   paymentRequestId?: string;
   pay?: PaymentDetails;
-  providerResults?: Partial<Record<'kyc' | 'esign' | 'payment', ProviderResultSource>>;
+  providerResults?: Partial<Record<'kyc' | 'payment', ProviderResultSource>>;
   finalised?: boolean;
   ts?: OnboardingTimestamps;
 };
@@ -168,7 +164,6 @@ export type ComplaintRow = [ComplaintCell, ComplaintCell, ComplaintCell, Complai
 export interface SiteConfig {
   endpoint: string;
   kycEndpoint: string;
-  esignEndpoint: string;
   paymentEndpoint: string;
   fee: number;
   gstPct: number;

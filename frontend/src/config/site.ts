@@ -21,9 +21,6 @@ export const CFG: SiteConfig = {
   endpoint: httpsEndpoint(process.env.NEXT_PUBLIC_MMP_RECORD_ENDPOINT, 'NEXT_PUBLIC_MMP_RECORD_ENDPOINT'),
   // KRA KYC lookup (Artha Advisory is registered with NDML). POST {pan, name, dob} -> {status: 'complied' | 'not_complied'}
   kycEndpoint: httpsEndpoint(process.env.NEXT_PUBLIC_MMP_KYC_ENDPOINT, 'NEXT_PUBLIC_MMP_KYC_ENDPOINT'),
-  // Aadhaar eSign adapter. POST {requestId, record} -> {redirectUrl}. Return to /apply?esign=success or ?esign=failed.
-  // POST {action: 'verify', requestId} -> {status: 'signed' | 'pending' | 'failed'}.
-  esignEndpoint: httpsEndpoint(process.env.NEXT_PUBLIC_MMP_ESIGN_ENDPOINT, 'NEXT_PUBLIC_MMP_ESIGN_ENDPOINT'),
   // Payment adapter. POST {requestId, amount, breakup, record} -> {redirectUrl}. Return to /apply?payment=success or ?payment=failed.
   // POST {action: 'verify', requestId} -> {status: 'paid' | 'pending' | 'failed', ref?, mode?}.
   paymentEndpoint: httpsEndpoint(process.env.NEXT_PUBLIC_MMP_PAYMENT_ENDPOINT, 'NEXT_PUBLIC_MMP_PAYMENT_ENDPOINT'),
@@ -40,9 +37,7 @@ export const CFG: SiteConfig = {
 };
 export const LIVE = {
   kyc: Boolean(CFG.kycEndpoint),
-  esign: Boolean(CFG.esignEndpoint),
   pay: Boolean(CFG.paymentEndpoint),
 };
 
-if (LIVE.esign && !LIVE.kyc) throw new Error('Live eSign requires a KYC adapter. Set NEXT_PUBLIC_MMP_KYC_ENDPOINT.');
-if (LIVE.pay && !LIVE.esign) throw new Error('Live payment requires an eSign adapter. Set NEXT_PUBLIC_MMP_ESIGN_ENDPOINT.');
+if (LIVE.pay && !LIVE.kyc) throw new Error('Live payment requires a KYC adapter. Set NEXT_PUBLIC_MMP_KYC_ENDPOINT.');

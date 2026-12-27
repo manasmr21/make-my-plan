@@ -1,31 +1,20 @@
 import { CFG } from '@/config/site';
 import { LANDING } from '@/data/landing';
-import type { ComplaintCell, SiteConfig } from '@/types/mmp';
+import { complaintFigures } from '@/lib/complaints';
+import type { SiteConfig } from '@/types/mmp';
 import { DataTable } from '../ui/DataTable';
 import styles from './DisclosuresSection.module.css';
 
 const copy = LANDING.disclosures.complaints;
 const columns = copy.headings.map((label, index) => ({ label, numeric: index >= 2 }));
-const measures = [0, 1, 2, 3, 4, 5] as const;
-
-function formatCell(value: ComplaintCell | undefined) {
-  return value == null || value === '' ? '—' : value;
-}
 
 export function ComplaintTable({ complaints = CFG.complaints }: { complaints?: SiteConfig['complaints'] }) {
   const { month, rows, impersonation } = complaints;
-  const published = rows?.length ? rows : null;
+  const { sources, totals } = complaintFigures(rows, copy.sources.length);
   const bySource = copy.sources.map((source, index) => ({
     id: source,
-    cells: [index + 1, source, ...measures.map((column) => formatCell(published?.[index]?.[column]))],
+    cells: [index + 1, source, ...sources[index]],
   }));
-
-  const totals = measures.map((column) => {
-    if (!published) return '—';
-    // The legacy format places the overall average resolution time in the first row.
-    if (column === 5) return formatCell(published[0][column]);
-    return published.reduce((sum, row) => sum + (Number(row[column]) || 0), 0);
-  });
 
   return (
     <>
@@ -39,7 +28,7 @@ export function ComplaintTable({ complaints = CFG.complaints }: { complaints?: S
           { id: 'total', cells: ['', <b key="total">{copy.totalLabel}</b>, ...totals.map((total, index) => <b key={index}>{total}</b>)] },
         ]}
       />
-      {!published && <p className="note">{copy.pendingNote}</p>}
+      {!rows?.length && <p className="note">{copy.pendingNote}</p>}
       <p className="note">{copy.footnote}</p>
       {impersonation && <p className="note">{copy.impersonationPrefix}{impersonation}</p>}
     </>

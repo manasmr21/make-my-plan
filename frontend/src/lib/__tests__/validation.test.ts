@@ -75,10 +75,10 @@ test('reports the first unanswered risk question and accepts a complete question
 
 test('checks completed KYC, agreement and payment at their respective steps', () => {
   assert.deepEqual(validateOnboardingStep(2, {}), [['kc', 'Complete your KYC to continue']]);
-  assert.deepEqual(validateOnboardingStep(3, {}), [['agree', 'eSign the agreement to continue']]);
+  assert.deepEqual(validateOnboardingStep(3, {}), [['agree', 'Accept the agreement to continue']]);
   assert.deepEqual(validateOnboardingStep(4, {}), [['', 'Complete the payment to continue']]);
   assert.deepEqual(validateOnboardingStep(2, { kyc: 'complied' }), []);
-  assert.deepEqual(validateOnboardingStep(3, { esign: true }), []);
+  assert.deepEqual(validateOnboardingStep(3, { agree: true }), []);
   assert.deepEqual(validateOnboardingStep(4, { paid: true }), []);
 });
 

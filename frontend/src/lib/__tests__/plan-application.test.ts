@@ -8,7 +8,7 @@ test('records the two-step application without carrying over results from the ol
   const source = { source: 'test', medium: '', campaign: '' };
   const record = buildPlanApplicationRecord({
     ...SAMPLE, pan: 'abcde1234f', email: 'ananya@example.test', consent: true, elig: true,
-    kyc: 'complied', esign: true, paid: true,
+    kyc: 'complied', agree: true, paid: true,
   }, source, new Date('2026-12-07T10:00:00Z'));
 
   assert.equal(record.register, 'A');

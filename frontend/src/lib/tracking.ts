@@ -4,7 +4,7 @@ import type { AdviceResult, ConsultationData, OnboardingData, TrafficSource } fr
 import { calculateAdvice, feeBreakup, parseRiskAnswer } from './advice.ts';
 import { documentBase, planReference } from './formatters.ts';
 
-const onboardingAdapters = [CFG.kycEndpoint, CFG.esignEndpoint, CFG.paymentEndpoint];
+const onboardingAdapters = [CFG.kycEndpoint, CFG.paymentEndpoint];
 const onboardingScope = onboardingAdapters.some(Boolean) ? ':' + JSON.stringify(onboardingAdapters) : '';
 
 export const STORAGE_KEYS = {
@@ -165,7 +165,7 @@ export function buildRegisterB(data: OnboardingData, source: TrafficSource, now 
     source,
     ...applicationDetails(data, advice),
     kyc: { complied: data.kyc === 'complied' ? 'Yes' : 'No', checkedAt: data.kycAt || null, live: data.providerResults?.kyc === 'live' },
-    agreement: { viewedAt: timestamps.agview || null, esignedAt: timestamps.agree || null, live: data.providerResults?.esign === 'live' },
+    agreement: { viewedAt: timestamps.agview || null, acceptedAt: data.agree ? timestamps.agree || null : null },
     payment: data.paid ? { ...data.pay, live: data.providerResults?.payment === 'live' } : {
       status: null, fee: fee.fee, tax: fee.tax, gatewayCharges: fee.gw, total: fee.total,
     },

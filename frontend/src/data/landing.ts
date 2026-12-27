@@ -20,8 +20,8 @@ export const LANDING = {
         trackPlacement: "hero"
       },
       {
-        label: "See how advice is worked out",
-        href: "#advice"
+        label: "How it works",
+        href: "#how"
       }
     ],
     highlights: [
@@ -30,8 +30,8 @@ export const LANDING = {
         description: "on anything you buy"
       },
       {
-        title: "Pay after you sign",
-        description: "with Aadhaar eSign"
+        title: "Review before paying",
+        description: "See the terms upfront"
       },
       {
         title: "One-time fee",
@@ -123,8 +123,8 @@ export const LANDING = {
         description: "We earn nothing from the insurance or investments you buy."
       },
       {
-        title: "Pay after you sign",
-        description: "Payment comes only after your Aadhaar OTP eSign."
+        title: "Review before paying",
+        description: "Read and accept the agreement before you pay."
       },
       {
         title: "SEBI registered",
@@ -142,7 +142,7 @@ export const LANDING = {
     documents: [
       {
         title: "Client agreement",
-        description: "The standard SEBI agreement between you and Artha Advisory, signed with your Aadhaar eSign."
+        description: "The standard SEBI agreement between you and Artha Advisory."
       },
       {
         title: "Payment receipt",
@@ -179,7 +179,7 @@ export const LANDING = {
       {
         brand: "Artha Advisory",
         title: "Client agreement",
-        signature: "eSigned with Aadhaar OTP"
+        signature: "Client copy"
       },
       {
         brand: "Artha Advisory",
@@ -231,318 +231,33 @@ export const LANDING = {
       }
     ]
   },
-  advice: {
-    title: "See how your advice is worked out.",
-    intro: "These are the same rules we use to prepare your report. Try them with your own numbers. Nothing you type here is saved or sent anywhere.",
-    tabListLabel: "Advice areas",
-    tabs: [
-      {
-        id: "tab-inv",
-        panelId: "pan-inv",
-        label: "Investments"
-      },
-      {
-        id: "tab-ins",
-        panelId: "pan-ins",
-        label: "Insurance"
-      },
-      {
-        id: "tab-ef",
-        panelId: "pan-ef",
-        label: "Emergency fund"
-      }
-    ],
-    investments: {
-      title: "Your risk profile picks your portfolios.",
-      intro: "You answer 15 questions. Each answer scores 2, 4, 6, 8 or 10 points, so your total runs from 30 to 120. The total places you in a risk category, and the category chooses three model portfolios: one each for short, medium and long-term goals.",
-      gaugeTitle: "Risk Profile Score gauge from 30 to 120",
-      slider: {
-        label: "Move the slider to try a score",
-        min: 30,
-        max: 120,
-        step: 2,
-        defaultValue: 60,
-        ticks: [
-          30,
-          51,
-          71,
-          96,
-          120
-        ]
-      },
-      tableCaption: "Risk Profile Score, category and model portfolios",
-      tableHeadersHtml: [
-        "Score",
-        "Risk category",
-        "Short term<br>0 to 3 years",
-        "Medium term<br>3 to 7 years",
-        "Long term<br>over 7 years"
-      ],
-      note: "Model portfolio funds and weights come from our Investment thesis, which we review every quarter to track performance and make changes when needed.",
-      questionsLabel: "All 15 risk profile questions"
-    },
-    insurance: {
-      title: "Health, life and accident cover.",
-      intro: "Your post-tax income and city decide your health and accident cover. Term life cover is based on your Human Life Value: your expenses, inflation, long-term equity return, current and retirement age, and your liabilities.",
-      termHeading: "For your term life cover",
-      inputs: [
-        {
-          id: "x_inc",
-          label: "Post-tax annual income (₹)",
-          defaultValue: 1200000,
-          money: true
-        },
-        {
-          id: "x_city",
-          label: "Where do you live?",
-          defaultValue: "No",
-          options: [
-            [
-              "No",
-              "Non-metro city"
-            ],
-            [
-              "Yes",
-              "Metro city"
-            ]
-          ]
-        }
-      ],
-      termInputs: [
-        {
-          id: "x_age",
-          label: "Current age",
-          defaultValue: 32
-        },
-        {
-          id: "x_ret",
-          label: "Planned retirement age",
-          defaultValue: 65
-        },
-        {
-          id: "x_exp",
-          label: "Monthly expenses, excluding EMIs (₹)",
-          defaultValue: 40000,
-          money: true
-        },
-        {
-          id: "x_loan",
-          label: "Total loans outstanding (₹)",
-          defaultValue: 3000000,
-          money: true
-        },
-        {
-          id: "x_goal",
-          label: "Amount your dependents need for their life goals after your demise (₹)",
-          defaultValue: 10000000,
-          money: true,
-          wide: true
-        },
-        {
-          id: "x_cov",
-          label: "Existing life cover, excluding employer cover (₹)",
-          defaultValue: 7500000,
-          money: true
-        },
-        {
-          id: "x_ast",
-          label: "Total assets (₹)",
-          defaultValue: 2500000,
-          money: true
-        }
-      ],
-      featuresHeading: "Features every health plan should have, built in or as an add-on",
-      disclaimer: "Insurance products are not under the regulatory purview of SEBI.",
-      retirementWarning: "Enter a retirement age above your current age.",
-      noExtraCover: "No extra cover needed",
-      existingCover: "Your existing cover and assets are enough for now.",
-      noAccidentCover: "Not needed while post-tax income is below ₹7.5 lakh. Revisit when your income grows.",
-      resultHeadings: [
-        "Health insurance",
-        "Term life insurance",
-        "Personal accident insurance"
-      ],
-      termLedgerLabels: [
-        "Human Life Value: expenses until retirement",
-        "Add: loans outstanding",
-        "Add: dependents’ life goals",
-        "Less: existing life cover",
-        "Less: total assets",
-        "Cover needed"
-      ]
-    },
-    emergency: {
-      title: "How many months of cushion do you need?",
-      intro: "We start with 1 month of expenses and add months for dependents, the outlook for your industry and how stable your income is. Your fund is the months needed times your monthly expenses plus EMIs.",
-      inputs: [
-        {
-          id: "x_dep",
-          label: "Does anyone depend on your income?",
-          defaultValue: "Yes",
-          options: [
-            "Yes",
-            "No"
-          ]
-        },
-        {
-          id: "x_ind",
-          label: "Your industry",
-          defaultValue: "Growing/Many Jobs"
-        },
-        {
-          id: "x_src",
-          label: "Income source",
-          defaultValue: "Salary",
-          options: [
-            "Salary",
-            "Business"
-          ]
-        },
-        {
-          id: "x_nsrc",
-          label: "Number of income sources",
-          defaultValue: "1",
-          options: [
-            [
-              "1",
-              "1"
-            ],
-            [
-              "2",
-              "2"
-            ],
-            [
-              "3",
-              "3 or more"
-            ]
-          ]
-        },
-        {
-          id: "x_mexp",
-          label: "Monthly expenses, excluding EMIs (₹)",
-          defaultValue: 40000,
-          money: true
-        },
-        {
-          id: "x_emi",
-          label: "Monthly EMIs (₹)",
-          defaultValue: 0,
-          money: true,
-          hint: "Enter 0 if you have no loans"
-        }
-      ],
-      resultHeading: "Your emergency fund",
-      resultNote: "Keep it apart from your investments, somewhere you can withdraw it quickly, and use it only for emergencies such as a job loss.",
-      tableCaption: "How months are added",
-      tableHeaders: [
-        "Start with",
-        "Dependents",
-        "Industry",
-        "Source of income"
-      ],
-      rulesHtml: [
-        "1 month of monthly expenses",
-        "Yes: add 3 months<br>No: add 0 months",
-        "Dying, few jobs: add 3<br>Dying, many jobs: add 1<br>Growing, few jobs: add 1<br>Growing, many jobs: add 0",
-        "Salary, 1 source: add 3<br>Salary, 2 sources: add 1<br>Salary, 3 sources: add 0<br>Business: add 5"
-      ]
-    }
-  },
   process: {
-    title: "Seven steps from sign-up to your report.",
-    intro: "The online application covers the first two steps. Your answers are saved on your device as you go, so you can stop and come back.",
+    title: "Four steps to get your financial plan",
     steps: [
       {
-        title: "Basic details",
-        description: "Name as per PAN, PAN, date of birth and contact details."
+        title: "Fill in basic details",
+        description: "Enter your personal and contact details."
       },
       {
-        title: "Risk profile",
-        description: "15 drop-down questions, then a few about your income and expenses."
+        title: "Complete your risk profile",
+        description: "Answer a few questions about your finances and investment preferences."
       },
       {
-        title: "KYC",
-        description: "We fetch your KYC from the KRA, with your consent."
+        title: "Review the agreement",
+        description: "Read and accept the terms of your client agreement."
       },
       {
-        title: "Agreement eSign",
-        description: "Read the agreement and sign with Aadhaar OTP."
-      },
-      {
-        title: "Payment",
-        description: "See the fee, tax and charges, then pay securely."
-      },
-      {
-        title: "Final report",
-        description: "Download your Financial Plan report. It is also emailed."
-      },
-      {
-        title: "Survey",
-        description: "Tell us how we did."
+        title: "Make payment",
+        description: "Pay securely to receive your financial plan."
       }
     ],
     questionsHeading: "What we will ask you",
-    questionsIntro: "Only what we need for your plan. Where an answer is a choice, you pick it from a drop-down.",
-    questions: [
-      {
-        title: "For your investment advice",
-        paragraphsHtml: [
-          "15 questions about your savings, experience, reaction to market falls, knowledge and goals. Your answers add up to a Risk Profile Score, which places you in a category and chooses your model portfolios."
-        ],
-        defaultOpen: true
-      },
-      {
-        title: "For your insurance advice",
-        paragraphsHtml: [],
-        itemsHtml: [
-          "<b>Post-tax annual income</b>, for health plan, health cover and personal accident cover recommendations",
-          "<b>Whether you live in a metro city</b>, because the minimum health cover differs",
-          "<b>For term life cover:</b> current age, planned retirement age, monthly expenses excluding EMIs, total loans outstanding, the amount your dependents would need for their life goals after your demise, existing life cover excluding employer cover, and total assets"
-        ],
-        ordered: false
-      },
-      {
-        title: "For your emergency fund",
-        paragraphsHtml: [],
-        itemsHtml: [
-          "Whether anyone depends on your income",
-          "Your industry: dying or growing, with few or many jobs",
-          "Your income source, salary or business, and the number of income sources",
-          "Your monthly EMIs"
-        ],
-        ordered: false
-      }
-    ],
+    questionsSummary: "We’ll ask you 15 questions about your savings, investment experience, financial goals and comfort with risk, along with your basic details, income and expenses.",
     cta: {
       label: "Make my plan",
       href: "/apply",
       trackPlacement: "steps"
     }
-  },
-  implementation: {
-    title: "Putting your plan into action.",
-    intro: "You are free to buy the insurance and investments we recommend through any mode, online or offline. We suggest low-commission or no-commission routes, and we receive no commission, directly or indirectly, on anything you buy.",
-    rows: [
-      {
-        title: "Health insurance",
-        items: [
-          "If you can follow up with the insurer yourself, buy directly from the insurer’s website.",
-          "If you want someone to support you during a claim, buy through an agent in your locality, or use a platform such as Ditto or Policybazaar."
-        ]
-      },
-      {
-        title: "Term life and personal accident insurance",
-        description: "Buy directly from the insurer’s website. You can also use a platform such as Ditto or Policybazaar."
-      },
-      {
-        title: "Investments",
-        items: [
-          "Always buy direct plans of mutual funds, not regular plans.",
-          "Choose the growth option, not IDCW.",
-          "Prefer low-cost platforms that offer direct mutual fund schemes, or use MF Central."
-        ]
-      }
-    ]
   },
   pricing: {
     title: "One plan, one transparent fee.",
@@ -556,13 +271,11 @@ export const LANDING = {
     },
     coverageHeading: "What the fee covers",
     included: [
-      "Your risk profile, score and category",
       "Your emergency fund amount",
       "Health, term life and personal accident cover recommendations, with plans to compare",
-      "Three model portfolios for short, medium and long-term goals",
-      "Your SEBI client agreement and payment receipt"
+      "Three model portfolios for short, medium and long-term goals"
     ],
-    paymentNote: "You pay only after you eSign the agreement. Pay through the secure payment gateway only; we never ask for payment to a personal account."
+    paymentNote: "You pay only after the completion of the agreement."
   },
   faq: {
     title: "Questions, answered.",
@@ -584,7 +297,7 @@ export const LANDING = {
       {
         title: "How much does it cost, and when do I pay?",
         paragraphsHtml: [
-          `The fee is ${planFee}, paid once. Before you pay, you see the fee, GST and any payment gateway charges. You pay only after you have signed the agreement with your Aadhaar eSign.`
+          `The fee is ${planFee}, paid once. Before you pay, you see the fee, GST and any payment gateway charges. You pay only after you accept the agreement.`
         ]
       },
       {
@@ -966,10 +679,6 @@ export const CHROME = {
       href: "#receive"
     },
     {
-      label: "How advice works",
-      href: "#advice"
-    },
-    {
       label: "Steps",
       href: "#how"
     },
@@ -1033,16 +742,8 @@ export const FOOTER = {
       href: "#receive"
     },
     {
-      label: "How advice works",
-      href: "#advice"
-    },
-    {
       label: "Steps",
       href: "#how"
-    },
-    {
-      label: "Putting it into action",
-      href: "#action"
     },
     {
       label: "Pricing",

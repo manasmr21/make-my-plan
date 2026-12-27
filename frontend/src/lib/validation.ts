@@ -87,7 +87,7 @@ export function validateOnboardingStep(
     case 0: return validateDetails(data, today);
     case 1: return validateFinances(data);
     case 2: return data.kyc === 'complied' ? [] : [['kc', 'Complete your KYC to continue']];
-    case 3: return data.esign ? [] : [['agree', 'eSign the agreement to continue']];
+    case 3: return data.agree ? [] : [['agree', 'Accept the agreement to continue']];
     case 4: return data.paid ? [] : [['', 'Complete the payment to continue']];
     default: return [];
   }

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useOnboarding } from '@/context/OnboardingContext';
 import { HEALTH, PA, TERM } from '@/data/policy';
@@ -51,7 +50,7 @@ export function Step6FinalReport() {
         <PlanDocumentButton document="Agreement">Agreement</PlanDocumentButton>
         <PlanDocumentButton document="receipt">Payment receipt</PlanDocumentButton>
       </div>
-      <p className="note">The report is also sent to your email and to Artha Advisory. See <Link href="/#action">how to put your plan into action</Link>.</p>
+      <p className="note">The report is also sent to your email and to Artha Advisory.</p>
     </>
   );
 }
